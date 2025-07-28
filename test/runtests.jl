@@ -1,4 +1,12 @@
 using NetworkFlowTransforms
 using Test
 
-@test 1+1 == 2
+@testset "NetworkFlowTransforms Tests" begin
+    @testset "Greet Function" begin
+        include("test_greet.jl")
+    end
+
+    @testset "Basic Arithmetic" begin
+        include("test_arithmetic.jl")
+    end
+end
