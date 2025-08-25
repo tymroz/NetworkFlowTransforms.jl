@@ -1,12 +1,12 @@
 using NetworkFlowTransforms
 using Test
 
-@testset "NetworkFlowTransforms Tests" begin
-    @testset "Greet Function" begin
-        include("test_greet.jl")
+@testset "NetworkFlowTransforms" begin
+    @testset "Max Flow structure" begin
+        include("test_maxFlow.jl")
     end
 
-    @testset "Basic Arithmetic" begin
-        include("test_arithmetic.jl")
+    @testset "Network graph structure" begin
+        include("test_networkGraph.jl")
     end
 end
