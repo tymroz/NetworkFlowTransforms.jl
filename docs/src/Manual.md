@@ -1,3 +1,0 @@
-# Manual
-
-This is manual

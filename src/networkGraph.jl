@@ -1,4 +1,4 @@
-struct NetworkEdge{T<:Real}
+mutable struct NetworkEdge{T<:Real}
     from::Int                    # source node
     to::Int                      # target node
     capacity::T                  # capacity

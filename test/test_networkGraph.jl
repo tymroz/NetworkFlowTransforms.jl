@@ -13,13 +13,14 @@ using NetworkFlowTransforms
     @test g.node_count == 2
 
     # Test add_edge!
-    eid = add_edge!(g, 1, 2, 10.0, 5.0)
+    eid = add_edge!(g, 1, 2, 10.0, 5.0, 7.0)
     @test eid == 1
     @test length(g.edges) == 1
     @test g.edges[1].from == 1
     @test g.edges[1].to == 2
     @test g.edges[1].capacity == 10.0
     @test g.edges[1].cost == 5.0
+    @test g.edges[1].flow == 7.0
     @test g.edge_count == 1
     @test g.adjacency_list[1] == [1]
     @test g.reverse_adjacency[2] == [1]
