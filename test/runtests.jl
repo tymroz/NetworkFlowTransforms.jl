@@ -13,4 +13,12 @@ using Test
     @testset "Min Cost Flow structure" begin
         include("test_minCostFlow.jl")
     end
+
+    @testset "Shortest Path" begin
+        include("test_shortestPath.jl")
+    end
+
+    @testset "Transformations" begin
+        include("test_transformations.jl")
+    end
 end

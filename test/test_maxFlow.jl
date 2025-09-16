@@ -45,7 +45,6 @@ end
     add_edge!(mf.graph, 2, 3, 3.0, 0.0, 0.0)
     add_edge!(mf.graph, 1, 3, 2.0, 0.0, 0.0)
 
-    flow = compute_max_flow!(mf)
-    @test flow ≈ 5.0
-    @test mf.max_flow ≈ 5.0
+    compute_max_flow!(mf)
+    @test get_max_flow(mf) == 5.0
 end

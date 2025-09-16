@@ -5,22 +5,32 @@ mutable struct MinCostFlowProblem{T<:Real}
     graph::NetworkGraph{T}
     source::Int                 # source
     sink::Int                   # sink
-    demand::T                   # demand
+    demand::Dict{Int, T}        # demand
     min_cost::T                 # min cost
 end
 
-function MinCostFlowProblem{T}(source::Int, sink::Int, demand::T) where {T<:Real}
+function MinCostFlowProblem{T}(source::Int, sink::Int) where {T<:Real}
     MinCostFlowProblem{T}(
         NetworkGraph{T}(),
         source,
         sink,
-        demand,
+        Dict{Int, T}(),
         zero(T)
     )
 end
 
 function get_min_cost(problem::MinCostFlowProblem{T}) where {T<:Real}
     return problem.min_cost
+end
+
+function set_demand!(problem::MinCostFlowProblem{T}, node::Int, demand::T) where {T<:Real}
+    add_node!(problem.graph, node)
+    problem.demand[node] = demand
+    return problem
+end
+
+function get_demand(problem::MinCostFlowProblem{T}, node::Int) where {T<:Real}
+    return get(problem.demand, node, zero(T))
 end
 
 function compute_min_cost_flow!(problem::MinCostFlowProblem{T}) where {T<:Real}
@@ -39,13 +49,11 @@ function compute_min_cost_flow!(problem::MinCostFlowProblem{T}) where {T<:Real}
     for node in graph.nodes
         in_edges = [e.id for e in incoming_edges(graph, node)]
         out_edges = [e.id for e in outgoing_edges(graph, node)]
-        if node == source
-            @constraint(model, sum(flow[i] for i in out_edges) - sum(flow[i] for i in in_edges) == demand)
-        elseif node == sink
-            @constraint(model, sum(flow[i] for i in in_edges) - sum(flow[i] for i in out_edges) == demand)
-        else
-            @constraint(model, sum(flow[i] for i in out_edges) - sum(flow[i] for i in in_edges) == 0)
-        end
+        node_demand = get_demand(problem, node)
+        
+        @constraint(model, 
+            sum(flow[i] for i in out_edges) - sum(flow[i] for i in in_edges) == node_demand
+        )
     end
 
     optimize!(model)

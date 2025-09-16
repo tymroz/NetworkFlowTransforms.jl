@@ -11,18 +11,37 @@ Reprezentuje problem minimalnego kosztu przepływu.
 - `graph::`[NetworkGraph{T}](NetworkGraph.md) — graf sieciowy
 - `source::Int` — węzeł źródłowy
 - `sink::Int` — węzeł docelowy
-- `demand::T` — żądany przepływ
+- `demand::Dict{Int, T}` — słownik zapotrzebowań dla węzłów
 - `min_cost::T` — minimalny koszt przepływu
 
 ## Funkcje
 
-### `MinCostFlowProblem{T}(source, sink, demand)`
+### `MinCostFlowProblem{T}(source, sink)`
 
-Tworzy nowy problem minimalnego kosztu przepływu dla zadanych węzłów źródłowego, docelowego i żądanego przepływu.
+Tworzy nowy problem minimalnego kosztu przepływu dla zadanych węzłów źródłowego i docelowego.
 
 **Przykład:**
 ```julia
-problem = MinCostFlowProblem{Float64}(1, 3, 5.0)
+problem = MinCostFlowProblem{Float64}(1, 3)
+```
+
+### `set_demand!(problem, node, demand)`
+
+Ustawia zapotrzebowanie (demand) dla danego węzła.
+
+**Przykład:**
+```julia
+set_demand!(problem, 1, 5.0)  # źródło
+set_demand!(problem, 3, -5.0)   # ujście
+```
+
+### `get_demand(problem, node)`
+
+Zwraca zapotrzebowanie ustawione dla danego węzła.
+
+**Przykład:**
+```julia
+d = get_demand(problem, 1)
 ```
 
 ### `get_min_cost(problem)`
@@ -43,6 +62,8 @@ Oblicza minimalny koszt przepływu w grafie korzystając z programowania liniowe
 g = problem.graph
 add_edge!(g, 1, 2, 10.0, 2.0)
 add_edge!(g, 2, 3, 10.0, 3.0)
+set_demand!(problem, 1, 5.0)
+set_demand!(problem, 3, -5.0)
 compute_min_cost_flow!(problem)
 mincost = get_min_cost(problem)
 ```

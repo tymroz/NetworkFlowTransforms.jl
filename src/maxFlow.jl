@@ -81,5 +81,4 @@ function compute_max_flow!(problem::MaxFlowProblem{T}) where {T<:Real}
     end
 
     problem.max_flow = max_flow
-    return max_flow
 end
