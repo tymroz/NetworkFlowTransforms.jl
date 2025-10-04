@@ -1,6 +1,6 @@
-# Transformacje problemów przepływu w sieciach
+# Transformacje problemów
 
-Moduł `transformations.jl` zawiera funkcje umożliwiające przekształcanie różnych typów problemów sieciowych na problem minimalnego kosztu przepływu (`MinCostFlowProblem`). Dzięki temu można wykorzystać algorytmy rozwiązujące ten typ problemu do rozwiązywania innych zagadnień sieciowych.
+Moduł `transformations.jl` zawiera funkcje umożliwiające przekształcanie wybranych typów problemów sieciowych na problem minimalnego kosztu przepływu ([`MinCostFlowProblem`](MinCostFlow.md)). Dzięki temu można wykorzystać algorytmy rozwiązujące ten typ problemu do rozwiązywania innych zagadnień sieciowych.
 
 ## Funkcje
 

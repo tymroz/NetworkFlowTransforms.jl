@@ -1,8 +1,8 @@
 mutable struct MaxFlowProblem{T<:Real}
     graph::NetworkGraph{T}
-    source::Int                 # source
-    sink::Int                   # sink
-    max_flow::T                 # max flow
+    source::Int
+    sink::Int
+    max_flow::T
 end
 
 

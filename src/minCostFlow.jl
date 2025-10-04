@@ -3,10 +3,10 @@ using GLPK
 
 mutable struct MinCostFlowProblem{T<:Real}
     graph::NetworkGraph{T}
-    source::Int                 # source
-    sink::Int                   # sink
-    demand::Dict{Int, T}        # demand
-    min_cost::T                 # min cost
+    source::Int
+    sink::Int
+    demand::Dict{Int, T}
+    min_cost::T
 end
 
 function MinCostFlowProblem{T}(source::Int, sink::Int) where {T<:Real}
