@@ -79,3 +79,9 @@ function incoming_edges(graph::NetworkGraph{T}, node::Int) where {T<:Real}
         return NetworkEdge{T}[]
     end
 end
+
+function print_edges_with_flow(graph::NetworkGraph{T}) where {T<:Real}
+    for edge in graph.edges
+        println("Edge $(edge.id): from $(edge.from) to $(edge.to), capacity=$(edge.capacity), cost=$(edge.cost), flow=$(edge.flow)")
+    end
+end

@@ -55,3 +55,26 @@ end
     compute_min_cost_flow!(mcf)
     @test get_min_cost(mcf) == get_total_cost(asg)
 end
+
+@testset "Bipartie Matching to Max Flow" begin
+    left = [1, 2, 3]
+    right = [4, 5, 6, 7]
+    bp = BipartieMatchingProblem{Float64}(left, right)
+
+    add_edge_between_partitions!(bp, 1, 4, 1.0)
+    add_edge_between_partitions!(bp, 1, 5, 1.0)
+    add_edge_between_partitions!(bp, 2, 5, 1.0)
+    add_edge_between_partitions!(bp, 2, 7, 1.0)
+    add_edge_between_partitions!(bp, 3, 6, 1.0)
+
+    compute_matching!(bp)
+
+    mf = bipartieMatching_to_maxFlow(bp)
+    @test isa(mf, MaxFlowProblem{Float64})
+
+    compute_matching!(bp)
+    @test get_max_matching_size(bp) == 3
+
+    compute_max_flow!(mf)
+    @test get_max_flow(mf) == get_max_matching_size(bp)
+end

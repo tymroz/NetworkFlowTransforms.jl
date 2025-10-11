@@ -47,3 +47,28 @@ function assignment_to_minCostFlow(assignment_problem::AssignmentProblem{T}) whe
     
     return mcf
 end
+
+function bipartieMatching_to_maxFlow(bp_problem::BipartieMatchingProblem{T}) where {T<:Real}
+    graph = bp_problem.graph
+    left = bp_problem.left_partition
+    right = bp_problem.right_partition
+
+    n_left = length(left)
+    n_right = length(right)
+
+    source = n_left + n_right + 1
+    sink = n_left + n_right + 2
+
+    mf = MaxFlowProblem{T}(source, sink)
+    for u in left
+        add_edge!(mf.graph, source, u, T(1))
+    end
+    for v in right
+        add_edge!(mf.graph, v, sink, T(1))
+    end
+    for e in graph.edges
+        add_edge!(mf.graph, e.from, e.to, T(1))
+    end
+
+    return mf
+end

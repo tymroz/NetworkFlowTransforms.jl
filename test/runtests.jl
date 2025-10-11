@@ -22,6 +22,10 @@ using Test
         include("test_assignment.jl")
     end
 
+    @testset "Bipartie Matching" begin
+        include("test_bipartieMatching.jl")
+    end
+
     @testset "Transformations" begin
         include("test_transformations.jl")
     end
