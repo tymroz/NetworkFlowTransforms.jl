@@ -18,6 +18,10 @@ using Test
         include("test_shortestPath.jl")
     end
 
+    @testset "Assignment Problem" begin
+        include("test_assignment.jl")
+    end
+
     @testset "Transformations" begin
         include("test_transformations.jl")
     end

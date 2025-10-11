@@ -36,5 +36,22 @@ end
     @test get_distance(sp) == 3.0
 
     compute_min_cost_flow!(mcf)
-    @test  get_distance(sp) == get_min_cost(mcf)
+    @test get_distance(sp) == get_min_cost(mcf)
+end
+
+@testset "Assignment to Min Cost Flow" begin
+    cost_matrix = [10.0 12.0 19.0 11.0;
+                   5.0 10.0 7.0 8.0;
+                   12.0 14.0 13.0 11.0;
+                   8.0 15.0 11.0 9.0]
+    asg = AssignmentProblem{Float64}(cost_matrix)
+
+    mcf = assignment_to_minCostFlow(asg)
+    @test isa(mcf, MinCostFlowProblem{Float64})
+
+    compute_assignment!(asg)
+    @test get_total_cost(asg) == 38.0
+
+    compute_min_cost_flow!(mcf)
+    @test get_min_cost(mcf) == get_total_cost(asg)
 end

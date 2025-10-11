@@ -27,3 +27,23 @@ function shortestPath_to_minCostFlow(sp_problem::ShortestPathProblem{T}) where {
 
     return mcf
 end
+
+function assignment_to_minCostFlow(assignment_problem::AssignmentProblem{T}) where {T<:Real}
+    n = assignment_problem.n
+    source = 1
+    sink = n * 2
+
+    mcf = MinCostFlowProblem{T}(source, sink)
+    for i in 1:n
+        for j in 1:n
+            add_edge!(mcf.graph, i, j+n, T(1), assignment_problem.cost_matrix[i, j])
+        end
+    end
+
+    for i in 1:n
+        set_demand!(mcf, i, T(1))
+        set_demand!(mcf, i+n, T(-1))
+    end
+    
+    return mcf
+end
