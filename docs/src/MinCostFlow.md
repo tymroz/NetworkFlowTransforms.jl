@@ -67,3 +67,7 @@ set_demand!(problem, 3, -5.0)
 compute_min_cost_flow!(problem)
 mincost = get_min_cost(problem)
 ```
+
+---
+
+Plik źródłowy: `src/minCostFlow.jl`.

@@ -92,3 +92,7 @@ compute_assignment!(p2)
 println("Total cost p2: ", get_total_cost(p2))
 println("Assignments p2: ", get_assignments(p2))
 ```
+
+---
+
+Plik źródłowy: `src/assignment.jl`.

@@ -48,3 +48,7 @@ add_edge!(mf.graph, 2, 3, 3.0, 0.0, 0.0)
 add_edge!(mf.graph, 1, 3, 2.0, 0.0, 0.0)
 maxflow = compute_max_flow!(mf)
 ```
+
+---
+
+Plik źródłowy: `src/maxFlow.jl`.

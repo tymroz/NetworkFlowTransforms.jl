@@ -46,3 +46,7 @@ add_edge!(g, 2, 3, 1.0, 3.0)
 compute_shortest_path!(problem)
 dist = get_distance(problem)
 ```
+
+---
+
+Plik źródłowy: `src/shortestPath.jl`.

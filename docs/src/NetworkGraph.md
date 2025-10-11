@@ -39,7 +39,7 @@ Tworzy pusty graf sieciowy typu `T`.
 g = NetworkGraph{Float64}()
 ```
 
-### `add_node!(graph, node_id)`
+### `add_node!(graph::NetworkGraph{T}, node_id::Int) where {T<:Real}`
 Dodaje nowy węzeł do grafu.
 
 **Przykład:**
@@ -47,7 +47,7 @@ Dodaje nowy węzeł do grafu.
 add_node!(g, 1)
 ```
 
-### `add_edge!(graph, from, to, capacity, cost, flow)`
+### `add_edge!(graph::NetworkGraph{T}, from::Int, to::Int, capacity::T, cost::T = zero(T), flow::T = zero(T)) where {T<:Real}`
 Dodaje nową krawędź do grafu.
 
 **Przykład:**
@@ -55,7 +55,7 @@ Dodaje nową krawędź do grafu.
 eid = add_edge!(g, 1, 2, 10.0, 5.0, 0.0)
 ```
 
-### `remove_edge!(graph, edge_id)`
+### `remove_edge!(graph::NetworkGraph{T}, edge_id::Int) where {T<:Real}`
 Usuwa krawędź o podanym identyfikatorze.
 
 **Przykład:**
@@ -63,7 +63,7 @@ Usuwa krawędź o podanym identyfikatorze.
 remove_edge!(g, 1)
 ```
 
-### `outgoing_edges(graph, node)`
+### `outgoing_edges(graph::NetworkGraph{T}, node::Int) where {T<:Real}`
 Zwraca listę wychodzących krawędzi z danego węzła.
 
 **Przykład:**
@@ -71,10 +71,22 @@ Zwraca listę wychodzących krawędzi z danego węzła.
 edges = outgoing_edges(g, 1)
 ```
 
-### `incoming_edges(graph, node)`
+### `incoming_edges(graph::NetworkGraph{T}, node::Int) where {T<:Real}`
 Zwraca listę wchodzących krawędzi do danego węzła.
 
 **Przykład**
 ```julia
 edges = incoming_edges(g, 2)
 ```
+
+### `print_edges_with_flow(graph::NetworkGraph{T}) where {T<:Real}`
+Drukuje na standardowym wyjściu listę krawędzi wraz z ich pojemnościami, kosztem i obecnym przepływem
+
+**Przykład**
+```julia
+print_edges_with_flow(mcf.graph)
+```
+
+---
+
+Plik źródłowy: `src/networkGraph.jl`.

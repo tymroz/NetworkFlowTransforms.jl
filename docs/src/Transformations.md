@@ -1,6 +1,6 @@
 # Transformacje problemów
 
-Moduł `transformations.jl` zawiera funkcje umożliwiające przekształcanie wybranych typów problemów sieciowych na problem minimalnego kosztu przepływu ([`MinCostFlowProblem`](MinCostFlow.md)). Dzięki temu można wykorzystać algorytmy rozwiązujące ten typ problemu do rozwiązywania innych zagadnień sieciowych.
+Moduł `transformations.jl` zawiera funkcje umożliwiające przekształcanie wybranych typów problemów sieciowych na problem minimalnego kosztu przepływu ([`MinCostFlowProblem`](MinCostFlow.md)) lub problem maksymalnego przepływu ([`MaxFlowProblem`](MaxFlow.md)). Dzięki temu można wykorzystać algorytmy rozwiązujące te typy problemów do rozwiązywania innych zagadnień sieciowych.
 
 ## Funkcje
 
@@ -19,6 +19,13 @@ Dodaje do grafu krawędź od ujścia do źródła o bardzo dużej przepustowośc
 **Zwraca:**  
 Obiekt typu [`MinCostFlowProblem{T}`](MinCostFlow.md).
 
+**Przykład**:
+```julia
+mf = MaxFlowProblem{Float64}(1, 3)
+# ...dodawanie wierzchołków i krawędzi...
+mcf = maxFlow_to_minCostFlow(mf)
+```
+
 ---
 
 ### `shortestPath_to_minCostFlow`
@@ -36,6 +43,12 @@ Każda krawędź zachowuje swój koszt i przepustowość, a żądany przepływ j
 **Zwraca:**  
 Obiekt typu [`MinCostFlowProblem{T}`](MinCostFlow.md).
 
+**Przykład**:
+```julia
+sp = ShortestPathProblem{Float64}(1, 4)
+# ...dodawanie krawędzi...
+mcf = shortestPath_to_minCostFlow(sp)
+```
 ---
 
 ### `assignment_to_minCostFlow`
@@ -53,20 +66,29 @@ Na podstawie macierzy kosztów tworzy graf. Liczba wierzchołków w grafie to su
 **Zwraca:**  
 Obiekt typu [`MinCostFlowProblem{T}`](MinCostFlow.md).
 
----
-
-## Przykłady użycia
-
+**Przykład**:
 ```julia
-mf = MaxFlowProblem{Float64}(1, 3)
-# ...dodawanie wierzchołków i krawędzi...
-mcf = maxFlow_to_minCostFlow(mf)
-
-sp = ShortestPathProblem{Float64}(1, 4)
-# ...dodawanie krawędzi...
-mcf2 = shortestPath_to_minCostFlow(sp)
-
 asg = AssignmentProblem{Float64}(3)
 # ...dodawanie krawędzi...
-mcf3 = assignment_to_minCostFlow(asg)
+mcf = assignment_to_minCostFlow(asg)
 ```
+
+---
+
+### `bipartieMatching_to_maxFlow`
+
+```julia
+bipartieMatching_to_maxFlow(bp_problem::BipartieMatchingProblem{T}) where {T<:Real}
+```
+
+Przekształca problem [`maksymalnego dopasowania w grafie dwudzielnym`](BipartieMatching.md) w problem [`maksymalnego przepływu`](MaxFlow.md).
+Przekształcenie problemu dopasowania w grafie dwudzielnym (bipartite matching) w problem maksymalnego przepływu (max flow) polega na zbudowaniu sieci przepływowej:
+- Dodajemy źródło (przyjmujące następny wolny numer id w grafie) i ujście (przyjmujący id o jeden większy niż źródło).
+- Wszystkie wierzchołki z jednej części grafu dwudzielnego łączymy krawędziami o przepustowości 1 ze źródłem.
+- Wszystkie wierzchołki z drugiej części łączymy krawędziami o przepustowości 1 z ujściem.
+- Oryginalne krawędzie grafu dwudzielnego łączą odpowiednie wierzchołki obu części i mają przepustowość 1.
+Maksymalny przepływ w tak skonstruowanej sieci odpowiada maksymalnemu dopasowaniu w grafie dwudzielnym.
+
+---
+
+Plik źródłowy: `src/transformations.jl`.
