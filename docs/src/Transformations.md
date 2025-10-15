@@ -17,7 +17,7 @@ Dodaje do grafu krawędź od ujścia do źródła o bardzo dużej przepustowośc
 - `maxFlow_problem`: Obiekt typu [`MaxFlowProblem{T}`](MaxFlow.md).
 
 **Zwraca:**  
-Obiekt typu [`MinCostFlowProblem{T}`](MinCostFlow.md).
+- Obiekt typu [`MinCostFlowProblem{T}`](MinCostFlow.md).
 
 **Przykład**:
 ```julia
@@ -41,7 +41,7 @@ Każda krawędź zachowuje swój koszt i przepustowość, a żądany przepływ j
 - `sp_problem`: Obiekt typu [`ShortestPathProblem{T}`](ShortestPath.md).
 
 **Zwraca:**  
-Obiekt typu [`MinCostFlowProblem{T}`](MinCostFlow.md).
+- Obiekt typu [`MinCostFlowProblem{T}`](MinCostFlow.md).
 
 **Przykład**:
 ```julia
@@ -64,7 +64,7 @@ Na podstawie macierzy kosztów tworzy graf. Liczba wierzchołków w grafie to su
 - `assignment_problem`: Obiekt typu [`AssignmentProblem{T}`](Assignment.md).
 
 **Zwraca:**  
-Obiekt typu [`MinCostFlowProblem{T}`](MinCostFlow.md).
+- Obiekt typu [`MinCostFlowProblem{T}`](MinCostFlow.md).
 
 **Przykład**:
 ```julia
@@ -83,11 +83,58 @@ bipartieMatching_to_maxFlow(bp_problem::BipartieMatchingProblem{T}) where {T<:Re
 
 Przekształca problem [`maksymalnego dopasowania w grafie dwudzielnym`](BipartieMatching.md) w problem [`maksymalnego przepływu`](MaxFlow.md).
 Przekształcenie problemu dopasowania w grafie dwudzielnym (bipartite matching) w problem maksymalnego przepływu (max flow) polega na zbudowaniu sieci przepływowej:
-- Dodajemy źródło (przyjmujące następny wolny numer id w grafie) i ujście (przyjmujący id o jeden większy niż źródło).
+- Dodajemy źródło (przyjmujące następny wolny numer id w grafie) i ujście (przyjmujące id o jeden większy niż źródło).
 - Wszystkie wierzchołki z jednej części grafu dwudzielnego łączymy krawędziami o przepustowości 1 ze źródłem.
 - Wszystkie wierzchołki z drugiej części łączymy krawędziami o przepustowości 1 z ujściem.
 - Oryginalne krawędzie grafu dwudzielnego łączą odpowiednie wierzchołki obu części i mają przepustowość 1.
 Maksymalny przepływ w tak skonstruowanej sieci odpowiada maksymalnemu dopasowaniu w grafie dwudzielnym.
+
+
+**Argumenty:**
+- `mwc_problem`: Obiekt typu [`BipartieMatchingProblem{T}`](BipartieMatching.md).
+
+**Zwraca:**
+- Obiekt typu [`MaxFlowProblem{T}`](MaxFlow.md).
+
+**Przykład:**
+```julia
+bp = BipartieMatchingProblem{Float64}(3, 3)
+# ...dodawanie krawędzi...
+mf = bipartieMatching_to_maxFlow(bp)
+```
+
+---
+
+### `maximumWeightClosure_to_maxFlow`
+
+```julia
+maximumWeightClosure_to_maxFlow(mwc_problem::MaxWeightClosureProblem{T}) where {T<:Real}
+```
+
+Przekształca [`problem maksymalnego zamknięcia ważonego`](MaximumWeightClosure.md)) w problem [`maksymalnego przepływu`](MaxFlow.md).
+
+Opis transformacji:
+- Dodajemy dwa mowe wierzcholki grafu źródło i ujście.
+- Dla każdego wierzchołka o dodatniej wadze dodawana jest krawędź ze źródła do tego wierzchołka o przepustowości równej wartości wagi.
+- Dla każdego wierzchołka o ujemnej wadze dodawana jest krawędź z tego wierzchołka do ujścia o przepustowości równej bezwzględnej wartości wagi.
+- Dla każdej oryginalnej krawędzi grafu dodawana jest krawędź o bardzo dużej (praktycznie nieskończonej) przepustowości, aby wymusić własność zamknięcia (jeżeli wierzchołek u jest wybrany to jego następnik v także musi być wybrany).
+
+
+**Argumenty:**
+- `mwc_problem`: Obiekt typu [`MaxWeightClosureProblem{T}`](MaximumWeightClosure.md).
+
+**Zwraca:**
+- Obiekt typu [`MaxFlowProblem{T}`](MaxFlow.md).
+
+**Przykład:**
+```julia
+mwc = MaxWeightClosureProblem{Float64}()
+set_weight!(mwc, 1, 3.0)
+set_weight!(mwc, 2, -2.0)
+set_weight!(mwc, 3, 1.5)
+
+mf = maximumWeightClosure_to_maxFlow(mwc)
+```
 
 ---
 

@@ -78,3 +78,55 @@ end
     compute_max_flow!(mf)
     @test get_max_flow(mf) == get_max_matching_size(bp)
 end
+
+@testset "Maximum Weight Closure to Max Flow" begin
+    mwc = MaxWeightClosureProblem{Float64}()
+    add_edge!(mwc.graph, 1, 2, 0.0)
+    add_edge!(mwc.graph, 1, 4, 0.0)
+    add_edge!(mwc.graph, 3, 4, 0.0)
+    add_edge!(mwc.graph, 2, 5, 0.0)
+    add_edge!(mwc.graph, 4, 5, 0.0)
+    set_weight!(mwc, 1, 8.0)
+    set_weight!(mwc, 2, -9.0)
+    set_weight!(mwc, 3, 7.0)
+    set_weight!(mwc, 4, 0.0)
+    set_weight!(mwc, 5, 10.0)
+
+    mf = maximumWeightClosure_to_maxFlow(mwc)
+    @test isa(mf, MaxFlowProblem{Float64})
+
+    compute_max_weight_closure!(mwc)
+    closure = get_max_closure(mwc)
+    closure_weight = get_max_closure_weight(mwc)
+    @test sort(closure) == [3, 4, 5]
+    @test closure_weight == 17.0
+
+    compute_max_flow!(mf)
+    @test closure_weight == get_sum_of_all_positive_weights(mwc) - get_max_flow(mf) 
+
+    # Test case with no positive weight nodes
+
+    mwc2 = MaxWeightClosureProblem{Float64}()
+    add_edge!(mwc2.graph, 1, 2, 0.0)
+    add_edge!(mwc2.graph, 1, 4, 0.0)
+    add_edge!(mwc2.graph, 3, 4, 0.0)
+    add_edge!(mwc2.graph, 2, 5, 0.0)
+    add_edge!(mwc2.graph, 4, 5, 0.0)
+    set_weight!(mwc2, 1, 8.0)
+    set_weight!(mwc2, 2, -9.0)
+    set_weight!(mwc2, 3, 7.0)
+    set_weight!(mwc2, 4, 0.0)
+    set_weight!(mwc2, 5, -10.0)
+
+    mf2 = maximumWeightClosure_to_maxFlow(mwc2)
+    @test isa(mf2, MaxFlowProblem{Float64})
+
+    compute_max_weight_closure!(mwc2)
+    closure2 = get_max_closure(mwc2)
+    closure_weight2 = get_max_closure_weight(mwc2)
+    @test sort(closure2) == []
+    @test closure_weight2 == 0.0
+
+    compute_max_flow!(mf2)
+    @test closure_weight2 == get_sum_of_all_positive_weights(mwc2) - get_max_flow(mf2)
+end

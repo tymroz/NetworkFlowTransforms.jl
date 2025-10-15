@@ -26,6 +26,10 @@ using Test
         include("test_bipartieMatching.jl")
     end
 
+    @testset "Maximum Weight Closure" begin
+        include("test_maximumWeightClosure.jl")
+    end
+
     @testset "Transformations" begin
         include("test_transformations.jl")
     end

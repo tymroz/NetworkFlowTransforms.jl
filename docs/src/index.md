@@ -36,5 +36,6 @@ using NetworkFlowTransforms
 - [MinCostFlow](MinCostFlow.md)
 - [NetworkGraph](NetworkGraph.md)
 - [ShortestPath](ShortestPath.md)
+- [MaximumWeightClosure](MaximumWeightClosure.md)
 - [Transformations](Transformations.md)
 
