@@ -1,21 +1,22 @@
 module NetworkFlowTransforms
 
-export NetworkGraph, NetworkEdge, add_node!, add_edge!, remove_edge!, outgoing_edges, incoming_edges, print_edges_with_flow
-export MaxFlowProblem, get_max_flow, compute_max_flow!
-export MinCostFlowProblem, get_min_cost, compute_min_cost_flow!, set_demand!, get_demand
-export ShortestPathProblem, get_distance, compute_shortest_path!
-export AssignmentProblem, set_cost!, compute_assignment!, get_assignments, get_total_cost
-export BipartieMatchingProblem, add_node_to_left!, add_node_to_right!, add_edge_between_partitions!, compute_matching!, get_matching, get_max_matching_size
-export MaxWeightClosureProblem, set_weight!, get_weight, compute_max_weight_closure!, get_max_closure, get_max_closure_weight, get_sum_of_all_positive_weights
-export maxFlow_to_minCostFlow, shortestPath_to_minCostFlow, assignment_to_minCostFlow, bipartieMatching_to_maxFlow, maximumWeightClosure_to_maxFlow
 
-include("networkGraph.jl")
+export MaxFlowProblem, compute_max_flow!, add_edge_mf!, get_problem_graph, get_capacity_matrix, set_edge_capacity!, set_edges_capacities!, get_source, get_sink, set_source!, set_sink!
+export MinCostFlowProblem, get_problem_graph, get_node_demand, get_nodes_demand_vector, get_edge_capacity_matrix, get_edge_cost_matrix, set_node_demand!, set_nodes_demands!, set_edge_capacity!, set_edges_capacities!, set_edge_cost!, set_edges_costs!, add_edge_mcf!, compute_min_cost_flow!, get_source, get_sink, set_source!, set_sink!
+export ShortestPathProblem, get_problem_graph, get_weights_matrix, get_edge_weight, set_edge_weight!, set_edges_weights!, add_edge_sp!, get_source, get_target, set_source!, set_target!, compute_shortest_path!
+export AssignmentProblem, get_cost_matrix, get_cost, get_nr_of_elements_in_each_partition, set_cost!, compute_min_cost_assignment!
+export BipartiteCardinalityMatchingProblem, add_edge_between_partitions!, get_problem_graph, compute_matching!
+export MaximumWeightClosureProblem, get_problem_graph, get_weight, get_nodes_weights, get_sum_of_all_positive_weights, set_weight!, set_nodes_weights!, add_edge_mwc!, compute_max_weight_closure!
+export maxFlow_to_minCostFlow, shortestPath_to_minCostFlow, assignment_to_minCostFlow, bipartiteMatching_to_maxFlow, maximumWeightClosure_to_maxFlow
+
+
 include("maxFlow.jl")
 include("minCostFlow.jl")
 include("shortestPath.jl")
 include("assignment.jl")
-include("bipartieMatching.jl")
+include("bipartiteMatching.jl")
 include("maximumWeightClosure.jl")
 include("transformations.jl")
+
 
 end # module NetworkFlowTransforms

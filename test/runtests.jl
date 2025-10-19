@@ -1,10 +1,9 @@
+using Graphs
+using GraphsFlows
 using NetworkFlowTransforms
 using Test
 
 @testset "NetworkFlowTransforms" begin
-    @testset "Network graph structure" begin
-        include("test_networkGraph.jl")
-    end
     
     @testset "Max Flow structure" begin
         include("test_maxFlow.jl")
@@ -23,7 +22,7 @@ using Test
     end
 
     @testset "Bipartie Matching" begin
-        include("test_bipartieMatching.jl")
+        include("test_bipartiteMatching.jl")
     end
 
     @testset "Maximum Weight Closure" begin

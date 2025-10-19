@@ -1,117 +1,131 @@
 using NetworkFlowTransforms
 using Test
 
+
 @testset "Max FLow to Min Cost Flow" begin
-    mf = MaxFlowProblem{Float64}(1, 3)
+    flow_graph = DiGraph(8)
+    flow_edges = [
+    (1,2,10),(1,3,5),(1,4,15),(2,3,4),(2,5,9),
+    (2,6,15),(3,4,4),(3,6,8),(4,7,16),(5,6,15),
+    (5,8,10),(6,7,15),(6,8,10),(7,3,6),(7,8,10)
+    ]
 
-    add_node!(mf.graph, 1)
-    add_node!(mf.graph, 2)
-    add_node!(mf.graph, 3)
-    add_edge!(mf.graph, 1, 2, 5.0, 0.0, 0.0)
-    add_edge!(mf.graph, 2, 3, 3.0, 0.0, 0.0)
-    add_edge!(mf.graph, 1, 3, 2.0, 0.0, 0.0)
+    capacity_matrix = zeros(Int, 8, 8)
 
+    for e in flow_edges
+        u, v, f = e
+        add_edge!(flow_graph, u, v)
+        capacity_matrix[u, v] = f
+    end
+
+    mf = MaxFlowProblem{Int}(flow_graph, capacity_matrix)
+    set_source!(mf, 1)
+    set_sink!(mf, 8)
     mcf = maxFlow_to_minCostFlow(mf)
-    @test isa(mcf, MinCostFlowProblem{Float64})
+    @test isa(mcf, MinCostFlowProblem{Int})
 
-    compute_max_flow!(mf)
-    @test get_max_flow(mf) == 5.0
+    f, _ = compute_max_flow!(mf, 1, 8)
+    @test f == 28
 
-    compute_min_cost_flow!(mcf)
-    @test get_max_flow(mf) == abs(get_min_cost(mcf))
+    mcf_f, _ = compute_min_cost_flow!(mcf, 1, 8)
+    @test abs(mcf_f) == f
 end
+
 
 @testset "Shortest Path to Min Cost Flow" begin
-    sp = ShortestPathProblem{Float64}(1, 4)
+    sp = ShortestPathProblem{Int}(4)
 
-    add_edge!(sp.graph, 1, 2, 1.0, 1.0)
-    add_edge!(sp.graph, 2, 4, 1.0, 5.0)
-    add_edge!(sp.graph, 1, 3, 1.0, 2.0)
-    add_edge!(sp.graph, 3, 4, 1.0, 1.0)
+    add_edge_sp!(sp, 1, 2, 1)
+    add_edge_sp!(sp, 2, 4, 5)
+    add_edge_sp!(sp, 1, 3, 2)
+    add_edge_sp!(sp, 3, 4, 1)
 
     mcf = shortestPath_to_minCostFlow(sp)
-    @test isa(mcf, MinCostFlowProblem{Float64})
+    @test isa(mcf, MinCostFlowProblem{Int})
 
-    compute_shortest_path!(sp)
-    @test get_distance(sp) == 3.0
+    dist = compute_shortest_path!(sp, 1, 4)
+    @test dist == 3
 
-    compute_min_cost_flow!(mcf)
-    @test get_distance(sp) == get_min_cost(mcf)
+    f, _ = compute_min_cost_flow!(mcf)
+    @test dist == f
 end
+
 
 @testset "Assignment to Min Cost Flow" begin
-    cost_matrix = [10.0 12.0 19.0 11.0;
-                   5.0 10.0 7.0 8.0;
-                   12.0 14.0 13.0 11.0;
-                   8.0 15.0 11.0 9.0]
-    asg = AssignmentProblem{Float64}(cost_matrix)
+    cost_matrix = [77  51  42;
+                   72  4  47;
+                   24  50  77]
+    asg = AssignmentProblem{Int}(cost_matrix)
 
     mcf = assignment_to_minCostFlow(asg)
-    @test isa(mcf, MinCostFlowProblem{Float64})
+    @test isa(mcf, MinCostFlowProblem{Int})
 
-    compute_assignment!(asg)
-    @test get_total_cost(asg) == 38.0
+    total_cost, asg_sol = compute_min_cost_assignment!(asg)
+    @test total_cost == 70
+    @test asg_sol == [(1, 3), (2, 2), (3, 1)]
 
-    compute_min_cost_flow!(mcf)
-    @test get_min_cost(mcf) == get_total_cost(asg)
+    flow_cost, flow_matrix = compute_min_cost_flow!(mcf)
+    @test flow_cost == total_cost
+    @test flow_matrix[1, 6] == 1
+    @test flow_matrix[2, 5] == 1
+    @test flow_matrix[3, 4] == 1
+    @test flow_matrix == sparse([3, 2, 1], [4, 5, 6], [1.0, 1.0, 1.0], 6, 6)
 end
 
-@testset "Bipartie Matching to Max Flow" begin
-    left = [1, 2, 3]
-    right = [4, 5, 6, 7]
-    bp = BipartieMatchingProblem{Float64}(left, right)
 
-    add_edge_between_partitions!(bp, 1, 4, 1.0)
-    add_edge_between_partitions!(bp, 1, 5, 1.0)
-    add_edge_between_partitions!(bp, 2, 5, 1.0)
-    add_edge_between_partitions!(bp, 2, 7, 1.0)
-    add_edge_between_partitions!(bp, 3, 6, 1.0)
+@testset "Bipartie Cardinality Matching Problem to Max FLow" begin
+    bp = BipartiteCardinalityMatchingProblem{Int}(DiGraph(7))
+    add_edge_between_partitions!(bp, 1, 4)
+    add_edge_between_partitions!(bp, 2, 5)
+    add_edge_between_partitions!(bp, 1, 5)
+    add_edge_between_partitions!(bp, 2, 7)
+    add_edge_between_partitions!(bp, 3, 6)
 
-    compute_matching!(bp)
+    mf = bipartiteMatching_to_maxFlow(bp)
+    @test isa(mf, MaxFlowProblem{Int})
 
-    mf = bipartieMatching_to_maxFlow(bp)
-    @test isa(mf, MaxFlowProblem{Float64})
+    weight, matching = compute_matching!(bp)
+    @test weight == 3
+    @test matching == [4, 5, 6]
 
-    compute_matching!(bp)
-    @test get_max_matching_size(bp) == 3
-
-    compute_max_flow!(mf)
-    @test get_max_flow(mf) == get_max_matching_size(bp)
+    flow, flow_matrix = compute_max_flow!(mf)
+    @test flow == weight
+    @test flow_matrix[1, 4] == 1
+    @test flow_matrix[2, 5] == 1
+    @test flow_matrix[3, 6] == 1
 end
+
 
 @testset "Maximum Weight Closure to Max Flow" begin
-    mwc = MaxWeightClosureProblem{Float64}()
-    add_edge!(mwc.graph, 1, 2, 0.0)
-    add_edge!(mwc.graph, 1, 4, 0.0)
-    add_edge!(mwc.graph, 3, 4, 0.0)
-    add_edge!(mwc.graph, 2, 5, 0.0)
-    add_edge!(mwc.graph, 4, 5, 0.0)
-    set_weight!(mwc, 1, 8.0)
-    set_weight!(mwc, 2, -9.0)
-    set_weight!(mwc, 3, 7.0)
-    set_weight!(mwc, 4, 0.0)
-    set_weight!(mwc, 5, 10.0)
+    mwc = MaximumWeightClosureProblem{Int}( DiGraph(5) )
+    add_edge_mwc!(mwc, 1, 2)
+    add_edge_mwc!(mwc, 1, 4)
+    add_edge_mwc!(mwc, 3, 4)
+    add_edge_mwc!(mwc, 2, 5)
+    add_edge_mwc!(mwc, 4, 5)
+    set_weight!(mwc, 1, 8)
+    set_weight!(mwc, 2, -9)
+    set_weight!(mwc, 3, 7)
+    set_weight!(mwc, 4, 0)
+    set_weight!(mwc, 5, 10)
 
     mf = maximumWeightClosure_to_maxFlow(mwc)
-    @test isa(mf, MaxFlowProblem{Float64})
+    @test isa(mf, MaxFlowProblem{Int})
+    
+    w, n = compute_max_weight_closure!(mwc)
+    @test n == [3, 4, 5]
+    @test w == 17
 
-    compute_max_weight_closure!(mwc)
-    closure = get_max_closure(mwc)
-    closure_weight = get_max_closure_weight(mwc)
-    @test sort(closure) == [3, 4, 5]
-    @test closure_weight == 17.0
+    flow, _ = compute_max_flow!(mf)
+    @test w == get_sum_of_all_positive_weights(mwc) - flow
 
-    compute_max_flow!(mf)
-    @test closure_weight == get_sum_of_all_positive_weights(mwc) - get_max_flow(mf) 
 
-    # Test case with no positive weight nodes
-
-    mwc2 = MaxWeightClosureProblem{Float64}()
-    add_edge!(mwc2.graph, 1, 2, 0.0)
-    add_edge!(mwc2.graph, 1, 4, 0.0)
-    add_edge!(mwc2.graph, 3, 4, 0.0)
-    add_edge!(mwc2.graph, 2, 5, 0.0)
-    add_edge!(mwc2.graph, 4, 5, 0.0)
+    mwc2 = MaximumWeightClosureProblem{Float64}( DiGraph(5) )
+    add_edge_mwc!(mwc2, 1, 2)
+    add_edge_mwc!(mwc2, 1, 4)
+    add_edge_mwc!(mwc2, 3, 4)
+    add_edge_mwc!(mwc2, 2, 5)
+    add_edge_mwc!(mwc2, 4, 5)
     set_weight!(mwc2, 1, 8.0)
     set_weight!(mwc2, 2, -9.0)
     set_weight!(mwc2, 3, 7.0)
@@ -120,13 +134,11 @@ end
 
     mf2 = maximumWeightClosure_to_maxFlow(mwc2)
     @test isa(mf2, MaxFlowProblem{Float64})
+    
+    w2, n2 = compute_max_weight_closure!(mwc2)
+    @test n2 == []
+    @test w2 == 0.0
 
-    compute_max_weight_closure!(mwc2)
-    closure2 = get_max_closure(mwc2)
-    closure_weight2 = get_max_closure_weight(mwc2)
-    @test sort(closure2) == []
-    @test closure_weight2 == 0.0
-
-    compute_max_flow!(mf2)
-    @test closure_weight2 == get_sum_of_all_positive_weights(mwc2) - get_max_flow(mf2)
+    flow2, _ = compute_max_flow!(mf2)
+    @test w2 == get_sum_of_all_positive_weights(mwc2) - flow2
 end

@@ -1,16 +1,13 @@
 # NetworkFlowTransforms.jl
 
-Biblioteka przekształceń i narzędzi pomocniczych dla problemów przepływu w sieciach.
+Biblioteka przekształceń i narzędzi pomocniczych dla problemów przepływu w sieciach. 
+Biblioteka wykorzystuje:
+- `Graphs.jl` do reprezentacji grafów
+- `GraphsFlows.jl` do rozwiązywania problemów [`Problem Przepływu o Minimalnym Koszcie`](Struktury problemów i funkcje pomocnicze.md#Problem-Przepływu-o-Minimalnym-Koszcie) oraz [`Problem Maksymalnego Przepływu`](Struktury problemów i funkcje pomocnicze.md#Problem-Maksymalnego-Przepływu)
+- `GraphsMatching.jl` do rozwiązania problemu [`Problem Maksymalnego Skojarzenia w Grafie Dwudzielnym`](Struktury problemów i funkcje pomocnicze.md#Problem-Maksymalnego-Skojarzenia-w-Grafie-Dwudzielnym)
+- `Assignment.jl` do rozwiązywania problemu [`Problem Dopasowania o Minimalnym Koszcie`](Struktury problemów i funkcje pomocnicze.md#Problem-Dopasowania-o-Minimalnym-Koszcie)
+- `JuMP` i `GLPK` do rozwiązywania problemu [`Problem Zamknięcia o Maksymalnej Wadze`](Struktury problemów i funkcje pomocnicze.md#Problem-Zamknięcia-o-Maksymalnej-Wadze)
 
-Ta dokumentacja zawiera przewodniki, przykłady i referencje API dla modułów obsługujących:
-
-- zadania dopasowania (Assignment)
-- dopasowania dwudzielne (BipartieMatching)
-- maksymalny przepływ (MaxFlow)
-- minimalny koszt przepływu (MinCostFlow)
-- grafy sieciowe (NetworkGraph)
-- najkrótsze ścieżki (ShortestPath)
-- transformacje pomocnicze (Transformations)
 
 ## Instalacja
 
@@ -21,21 +18,9 @@ using Pkg
 Pkg.add("NetworkFlowTransforms")
 ```
 
-## Szybki start
+Następnie:
 
 ```julia
 using NetworkFlowTransforms
 
 ```
-
-## Sekcje dokumentacji
-
-- [Assignment](Assignment.md)
-- [BipartieMatching](BipartieMatching.md)
-- [MaxFlow](MaxFlow.md)
-- [MinCostFlow](MinCostFlow.md)
-- [NetworkGraph](NetworkGraph.md)
-- [ShortestPath](ShortestPath.md)
-- [MaximumWeightClosure](MaximumWeightClosure.md)
-- [Transformations](Transformations.md)
-

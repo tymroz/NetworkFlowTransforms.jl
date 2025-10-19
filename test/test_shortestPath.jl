@@ -1,18 +1,64 @@
 using NetworkFlowTransforms
+using SparseArrays
 using Test
 
-@testset "Shortest Path Tests" begin
-    problem1 = ShortestPathProblem{Float64}(1, 3)
-    add_edge!(problem1.graph, 1, 2, 1.0, 2.0)
-    add_edge!(problem1.graph, 2, 3, 1.0, 3.0)
-    compute_shortest_path!(problem1)
-    @test get_distance(problem1) == 5.0
+@testset "Pusty problem" begin
+    sp = ShortestPathProblem{Int}(4)
 
-    problem2 = ShortestPathProblem{Float64}(1, 4)
-    add_edge!(problem2.graph, 1, 2, 1.0, 1.0)
-    add_edge!(problem2.graph, 2, 4, 1.0, 5.0)
-    add_edge!(problem2.graph, 1, 3, 1.0, 2.0)
-    add_edge!(problem2.graph, 3, 4, 1.0, 1.0)
-    compute_shortest_path!(problem2)
-    @test get_distance(problem2) == 3.0
+    dist = compute_shortest_path!(sp, 1, 4)
+    @test dist == typemax(Int)
+end
+
+@testset "Konstruktor przez gotowy graf i macierz wag" begin
+    sp_graph = DiGraph(4)
+    sp_edges = [
+    (1,2,1),(1,3,4),(2,4,2),(3,4,1)
+    ]
+
+    weights_matrix = spzeros(Int, 4, 4)
+
+    for e in sp_edges
+        u, v, w = e
+        add_edge!(sp_graph, u, v)
+        weights_matrix[u, v] = w
+    end
+
+    sp = ShortestPathProblem{Int}(sp_graph, weights_matrix, 1, 4)
+
+    dist = compute_shortest_path!(sp)
+    @test dist == 3
+end
+
+@testset "Ustawiony source i target" begin
+    sp_edges = [
+    (1,2,1),(1,3,4),(2,4,2),(3,4,1)
+    ]
+
+    sp = ShortestPathProblem{Int}(4)
+
+    for e in sp_edges
+        u, v, w = e
+        add_edge_sp!(sp, u, v, w)
+    end
+
+    set_source!(sp, 1)
+    set_target!(sp, 4)
+    dist = compute_shortest_path!(sp)
+    @test dist == 3
+end
+
+@testset "Konstruktor pustego grafu i dodawanie reczne krawedzi" begin
+    sp_edges = [
+    (1,2,1),(1,3,4),(2,4,2),(3,4,1)
+    ]
+
+    sp = ShortestPathProblem{Int}(4)
+
+    for e in sp_edges
+        u, v, w = e
+        add_edge_sp!(sp, u, v, w)
+    end
+
+    dist = compute_shortest_path!(sp, 1, 4)
+    @test dist == 3
 end

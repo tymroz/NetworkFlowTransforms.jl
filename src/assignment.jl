@@ -1,64 +1,138 @@
-using JuMP
-using GLPK
+using Assignment
+using SparseArrays
 
+
+"""
+    AssignmentProblem{T<:Real}
+
+Struktura reprezentująca problem przypisania (assignment problem).
+
+# Pola
+- `cost_matrix::SparseMatrixCSC{T,Int}` - kwadratowa macierz kosztów
+- `nr_of_elements_in_each_partition::Int` - liczba elementów w każdej partycji (rozmiar macierzy)
+
+# Przykład
+```julia
+problem = AssignmentProblem{Float64}(3)
+set_cost!(problem, 1, 2, 5.0)
+set_cost!(problem, 2, 3, 3.0)
+cost, assignments = compute_min_cost_assignment!(problem)
+```
+"""
 mutable struct AssignmentProblem{T<:Real}
-    cost_matrix::Array{T, 2}
-    n::Int                          # number of vertices in each partition
-    total_cost::T
-    assignments::Dict{Int, Int}     # assigned pairs
-end
+    cost_matrix::SparseMatrixCSC{T,Int}
+    nr_of_elements_in_each_partition::Int
 
-function AssignmentProblem{T}(cost_matrix::Array{T, 2}) where {T<:Real}
-    n, m = size(cost_matrix)
-    if n != m
-        error("Cost matrix must be square")
+    function AssignmentProblem{T}(cost_matrix::SparseMatrixCSC{T,Int}) where {T<:Real}
+        if size(cost_matrix, 1) != size(cost_matrix, 2)
+            error("Cost matrix must be square.")
+        end
+        new(cost_matrix, size(cost_matrix, 1))
     end
-    AssignmentProblem{T}(cost_matrix, n, zero(T), Dict{Int, Int}())
+
+    function AssignmentProblem{T}(cost_matrix::AbstractMatrix{T}) where {T<:Real}
+        if size(cost_matrix, 1) != size(cost_matrix, 2)
+            error("Cost matrix must be square.")
+        end
+        new(sparse(cost_matrix), size(cost_matrix, 1))
+    end
 end
 
+
+"""
+    AssignmentProblem{T}(n::Int) where {T<:Real}
+
+Konstruktor tworzący pusty problem przypisania z zadaną liczbą elementów w każdej partycji.
+
+# Argumenty
+- `n::Int` - liczba elementów w każdej partycji (rozmiar macierzy kosztów)
+
+# Zwraca
+- `AssignmentProblem{T}` - nowy problem z wyzerowaną macierzą kosztów
+"""
 function AssignmentProblem{T}(n::Int) where {T<:Real}
-    cost_matrix = fill(typemax(T), n, n)
-    AssignmentProblem{T}(cost_matrix, n, zero(T), Dict{Int, Int}())
+    cost_matrix = spzeros(T, n, n)
+    AssignmentProblem{T}(cost_matrix)
 end
 
-function get_total_cost(problem::AssignmentProblem{T}) where {T<:Real}
-    return problem.total_cost
+
+"""
+    get_cost_matrix(problem::AssignmentProblem{T}) where {T<:Real}
+
+Zwraca macierz kosztów problemu.
+"""
+function get_cost_matrix(problem::AssignmentProblem{T}) where {T<:Real}
+    return problem.cost_matrix
 end
 
-function get_assignments(problem::AssignmentProblem{T}) where {T<:Real}
-    return problem.assignments
+
+"""
+    get_cost(problem::AssignmentProblem{T}, n1::Int, n2::Int) where {T<:Real}
+
+Zwraca koszt przypisania elementu n1 do elementu n2.
+
+# Argumenty
+- `problem::AssignmentProblem{T}` - problem przypisania
+- `n1::Int` - indeks elementu z pierwszej partycji
+- `n2::Int` - indeks elementu z drugiej partycji
+
+# Zwraca
+- `T` - koszt przypisania
+"""
+function get_cost(problem::AssignmentProblem{T}, n1::Int, n2::Int) where {T<:Real}
+    return problem.cost_matrix[n1, n2]
 end
 
+
+"""
+    get_nr_of_elements_in_each_partition(problem::AssignmentProblem)
+
+Zwraca liczbę elementów w każdej partycji (rozmiar macierzy kosztów).
+"""
+function get_nr_of_elements_in_each_partition(problem::AssignmentProblem)
+    return problem.nr_of_elements_in_each_partition
+end
+
+
+"""
+    set_cost!(problem::AssignmentProblem{T}, n1::Int, n2::Int, cost::T) where {T<:Real}
+
+Ustawia koszt przypisania elementu n1 do elementu n2.
+
+# Argumenty
+- `problem::AssignmentProblem{T}` - problem przypisania
+- `n1::Int` - indeks elementu z pierwszej partycji
+- `n2::Int` - indeks elementu z drugiej partycji
+- `cost::T` - koszt przypisania
+"""
 function set_cost!(problem::AssignmentProblem{T}, n1::Int, n2::Int, cost::T) where {T<:Real}
     problem.cost_matrix[n1, n2] = cost
 end
 
-function compute_assignment!(problem::AssignmentProblem{T}) where {T<:Real}
-    model = Model(GLPK.Optimizer)
-    n = problem.n
-    @variable(model, x[1:n, 1:n], Bin)
-    @objective(model, Min, sum(problem.cost_matrix[i, j] * x[i, j] for i in 1:n, j in 1:n))
-    @constraint(model, [i=1:n], sum(x[i, j] for j in 1:n) == 1)
-    @constraint(model, [j=1:n], sum(x[i, j] for i in 1:n) == 1)
 
-    optimize!(model)
+"""
+    compute_min_cost_assignment!(problem::AssignmentProblem{T}) where {T<:Real}
 
-    assignments = Dict{Int, Int}()
-    total_cost = 0.0
+Oblicza minimalne koszty przypisania dla zadanego problemu.
 
-    if termination_status(model) == MOI.OPTIMAL
-        for i in 1:n
-            for j in 1:n
-                if value(x[i, j]) > 0.5
-                    assignments[i] = j
-                    total_cost += problem.cost_matrix[i, j]
-                end
-            end
-        end
+# Argumenty
+- `problem::AssignmentProblem{T}` - problem przypisania do rozwiązania
+
+# Zwraca
+- `(cost, assignments)` - krotka zawierająca minimalny koszt oraz listę par dopasowań (wiersz, kolumna)
+
+# Uwaga
+- Do obliczeń używana jest implementacja z `Assignment.jl`.
+- Jeśli koszt wynosi 0 lub mniej, zwracana jest pusta lista przypisań.
+"""
+function compute_min_cost_assignment!(problem::AssignmentProblem{T}) where {T<:Real}
+    sol = find_best_assignment(get_cost_matrix(problem))
+
+    if sol.cost > 0
+        assignments = [(idx.I[1], idx.I[2]) for idx in sol]
     else
-        error("No optimal assignment found")
+        assignments = []
     end
-
-    problem.assignments = assignments
-    problem.total_cost = total_cost
+    
+    return sol.cost, assignments
 end

@@ -1,37 +1,84 @@
-using Test
-using NetworkFlowTransforms
 using GLPK
+using Graphs
+using GraphsFlows
+using NetworkFlowTransforms
+using Test
 
-@testset "MinCostFlow Tests" begin
-    problem = MinCostFlowProblem{Float64}(1, 3)
-    g = problem.graph
-    add_edge!(g, 1, 2, 10.0, 2.0)
-    add_edge!(g, 2, 3, 10.0, 3.0)
-    set_demand!(problem, 1, 5.0)
-    set_demand!(problem, 3, -5.0)
-    @test get_demand(problem, 1) == 5.0
-    @test get_demand(problem, 3) == -5.0
-    @test get_demand(problem, 2) == 0.0
-    compute_min_cost_flow!(problem)
-    @test isapprox(get_min_cost(problem), 25.0; atol=1e-6)
-    @test isapprox(g.edges[1].flow, 5.0; atol=1e-6)
-    @test isapprox(g.edges[2].flow, 5.0; atol=1e-6)
 
-    problem2 = MinCostFlowProblem{Float64}(1, 4)
-    g2 = problem2.graph
-    add_edge!(g2, 1, 2, 4.0, 1.0)
-    add_edge!(g2, 2, 4, 4.0, 1.0)
-    add_edge!(g2, 1, 3, 4.0, 10.0)
-    add_edge!(g2, 3, 4, 4.0, 10.0)
-    set_demand!(problem2, 1, 4.0)
-    set_demand!(problem2, 4, -4.0)
-    @test get_demand(problem2, 1) == 4.0
-    @test get_demand(problem2, 4) == -4.0
-    @test get_demand(problem2, 2) == 0.0
-    compute_min_cost_flow!(problem2)
-    @test isapprox(get_min_cost(problem2), 8.0; atol=1e-6)
-    @test isapprox(g2.edges[1].flow, 4.0; atol=1e-6)
-    @test isapprox(g2.edges[2].flow, 4.0; atol=1e-6)
-    @test isapprox(g2.edges[3].flow, 0.0; atol=1e-6)
-    @test isapprox(g2.edges[4].flow, 0.0; atol=1e-6)
+@testset "Pusty problem" begin
+    mcf = MinCostFlowProblem{Int}(4)
+
+    flow_cost, _ = compute_min_cost_flow!(mcf, 1, 4)
+    @test flow_cost == 0
+end
+
+@testset "Konstruktor przez gotowy graf, wektor popytu, macierz przepustowosci i macierz kosztow" begin
+    flow_graph = DiGraph(4)
+    flow_edges = [
+    (1,2,15,4),(1,3,10,2),(2,4,10,1),(3,4,10,3)
+    ]
+
+    capacity_matrix = zeros(Int, 4, 4)
+    cost_matrix = zeros(Int, 4, 4)
+
+    node_demand = [-20, 0, 0, 20]
+
+    for e in flow_edges
+        u, v, cap, cost = e
+        add_edge!(flow_graph, u, v)
+        capacity_matrix[u, v] = cap
+        cost_matrix[u, v] = cost
+    end
+
+    mcf = MinCostFlowProblem{Int}(flow_graph, node_demand, capacity_matrix, cost_matrix)
+
+    flow_cost, _ = compute_min_cost_flow!(mcf, 1, 4)
+    @test flow_cost == 100
+end
+
+
+@testset "Ustawiony source i sink" begin
+    flow_graph = DiGraph(4)
+    flow_edges = [
+    (1,2,15,4),(1,3,10,2),(2,4,10,1),(3,4,10,3)
+    ]
+
+    capacity_matrix = zeros(Int, 4, 4)
+    cost_matrix = zeros(Int, 4, 4)
+
+    node_demand = [-20, 0, 0, 20]
+
+    for e in flow_edges
+        u, v, cap, cost = e
+        add_edge!(flow_graph, u, v)
+        capacity_matrix[u, v] = cap
+        cost_matrix[u, v] = cost
+    end
+
+    mcf = MinCostFlowProblem{Int}(flow_graph, node_demand, capacity_matrix, cost_matrix)
+
+    set_source!(mcf, 1)
+    set_sink!(mcf, 4)
+    flow_cost, _ = compute_min_cost_flow!(mcf)
+    @test flow_cost == 100
+end
+
+
+@testset "Konstruktor pustego grafu i dodawanie reczne krawedzi" begin
+    flow_edges = [
+    (1, 2, 15, 4), (1, 3, 10, 2), (2, 4, 10, 1), (3, 4, 10, 3)
+    ]
+
+    mcf = MinCostFlowProblem{Int}(4)
+
+    set_node_demand!(mcf, 1, -20)
+    set_node_demand!(mcf, 4, 20)
+
+    for e in flow_edges
+        u, v, cap, cost = e
+        add_edge_mcf!(mcf, u, v, cap, cost)
+    end
+
+    flow_cost, _ = compute_min_cost_flow!(mcf, 1, 4)
+    @test flow_cost == 100
 end
