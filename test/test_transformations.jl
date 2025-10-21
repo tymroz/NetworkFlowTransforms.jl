@@ -142,3 +142,80 @@ end
     flow2, _ = compute_max_flow!(mf2)
     @test w2 == get_sum_of_all_positive_weights(mwc2) - flow2
 end
+
+
+@testset "Shortest Path to Assignment" begin
+    sp = ShortestPathProblem{Int}(4)
+
+    add_edge_sp!(sp, 1, 2, 1)
+    add_edge_sp!(sp, 2, 4, 5)
+    add_edge_sp!(sp, 1, 3, 2)
+    add_edge_sp!(sp, 3, 4, 1)
+
+    asg = shortestPath_to_assignment(sp)
+    @test isa(asg, AssignmentProblem{Int})
+
+    di = compute_shortest_path!(sp)
+    @test di == 3
+
+    res, pairs = compute_min_cost_assignment!(asg)
+    @test res == di
+
+    sp2 = ShortestPathProblem{Int}(4)
+
+    add_edge_sp!(sp2, 1, 2, 1)
+    add_edge_sp!(sp2, 2, 4, 5)
+    add_edge_sp!(sp2, 1, 3, 2)
+    add_edge_sp!(sp2, 3, 4, 1)
+    set_source!(sp2, 2)
+    set_target!(sp2, 4)
+
+    asg2 = shortestPath_to_assignment(sp2)
+    @test isa(asg2, AssignmentProblem{Int})
+
+    di2 = compute_shortest_path!(sp2)
+    @test di2 == 5
+
+    res2, pairs2 = compute_min_cost_assignment!(asg2)
+    @test res2 == di2
+
+
+    sp3 = ShortestPathProblem{Int}(4)
+
+    add_edge_sp!(sp3, 1, 2, 1)
+    add_edge_sp!(sp3, 2, 4, 5)
+    add_edge_sp!(sp3, 1, 3, 2)
+    add_edge_sp!(sp3, 3, 4, 1)
+    set_source!(sp3, 1)
+    set_target!(sp3, 3)
+
+    asg3 = shortestPath_to_assignment(sp3)
+    @test isa(asg3, AssignmentProblem{Int})
+
+    di3 = compute_shortest_path!(sp3)
+    @test di3 == 2
+
+    res3, pairs3 = compute_min_cost_assignment!(asg3)
+    @test res3 == di3
+
+
+    sp4 = ShortestPathProblem{Int}(5)
+
+    add_edge_sp!(sp4, 1, 2, 1)
+    add_edge_sp!(sp4, 2, 4, 5)
+    add_edge_sp!(sp4, 1, 3, 2)
+    add_edge_sp!(sp4, 3, 4, 1)
+    add_edge_sp!(sp4, 2, 5, 8)
+    set_source!(sp4, 2)
+    set_target!(sp4, 4)
+
+    asg4 = shortestPath_to_assignment(sp4)
+    @test isa(asg4, AssignmentProblem{Int})
+
+    di4 = compute_shortest_path!(sp4)
+    @test di4 == 5
+
+    println(get_cost_matrix(asg4))
+    res4, pairs4 = compute_min_cost_assignment!(asg4)
+    @test res4 == di4
+end

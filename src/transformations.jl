@@ -12,7 +12,7 @@ oraz ujemnym koszcie, aby wymusić przesył możliwie maksymalnej ilości przep�
 - `maxFlow_problem::MaxFlowProblem{T}` - problem maksymalnego przepływu do przekształcenia
 
 # Zwraca
-- `MinCostFlowProblem{T}` - utworzony problem minimum cost flow odpowiadający oryginalnemu problemowi maksymalnego przepływu
+- `MinCostFlowProblem{T}` - utworzony problem przepływu o minimalnym koszcie odpowiadający oryginalnemu problemowi maksymalnego przepływu
 
 # Przykład
 ```julia
@@ -55,7 +55,7 @@ zadanego `ShortestPathProblem`.
 - `sp_problem::ShortestPathProblem{T}` - problem najkrótszej ścieżki do przekształcenia
 
 # Zwraca
-- `MinCostFlowProblem{T}` - utworzony problem minimum cost flow odpowiadający oryginalnemu problemowi najkrótszej ścieżki
+- `MinCostFlowProblem{T}` - utworzony problem przepływu o minimalnym koszcie odpowiadający oryginalnemu problemowi najkrótszej ścieżki
 
 # Przykład
 ```julia
@@ -102,7 +102,7 @@ Tworzy instancję `MinCostFlowProblem{T}` wykorzystując macierz kosztów zadane
 - `assignment_problem::AssignmentProblem{T}` - problem dopasowania o minimalnym koszcie do przekształcenia
 
 # Zwraca
-- `MinCostFlowProblem{T}` - utworzony problem minimum cost flow odpowiadający oryginalnemu problemowi dopasowania o minimanlnym koszcie
+- `MinCostFlowProblem{T}` - utworzony problem przepływu o minimalnym koszcie odpowiadający oryginalnemu problemowi dopasowania o minimanlnym koszcie
 
 # Przykład
 ```julia
@@ -259,9 +259,73 @@ function maximumWeightClosure_to_maxFlow(mwc_problem::MaximumWeightClosureProble
 end
 
 
+"""
+    shortestPath_to_assignment(sp_problem::ShortestPathProblem{T}) where {T<:Real}
+
+Transformacja najkrótszej ścieżki do równoważnego problemu dopasowania o minimalnym koszcie.
+
+# Opis
+Tworzy instancję `AssignmentProblem{T}` wykorzystując tę samą strukturę grafu i macierz kosztów
+zadanego `ShortestPathProblem`.
+
+# Argumenty
+- `sp_problem::ShortestPathProblem{T}` - problem najkrótszej ścieżki do przekształcenia
+
+# Zwraca
+- `AssignmentProblem{T}` - utworzony problem dopasowania o najmniejszym koszcie odpowiadający oryginalnemu problemowi najkrótszej ścieżki
+
+# Przykład
+```julia
+sp = ShortestPathProblem{Int}(4)
+add_edge_sp!(sp, 1, 2, 1)
+add_edge_sp!(sp, 2, 4, 5)
+add_edge_sp!(sp, 1, 3, 2)
+add_edge_sp!(sp, 3, 4, 1)
+
+asg = shortestPath_to_assignment(sp)
+pairs = compute_min_cost_assignment!(asg)
+```
+"""
+function shortestPath_to_assignment(sp_problem::ShortestPathProblem{T}) where {T<:Real}
+    graph = get_problem_graph(sp_problem)
+    source = get_source(sp_problem)
+    target = get_target(sp_problem)
+    n = nv(graph) - 1
+    inf_value = sum(abs(get_edge_weight(sp_problem, src(e), dst(e))) for e in edges(graph)) + T(1)
+    asg = AssignmentProblem{T}(n)
+
+    for i in 1:n, j in 1:n
+        set_cost!(asg, i, j, inf_value)
+    end
+
+    for i in 1:(source-1)
+        set_cost!(asg, i, i, zero(T))
+    end
+
+    for i in (source+1):n
+        set_cost!(asg, i, i-1, zero(T))
+    end
+
+    if target <= n
+        for i in target:n
+            set_cost!(asg, i, i, zero(T))
+        end
+    end
+
+    for e in edges(graph)
+        s, d = src(e), dst(e)
+        if s != target && d != source
+            set_cost!(asg, s, d-1, get_edge_weight(sp_problem, s, d))
+        end
+    end
+
+    return asg
+end
+
+
 # TODO
-#SHORTESTpath to ASSIGNMENT, 
 #KNAPSACK to SHORTESTpath, 
+#ConvexFLOW to MCF
 #DYNAMIClotSIZING to MCF/SP, 
 #JUSTINTIME to MCF/SP, 
 #TransformationProblem to MCF/SP

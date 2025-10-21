@@ -131,7 +131,7 @@ function compute_min_cost_assignment!(problem::AssignmentProblem{T}) where {T<:R
     if sol.cost > 0
         assignments = [(idx.I[1], idx.I[2]) for idx in sol]
     else
-        assignments = []
+        assignments = Int[]
     end
     
     return sol.cost, assignments

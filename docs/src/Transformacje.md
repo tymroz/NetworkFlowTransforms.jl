@@ -40,3 +40,13 @@ bipartiteMatching_to_maxFlow(::BipartiteCardinalityMatchingProblem{T}) where T<:
 ```@docs
 maximumWeightClosure_to_maxFlow(::MaximumWeightClosureProblem{T}) where {T<:Real}
 ```
+
+---
+
+## Problem Najkrótszej Ścieżki do Problemu Dopasowania o Minimalnym Koszcie
+
+```@docs
+shortestPath_to_assignment(::ShortestPathProblem{T}) where {T<:Real}
+```
+
+---
