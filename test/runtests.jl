@@ -29,6 +29,10 @@ using Test
         include("test_maximumWeightClosure.jl")
     end
 
+    @testset "Knapsack" begin
+        include("test_knapsack.jl")
+    end
+
     @testset "Transformations" begin
         include("test_transformations.jl")
     end

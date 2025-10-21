@@ -230,3 +230,37 @@ w, n = compute_max_weight_closure!(mwc)
 ```
 
 ---
+
+## Problem Plecakowy
+Moduł `knapsack.jl` implementuje strukturę i funkcje do modelowania problemu plecakowego
+
+```@docs
+KnapsackProblem
+KnapsackProblem(::Int, ::T) where {T<:Real}
+get_nr_of_elements(::KnapsackProblem{T}) where {T<:Real}
+get_capacity(::KnapsackProblem{T}) where {T<:Real}
+get_utilities(::KnapsackProblem{T}) where {T<:Real}
+get_utility(::KnapsackProblem{T}, ::Int) where {T<:Real}
+get_weights(::KnapsackProblem{T}) where {T<:Real}
+get_weight(::KnapsackProblem{T}, ::Int) where {T<:Real}
+set_capacity!(::KnapsackProblem{T}, ::T) where {T<:Real}
+set_utilities!(::KnapsackProblem{T}, ::AbstractVector{T}) where {T<:Real}
+set_utility!(::KnapsackProblem{T}, ::Int, ::T) where {T<:Real}
+set_weights!(::KnapsackProblem{T}, ::AbstractVector{T}) where {T<:Real}
+set_weight!(::KnapsackProblem{T}, ::Int, ::T) where {T<:Real}
+compute_knapsack!(::KnapsackProblem{T}) where {T<:Real}
+```
+
+Przykład użycia
+
+```julia
+utils = [3, 4, 5]
+weis = [2, 3, 4]
+knp = KnapsackProblem{Int}(3, 5)
+set_utilities!(knp, utils)
+set_weights!(knp, weis)
+
+optimal, selected = compute_knapsack!(knp)
+```
+
+---

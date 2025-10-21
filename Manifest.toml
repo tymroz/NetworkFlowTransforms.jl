@@ -2,7 +2,7 @@
 
 julia_version = "1.11.0-rc3"
 manifest_format = "2.0"
-project_hash = "6f15a9a085b2c9bfbd910f207b145377e0b14b66"
+project_hash = "f3e2ef332bb0444a32bf6fef060e82e20a659e64"
 
 [[deps.ANSIColoredPrinters]]
 git-tree-sha1 = "574baf8110975760d391c710b6341da1afa48d8c"
@@ -280,6 +280,12 @@ version = "1.29.1"
 
     [deps.JuMP.weakdeps]
     DimensionalData = "0703355e-b756-11e9-17c0-8b28908087d0"
+
+[[deps.Knapsacks]]
+deps = ["JuMP", "Random"]
+git-tree-sha1 = "47e200c0667f392ba1a65a2c77661e8649b8c23d"
+uuid = "86859df6-51c5-4863-9ac2-2c1ab8e53eb2"
+version = "1.1.0"
 
 [[deps.LEMONGraphs]]
 deps = ["CxxWrap", "Graphs", "LEMON_jll"]

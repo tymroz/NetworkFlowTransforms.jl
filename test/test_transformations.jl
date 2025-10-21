@@ -215,7 +215,6 @@ end
     di4 = compute_shortest_path!(sp4)
     @test di4 == 5
 
-    println(get_cost_matrix(asg4))
     res4, pairs4 = compute_min_cost_assignment!(asg4)
     @test res4 == di4
 end
