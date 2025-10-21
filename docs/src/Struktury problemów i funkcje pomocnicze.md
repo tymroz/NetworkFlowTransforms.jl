@@ -50,8 +50,8 @@ add_edge_mcf!(problem, 2, 4, 10.0, 1.0)
 add_edge_mcf!(problem, 3, 4, 10.0, 1.0)
 
 # Ustawianie zapotrzebowań
-set_node_demand!(problem, 1, 10.0)   # źródło: dostarcza 10 jednostek
-set_node_demand!(problem, 4, -10.0)  # ujście: odbiera 10 jednostek
+set_node_demand!(problem, 1, -10.0)   # źródło: dostarcza 10 jednostek
+set_node_demand!(problem, 4, 10.0)  # ujście: odbiera 10 jednostek
 
 # Ustawianie węzłów źródłowego i ujściowego
 set_source!(problem, 1)

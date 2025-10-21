@@ -153,12 +153,12 @@ Ustawia zapotrzebowanie dla pojedynczego węzła.
 # Argumenty
 - `problem::MinCostFlowProblem{T}` - problem przepływu
 - `node::Int` - indeks węzła
-- `demand::T` - zapotrzebowanie (dodatnie dla źródeł, ujemne dla ujść)
+- `demand::T` - zapotrzebowanie (ujemne dla źródeł, dodatnie dla ujść)
 
 # Przykład
 ```julia
-set_node_demand!(problem, 1, 10.0)  # węzeł 1 jest źródłem o mocy 10
-set_node_demand!(problem, 5, -10.0) # węzeł 5 jest ujściem o mocy 10
+set_node_demand!(problem, 1, -10.0)  # węzeł 1 jest źródłem o mocy 10
+set_node_demand!(problem, 5, 10.0) # węzeł 5 jest ujściem o mocy 10
 ```
 """
 function set_node_demand!(problem::MinCostFlowProblem{T}, node::Int, demand::T) where {T<:Real}
