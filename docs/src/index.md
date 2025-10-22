@@ -7,6 +7,7 @@ Biblioteka wykorzystuje:
 - `GraphsMatching.jl` do rozwiązania problemu [`Problem Maksymalnego Skojarzenia w Grafie Dwudzielnym`](Struktury problemów i funkcje pomocnicze.md#Problem-Maksymalnego-Skojarzenia-w-Grafie-Dwudzielnym)
 - `Assignment.jl` do rozwiązywania problemu [`Problem Dopasowania o Minimalnym Koszcie`](Struktury problemów i funkcje pomocnicze.md#Problem-Dopasowania-o-Minimalnym-Koszcie)
 - `JuMP` i `GLPK` do rozwiązywania problemu [`Problem Zamknięcia o Maksymalnej Wadze`](Struktury problemów i funkcje pomocnicze.md#Problem-Zamknięcia-o-Maksymalnej-Wadze)
+- `Knapsacks.jl` do rozwiązywania problemu [`Problem Plecakowy`](Struktury problemów i funkcje pomocnicze.md#Problem-Plecakowy)
 
 
 ## Instalacja

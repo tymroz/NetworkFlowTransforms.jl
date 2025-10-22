@@ -3,12 +3,12 @@ module NetworkFlowTransforms
 
 export MaxFlowProblem, compute_max_flow!, add_edge_mf!, get_problem_graph, get_capacity_matrix, set_edge_capacity!, set_edges_capacities!, get_source, get_sink, set_source!, set_sink!
 export MinCostFlowProblem, get_problem_graph, get_node_demand, get_nodes_demand_vector, get_edge_capacity_matrix, get_edge_cost_matrix, set_node_demand!, set_nodes_demands!, set_edge_capacity!, set_edges_capacities!, set_edge_cost!, set_edges_costs!, add_edge_mcf!, compute_min_cost_flow!, get_source, get_sink, set_source!, set_sink!
-export ShortestPathProblem, get_problem_graph, get_weights_matrix, get_edge_weight, set_edge_weight!, set_edges_weights!, add_edge_sp!, get_source, get_target, set_source!, set_target!, compute_shortest_path!
+export ShortestPathProblem, get_problem_graph, get_weights_matrix, get_edge_weight, set_edge_weight!, set_edges_weights!, add_edge_sp!, get_source, get_target, set_source!, set_target!, compute_shortest_path!, compute_longest_path!
 export AssignmentProblem, get_cost_matrix, get_cost, get_nr_of_elements_in_each_partition, set_cost!, compute_min_cost_assignment!
 export BipartiteCardinalityMatchingProblem, add_edge_between_partitions!, get_problem_graph, compute_matching!
 export MaximumWeightClosureProblem, get_problem_graph, get_weight, get_nodes_weights, get_sum_of_all_positive_weights, set_weight!, set_nodes_weights!, add_edge_mwc!, compute_max_weight_closure!
 export KnapsackProblem, get_nr_of_elements, get_capacity, get_utilities, get_utility, get_weights, get_weight, set_capacity!, set_utilities!, set_utility!, set_weights!, set_weight!, compute_knapsack!
-export maxFlow_to_minCostFlow, shortestPath_to_minCostFlow, assignment_to_minCostFlow, bipartiteMatching_to_maxFlow, maximumWeightClosure_to_maxFlow, shortestPath_to_assignment
+export maxFlow_to_minCostFlow, shortestPath_to_minCostFlow, assignment_to_minCostFlow, bipartiteMatching_to_maxFlow, maximumWeightClosure_to_maxFlow, shortestPath_to_assignment, knapsack_to_shortestPath
 
 
 include("maxFlow.jl")

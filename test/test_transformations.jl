@@ -43,7 +43,7 @@ end
     mcf = shortestPath_to_minCostFlow(sp)
     @test isa(mcf, MinCostFlowProblem{Int})
 
-    dist = compute_shortest_path!(sp, 1, 4)
+    dist = compute_shortest_path!(sp, false, 1, 4)
     @test dist == 3
 
     f, _ = compute_min_cost_flow!(mcf)
@@ -155,7 +155,7 @@ end
     asg = shortestPath_to_assignment(sp)
     @test isa(asg, AssignmentProblem{Int})
 
-    di = compute_shortest_path!(sp)
+    di = compute_shortest_path!(sp, false)
     @test di == 3
 
     res, pairs = compute_min_cost_assignment!(asg)
@@ -173,7 +173,7 @@ end
     asg2 = shortestPath_to_assignment(sp2)
     @test isa(asg2, AssignmentProblem{Int})
 
-    di2 = compute_shortest_path!(sp2)
+    di2 = compute_shortest_path!(sp2, false)
     @test di2 == 5
 
     res2, pairs2 = compute_min_cost_assignment!(asg2)
@@ -192,7 +192,7 @@ end
     asg3 = shortestPath_to_assignment(sp3)
     @test isa(asg3, AssignmentProblem{Int})
 
-    di3 = compute_shortest_path!(sp3)
+    di3 = compute_shortest_path!(sp3, false)
     @test di3 == 2
 
     res3, pairs3 = compute_min_cost_assignment!(asg3)
@@ -212,9 +212,46 @@ end
     asg4 = shortestPath_to_assignment(sp4)
     @test isa(asg4, AssignmentProblem{Int})
 
-    di4 = compute_shortest_path!(sp4)
+    di4 = compute_shortest_path!(sp4, false)
     @test di4 == 5
 
     res4, pairs4 = compute_min_cost_assignment!(asg4)
     @test res4 == di4
+end
+
+
+@testset "Knapsack to Shortest Path" begin
+    n = 3
+    cap = 5
+    utils = [3, 4, 5]
+    weis = [2, 3, 4]
+    knp = KnapsackProblem{Int}(n, cap)
+    set_utilities!(knp, utils)
+    set_weights!(knp, weis)
+
+    optimal, selected = compute_knapsack!(knp)
+    @test optimal == 7
+    @test selected == [1,2]
+
+    sp = knapsack_to_shortestPath(knp)
+    @test isa(sp, ShortestPathProblem{Int})
+
+    dist = compute_shortest_path!(sp, true)
+    @test abs(dist) == optimal
+    
+    
+    utils2 = [40, 15, 20, 10]
+    weis2 = [4, 2, 3, 1]
+    knp2 = KnapsackProblem{Int}(4, 6)
+    set_utilities!(knp2, utils2)
+    set_weights!(knp2, weis2)
+
+    optimal2, selected2 = compute_knapsack!(knp2)
+    @test optimal2 == 55
+
+    sp2 = knapsack_to_shortestPath(knp2)
+    @test isa(sp2, ShortestPathProblem{Int})    
+
+    dist2 = compute_shortest_path!(sp2, true)
+    @test abs(dist2) == optimal2
 end

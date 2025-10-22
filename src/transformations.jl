@@ -323,8 +323,73 @@ function shortestPath_to_assignment(sp_problem::ShortestPathProblem{T}) where {T
 end
 
 
+"""
+    knapsack_to_shortestPath(knp_problem::KnapsackProblem{T}) where {T<:Real}
+
+Transformacja problemu plecakowego do równoważnego problemu najkrótszej ścieżki.
+
+# Opis
+Tworzy instancję `ShortestPathProblem{T}` wykorzystując pojemność plecaka, wektory wag i użyteczności
+zadanego `KnapsackProblem`.
+
+# Argumenty
+- `knp_problem::KnapsackProblem{T}` - problem plecakowy do przekształcenia
+
+# Zwraca
+- `ShortestPathProblem{T}` - utworzony problem najkrótszej ścieżki odpowiadający oryginalnemu problemowi plecakowemu
+
+# Przykład
+```julia
+utils = [40, 15, 20, 10]
+weis = [4, 2, 3, 1]
+knp = KnapsackProblem{Int}(4, 6)
+set_utilities!(knp, utils)
+set_weights!(knp, weis)
+
+sp = knapsack_to_shortestPath(knp)    
+dist = compute_shortest_path!(sp, true)
+```
+"""
+function knapsack_to_shortestPath(knp_problem::KnapsackProblem{T}) where {T<:Real}
+    n = get_nr_of_elements(knp_problem)
+    cap = get_capacity(knp_problem)
+    utilities = get_utilities(knp_problem)
+    weights = get_weights(knp_problem)
+    
+    graph_size = (cap + 1) * n + 2
+    source = graph_size - 1
+    target = graph_size
+    sp = ShortestPathProblem{T}(graph_size)
+    set_source!(sp, source)
+    set_target!(sp, target)
+    
+    add_edge_sp!(sp, source, 1, zero(T))
+    add_edge_sp!(sp, source, n * weights[1] + 1, -utilities[1])
+    
+    node_index(item, capacity_used) = item + capacity_used * n
+    
+    for capacity_used in 0:cap
+        add_edge_sp!(sp, node_index(n, capacity_used), target, zero(T))
+        
+        for item in 1:(n-1)
+            add_edge_sp!(sp, node_index(item, capacity_used), node_index(item + 1, capacity_used), zero(T))
+        end
+        
+        if capacity_used < cap
+            for item in 1:(n-1)
+                new_capacity = capacity_used + weights[item + 1]
+                if new_capacity <= cap
+                    add_edge_sp!(sp, node_index(item, capacity_used), node_index(item + 1, new_capacity), -utilities[item + 1])
+                end
+            end
+        end
+    end
+    
+    return sp
+end
+
+
 # TODO
-#KNAPSACK to SHORTESTpath, 
 #ConvexFLOW to MCF
 #DYNAMIClotSIZING to MCF/SP, 
 #JUSTINTIME to MCF/SP, 

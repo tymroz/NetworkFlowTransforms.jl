@@ -179,30 +179,34 @@ set_target!(problem::ShortestPathProblem{T}, target::Int) where {T<:Real} = (pro
 
 
 """
-    compute_shortest_path!(problem; source=nothing, target=nothing)
+    compute_shortest_path!(problem::ShortestPathProblem{T}, has_negative_edges::Bool, source::Union{Int, Nothing} = nothing, target::Union{Int, Nothing} = nothing) where {T<:Real}
 
-Oblicza najkrótszą odległość z `source` do `target` używając Dijkstry.
+Oblicza najkrótszą odległość z `source` do `target` używając Dijkstry jeśli graf ma tylko nieujemne wagi krawędzi lub Bellman-Ford jeśli w grafie są ujemne wagi krawędzi.
 
 Argumenty:
 - `problem::ShortestPathProblem{T}` - problem zdefiniowany przez graf i macierz wag
+- `has_negative_edges` - zmienna boolowska określająca czy w grafie są ujemne wagi krawędzi (true -> ma ujemne wagi, false -> ma nieujemne wagi)
 - `source::Union{Int, Nothing}` - (opcjonalne) nadpisanie wierzchołka źródłowego
 - `target::Union{Int, Nothing}` - (opcjonalne) nadpisanie wierzchołka docelowego
 
 Zwraca:
 - odległość typu `T` z `source` do `target` (może być `Inf` jeśli brak ścieżki)
 """
-function compute_shortest_path!(problem::ShortestPathProblem{T}, source::Union{Int, Nothing} = nothing, target::Union{Int, Nothing} = nothing) where {T<:Real}
-    if source != nothing
-        set_source!(problem, source)
+function compute_shortest_path!(problem::ShortestPathProblem{T}, has_negative_edges::Bool, source::Union{Int, Nothing} = nothing, target::Union{Int, Nothing} = nothing) where {T<:Real}
+    source = isnothing(source) ? get_source(problem) : source
+    target = isnothing(target) ? get_target(problem) : target
+    
+    set_source!(problem, source)
+    set_target!(problem, target)
+    
+    weights = get_weights_matrix(problem)
+    graph = get_problem_graph(problem)
+    
+    result = if has_negative_edges
+        bellman_ford_shortest_paths(graph, source, weights)
     else
-        source = get_source(problem)
+        dijkstra_shortest_paths(graph, source, weights)
     end
-    if target != nothing
-        set_target!(problem, target)
-    else
-        target = get_target(problem)
-    end
-
-    dijk = dijkstra_shortest_paths(get_problem_graph(problem), source, get_weights_matrix(problem))
-    return dijk.dists[target]
+    
+    return result.dists[target]
 end

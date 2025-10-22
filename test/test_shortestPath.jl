@@ -5,7 +5,7 @@ using Test
 @testset "Pusty problem" begin
     sp = ShortestPathProblem{Int}(4)
 
-    dist = compute_shortest_path!(sp, 1, 4)
+    dist = compute_shortest_path!(sp, false, 1, 4)
     @test dist == typemax(Int)
 end
 
@@ -25,7 +25,7 @@ end
 
     sp = ShortestPathProblem{Int}(sp_graph, weights_matrix, 1, 4)
 
-    dist = compute_shortest_path!(sp)
+    dist = compute_shortest_path!(sp, false)
     @test dist == 3
 end
 
@@ -43,7 +43,7 @@ end
 
     set_source!(sp, 1)
     set_target!(sp, 4)
-    dist = compute_shortest_path!(sp)
+    dist = compute_shortest_path!(sp, false)
     @test dist == 3
 end
 
@@ -59,6 +59,6 @@ end
         add_edge_sp!(sp, u, v, w)
     end
 
-    dist = compute_shortest_path!(sp, 1, 4)
+    dist = compute_shortest_path!(sp, false, 1, 4)
     @test dist == 3
 end

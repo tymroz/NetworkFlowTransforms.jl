@@ -50,3 +50,9 @@ shortestPath_to_assignment(::ShortestPathProblem{T}) where {T<:Real}
 ```
 
 ---
+
+## Problem Plecakowy do Problemu Najkrótszej Ścieżki
+
+```@docs
+knapsack_to_shortestPath(::KnapsackProblem{T}) where {T<:Real}
+```

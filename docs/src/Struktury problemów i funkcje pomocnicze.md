@@ -124,7 +124,7 @@ get_source(::ShortestPathProblem{T}) where T<:Real
 get_target(::ShortestPathProblem{T}) where T<:Real
 set_source!(::ShortestPathProblem{T}, ::Int) where T<:Real
 set_target!(::ShortestPathProblem{T}, ::Int) where T<:Real
-compute_shortest_path!(::ShortestPathProblem{T}) where T<:Real
+compute_shortest_path!(::ShortestPathProblem{T}, ::Bool) where T<:Real
 ```
 
 Przykład użycia
@@ -145,7 +145,7 @@ set_source!(problem, 1)
 set_target!(problem, 5)
 
 # Obliczenie najkrótszej odległości
-dist = compute_shortest_path!(problem)
+dist = compute_shortest_path!(problem, false)
 ```
 
 ---
