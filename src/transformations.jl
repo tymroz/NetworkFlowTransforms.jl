@@ -93,16 +93,16 @@ end
 """
     assignment_to_minCostFlow(assignment_problem::AssignmentProblem{T}) where {T<:Real}
 
-Transformacja dopasowania o minimalnym koszcie do równoważnego problemu przepływu o minimalnym koszcie.
+Transformacja przydziału do równoważnego problemu przepływu o minimalnym koszcie.
 
 # Opis
 Tworzy instancję `MinCostFlowProblem{T}` wykorzystując macierz kosztów zadanego `AssignmentProblem`.
 
 # Argumenty
-- `assignment_problem::AssignmentProblem{T}` - problem dopasowania o minimalnym koszcie do przekształcenia
+- `assignment_problem::AssignmentProblem{T}` - problem przydziału do przekształcenia
 
 # Zwraca
-- `MinCostFlowProblem{T}` - utworzony problem przepływu o minimalnym koszcie odpowiadający oryginalnemu problemowi dopasowania o minimanlnym koszcie
+- `MinCostFlowProblem{T}` - utworzony problem przepływu o minimalnym koszcie odpowiadający oryginalnemu problemowi przydziału
 
 # Przykład
 ```julia
@@ -199,16 +199,16 @@ end
 """
     maximumWeightClosure_to_maxFlow(mwc_problem::MaximumWeightClosureProblem{T}) where {T<:Real}
 
-Transformacja zamknięcia o maksymalnej wadze do równoważnego problemu maksymalnego przepływu.
+Transformacja domknięcia o maksymalnej wadze do równoważnego problemu maksymalnego przepływu.
 
 # Opis
 Tworzy instancję `MaxFlowProblem{T}` wykorzystując graf i wagi zadanego `MaximumWeightClosureProblem`.
 
 # Argumenty
-- `mwc_problem::MaximumWeightClosureProblem{T}` - problem zamknięcia o maksymalnej wadze do przekształcenia
+- `mwc_problem::MaximumWeightClosureProblem{T}` - problem domknięcia o maksymalnej wadze do przekształcenia
 
 # Zwraca
-- `MaxFlowProblem{T}` - utworzony problem maksymalnego przepływu odpowiadający oryginalnemu problemowi zamknięcia o maksymalnej wadze
+- `MaxFlowProblem{T}` - utworzony problem maksymalnego przepływu odpowiadający oryginalnemu problemowi domknięcia o maksymalnej wadze
 
 # Uwaga
 Należy pamiętać, że po transformacji i wyznaczeniu maksymalnego przepływu dla nowego problemu `MaxFLowProblem` wartość maksymalnego przepływu nie jest równa wadze maksymalnego domknięcia. Wtedy zachodzi równość `waga_maks_zamkniecia == suma_dodatnich_wag_MCW - maksymalny_przepływ` 

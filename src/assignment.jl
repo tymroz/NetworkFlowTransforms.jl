@@ -5,7 +5,7 @@ using SparseArrays
 """
     AssignmentProblem{T<:Real}
 
-Struktura reprezentująca problem przypisania (assignment problem).
+Struktura reprezentująca problem przydziału.
 
 # Pola
 - `cost_matrix::SparseMatrixCSC{T,Int}` - kwadratowa macierz kosztów
@@ -42,7 +42,7 @@ end
 """
     AssignmentProblem{T}(n::Int) where {T<:Real}
 
-Konstruktor tworzący pusty problem przypisania z zadaną liczbą elementów w każdej partycji.
+Konstruktor tworzący pusty problem przydziału z zadaną liczbą elementów w każdej partycji.
 
 # Argumenty
 - `n::Int` - liczba elementów w każdej partycji (rozmiar macierzy kosztów)
@@ -97,7 +97,7 @@ end
 """
     set_cost!(problem::AssignmentProblem{T}, n1::Int, n2::Int, cost::T) where {T<:Real}
 
-Ustawia koszt przypisania elementu n1 do elementu n2.
+Ustawia koszt przydziału elementu n1 do elementu n2.
 
 # Argumenty
 - `problem::AssignmentProblem{T}` - problem przypisania
@@ -113,10 +113,10 @@ end
 """
     compute_min_cost_assignment!(problem::AssignmentProblem{T}) where {T<:Real}
 
-Oblicza minimalne koszty przypisania dla zadanego problemu.
+Oblicza minimalne koszty przydziału dla zadanego problemu.
 
 # Argumenty
-- `problem::AssignmentProblem{T}` - problem przypisania do rozwiązania
+- `problem::AssignmentProblem{T}` - problem przydziału do rozwiązania
 
 # Zwraca
 - `(cost, assignments)` - krotka zawierająca minimalny koszt oraz listę par dopasowań (wiersz, kolumna)

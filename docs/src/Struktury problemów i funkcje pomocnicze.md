@@ -150,8 +150,8 @@ dist = compute_shortest_path!(problem, false)
 
 ---
 
-## Problem Dopasowania o Minimalnym Koszcie
-Moduł `assignment.jl` implementuje strukturę i funkcje do modelowania problemu dopasowania o minimalnym koszcie.
+## Problem Przydziału
+Moduł `assignment.jl` implementuje strukturę i funkcje do modelowania problemu przydziału.
 
 ```@docs
 AssignmentProblem
@@ -195,8 +195,8 @@ compute_matching!(::BipartiteCardinalityMatchingProblem{T}) where {T<:Real}
 
 ---
 
-## Problem Zamknięcia o Maksymalnej Wadze
-Moduł `maximumWeightClosure.jl` implementuje strukturę i funkcje do modelowania problemu zamknięcia o maksymalnej wadze.
+## Problem Domknięcia o Maksymalnej Wadze
+Moduł `maximumWeightClosure.jl` implementuje strukturę i funkcje do modelowania problemu dommknięcia o maksymalnej wadze.
 
 ```@docs
 MaximumWeightClosureProblem

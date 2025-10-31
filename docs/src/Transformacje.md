@@ -19,7 +19,7 @@ shortestPath_to_minCostFlow(::ShortestPathProblem{T}) where T<:Real
 
 ---
 
-## Problem Dopasowania o Minimalnym Koszcie do Problemu Przepływu o Minimalnym Koszcie
+## Problem Przydziału do Problemu Przepływu o Minimalnym Koszcie
 
 ```@docs
 assignment_to_minCostFlow(::AssignmentProblem{T}) where T<:Real
@@ -35,7 +35,7 @@ bipartiteMatching_to_maxFlow(::BipartiteCardinalityMatchingProblem{T}) where T<:
 
 ---
 
-## Problem Zamknięcia o Maksymalnej Wadze do Problemu Maksymalnego Przepływu
+## Problem Domknięcia o Maksymalnej Wadze do Problemu Maksymalnego Przepływu
 
 ```@docs
 maximumWeightClosure_to_maxFlow(::MaximumWeightClosureProblem{T}) where {T<:Real}
@@ -43,7 +43,7 @@ maximumWeightClosure_to_maxFlow(::MaximumWeightClosureProblem{T}) where {T<:Real
 
 ---
 
-## Problem Najkrótszej Ścieżki do Problemu Dopasowania o Minimalnym Koszcie
+## Problem Najkrótszej Ścieżki do Problemu Przydziału
 
 ```@docs
 shortestPath_to_assignment(::ShortestPathProblem{T}) where {T<:Real}
