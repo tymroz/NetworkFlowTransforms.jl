@@ -264,3 +264,47 @@ optimal, selected = compute_knapsack!(knp)
 ```
 
 ---
+
+## Problem Przepływu o Wypukłym Koszcie 
+Moduł `convexCostFLow.jl` implementuje strukturę i funkcje do modelowania Problemu Przepływu o Wypukłym Koszcie 
+
+```@docs
+ConvexCostFlowProblem
+ConvexCostFlowProblem(::Int) where {T<:Real}
+get_problem_graph(::ConvexCostFlowProblem{T}) where {T<:Real}
+get_node_demand(::ConvexCostFlowProblem{T}, node::Int) where {T<:Real}
+get_nodes_demand_vector(::ConvexCostFlowProblem{T}) where {T<:Real}
+get_edge_capacity_matrix(::ConvexCostFlowProblem{T}) where {T<:Real}
+get_edge_cost_function(::ConvexCostFlowProblem{T}, ::Int, ::Int) where {T<:Real}
+get_edge_cost_functions_matrix(::ConvexCostFlowProblem{T}) where {T<:Real}
+set_node_demand!(::ConvexCostFlowProblem{T}, ::Int, ::T) where {T<:Real}
+set_nodes_demands!(::ConvexCostFlowProblem{T}, ::AbstractVector{T}) where {T<:Real}
+set_edge_capacity!(::ConvexCostFlowProblem{T}, ::Int, ::Int, ::T) where {T<:Real}
+set_edges_capacities!(::ConvexCostFlowProblem{T}, ::AbstractMatrix{T}) where {T<:Real}
+set_edge_cost_function!(::ConvexCostFlowProblem{T}, ::Int, ::Int, ::Function) where {T<:Real}
+add_edge_ccf!(::ConvexCostFlowProblem{T}, ::Int, ::Int, ::T, ::Function) where {T<:Real}
+get_source(::ConvexCostFlowProblem)
+get_sink(::ConvexCostFlowProblem)
+set_source!(::ConvexCostFlowProblem, ::Int)
+set_sink!(::ConvexCostFlowProblem, ::Int)
+compute_convex_cost_flow!(::ConvexCostFlowProblem{T}, ::Union{Int, Nothing}, ::Union{Int, Nothing}) where {T<:Real}
+```
+
+Przykład użycia
+
+```julia
+problem = ConvexCostFlowProblem{Float64}(3)
+add_edge_ccf!(problem, 1, 2, 10.0, x -> x^2)
+add_edge_ccf!(problem, 2, 3, 10.0, x -> x^2)
+add_edge_ccf!(problem, 1, 3, 10.0, x -> 4*x^2)
+
+set_source!(problem, 1)
+set_sink!(problem, 3)
+
+set_node_demand!(problem, 1, -2.0)
+set_node_demand!(problem, 3, 2.0)
+
+cost, flow = compute_convex_cost_flow!(problem)
+```
+
+---

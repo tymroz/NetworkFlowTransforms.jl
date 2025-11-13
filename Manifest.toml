@@ -2,7 +2,7 @@
 
 julia_version = "1.11.0-rc3"
 manifest_format = "2.0"
-project_hash = "f3e2ef332bb0444a32bf6fef060e82e20a659e64"
+project_hash = "ac8a0ef6a17e30dea0ea226f0c5ce806e39899bf"
 
 [[deps.ANSIColoredPrinters]]
 git-tree-sha1 = "574baf8110975760d391c710b6341da1afa48d8c"

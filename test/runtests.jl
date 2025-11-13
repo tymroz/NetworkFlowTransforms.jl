@@ -33,6 +33,10 @@ using Test
         include("test_knapsack.jl")
     end
 
+    @testset "Convex Cost Flow" begin
+        include("test_convexCostFlow.jl")
+    end
+
     @testset "Transformations" begin
         include("test_transformations.jl")
     end
