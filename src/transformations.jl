@@ -389,8 +389,120 @@ function knapsack_to_shortestPath(knp_problem::KnapsackProblem{T}) where {T<:Rea
 end
 
 
+"""
+    convexCostFlow_to_minCostFlow(ccf_problem::ConvexCostFlowProblem{T}) where {T<:Real}
+
+Transformacja problemu przepływu o koszcie wypukłym do równoważnego problemu przepływu o minimalnym koszcie.
+
+# Opis
+Tworzy instancję `MinCostFlowProblem{T}` wykorzystując strukturę grafu, pojemności krawędzi, funkcje kosztu na krawędziach, wektor popytu/podaży 
+zadanego `ConvexCostFlowProblem`.
+
+# Argumenty
+- `ccf_problem::ConvexCostFlowProblem{T}` - problem przepływu o koszcie wypukłym do przekształcenia
+
+# Zwraca
+- `MinCostFlowProblem{T}` - utworzony problem przepływu o minimalnym koszcie odpowiadający oryginalnemu problemowi przepływu o koszcie wypukłym 
+
+# Przykład
+```julia
+problem = ConvexCostFlowProblem{Float64}(3)
+    
+add_edge_ccf!(problem, 1, 2, 10.0, x -> x^2)
+add_edge_ccf!(problem, 2, 3, 10.0, x -> x^2)
+add_edge_ccf!(problem, 1, 3, 10.0, x -> 4*x^2)
+
+set_source!(problem, 1)
+set_sink!(problem, 3)
+
+set_node_demand!(problem, 1, -2.0)
+set_node_demand!(problem, 3, 2.0)
+
+mcf = convexCostFlow_to_minCostFlow(problem)
+mcf_cost, mcf_flow = compute_min_cost_flow!(mcf)
+```
+"""
+function convexCostFlow_to_minCostFlow(ccf_problem::ConvexCostFlowProblem{T}) where {T<:Real}
+    graph = get_problem_graph(ccf_problem)
+    n = nv(graph)
+
+    cap_mat = get_edge_capacity_matrix(ccf_problem)
+    demand = get_nodes_demand_vector(ccf_problem)
+
+    total_extra_nodes = 0
+    segments_per_edge = Dict{Tuple{Int,Int}, Vector{Tuple{Int,Float64}}}() 
+
+    for e in edges(graph)
+        i = src(e); j = dst(e)
+        cap = cap_mat[i, j]
+
+        if cap <= zero(T)
+            continue
+        end
+
+        capf = Float64(cap)
+        cap_round = round(capf)
+        cap_int = Int(cap_round)
+
+        f = get_edge_cost_function(ccf_problem, i, j)
+
+        if f === nothing
+            segments_per_edge[(i,j)] = [ (cap_int, 0.0) ]
+            continue
+        end
+
+        segs = Vector{Tuple{Int,Float64}}()
+        prev_x = 0.0
+        prev_delta = -typemax(T)
+
+        for k in 1:cap_int
+            x = Float64(k)
+            delta_f = Float64(f(x)) - Float64(f(prev_x))
+            if k > 1 && delta_f + 1e-12 < prev_delta
+                throw(ArgumentError("Funkcja kosztu na krawędzi ($i,$j) nie ma niemalejących kosztów krańcowych (nie-wypukła / nie-monotoniczna)."))
+            end
+            push!(segs, (1, delta_f))
+            prev_x = x
+            prev_delta = delta_f
+        end
+
+        segments_per_edge[(i,j)] = segs
+        total_extra_nodes += length(segs)
+    end
+
+    mcf = MinCostFlowProblem{T}(n + total_extra_nodes)
+
+    new_demands = vcat(collect(demand), zeros(T, total_extra_nodes))
+    set_nodes_demands!(mcf, new_demands)
+
+    next_node = n
+    for ((i,j), segs) in segments_per_edge
+        if length(segs) == 1 && segs[1][2] == 0.0 && segs[1][1] != 1
+            cap_units = segs[1][1]
+            add_edge_mcf!(mcf, i, j, T(cap_units), zero(T))
+            continue
+        end
+
+        for (unit, delta_cost) in segs
+            if unit != 1
+                add_edge_mcf!(mcf, i, j, T(unit), T(delta_cost / unit))
+                continue
+            end
+
+            next_node += 1
+            add_edge_mcf!(mcf, i, next_node, one(T), T(delta_cost))
+            add_edge_mcf!(mcf, next_node, j, one(T), zero(T))
+        end
+    end
+
+    set_source!(mcf, get_source(ccf_problem))
+    set_sink!(mcf, get_sink(ccf_problem))
+
+    return mcf
+end
+
+
 # TODO
-#ConvexFLOW to MCF
 #DYNAMIClotSIZING to MCF/SP
 #LOWERBOUND to NOLOWERBOUND MCF
 #JUSTINTIME to MCF/SP

@@ -255,3 +255,35 @@ end
     dist2 = compute_shortest_path!(sp2, true)
     @test abs(dist2) == optimal2
 end
+
+
+@testset "Convex Cost Flow to Min Cost Flow" begin
+    problem2 = ConvexCostFlowProblem{Float64}(2)
+    add_edge_ccf!(problem2, 1, 2, 10.0, x -> 2*x^2 + 3*x)
+    set_source!(problem2, 1)
+    set_sink!(problem2, 2)
+    set_node_demand!(problem2, 1, -3.0)
+    set_node_demand!(problem2, 2, 3.0)
+    cost2, flow2 = compute_convex_cost_flow!(problem2)
+    @test cost2 == 27
+
+    mcf2 = convexCostFlow_to_minCostFlow(problem2)
+    @test isa(mcf2, MinCostFlowProblem{Float64})
+    mcf_cost2, mcf_flow2 = compute_min_cost_flow!(mcf2)
+    @test mcf_cost2 == cost2
+
+
+    problem = ConvexCostFlowProblem{Float64}(2)
+    add_edge_ccf!(problem, 1, 2, 10.0, x -> x^2)
+    set_source!(problem, 1)
+    set_sink!(problem, 2)
+    set_node_demand!(problem, 1, -5.0)
+    set_node_demand!(problem, 2, 5.0)
+    cost, flow = compute_convex_cost_flow!(problem)
+    @test cost == 25
+
+    mcf = convexCostFlow_to_minCostFlow(problem)
+    @test isa(mcf, MinCostFlowProblem{Float64})
+    mcf_cost, mcf_flow = compute_min_cost_flow!(mcf)
+    @test mcf_cost == cost
+end

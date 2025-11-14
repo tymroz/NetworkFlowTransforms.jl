@@ -9,7 +9,7 @@ export BipartiteCardinalityMatchingProblem, add_edge_between_partitions!, get_pr
 export MaximumWeightClosureProblem, get_problem_graph, get_weight, get_nodes_weights, get_sum_of_all_positive_weights, set_weight!, set_nodes_weights!, add_edge_mwc!, compute_max_weight_closure!
 export KnapsackProblem, get_nr_of_elements, get_capacity, get_utilities, get_utility, get_weights, get_weight, set_capacity!, set_utilities!, set_utility!, set_weights!, set_weight!, compute_knapsack!
 export ConvexCostFlowProblem, get_problem_graph, get_node_demand, get_nodes_demand_vector, get_edge_capacity_matrix, get_edge_cost_function, get_edge_cost_functions_matrix, set_node_demand!, set_nodes_demands!, set_edge_capacity!, set_edges_capacities!, set_edge_cost_function!, add_edge_ccf!, compute_convex_cost_flow!, get_source, get_sink, set_source!, set_sink!
-export maxFlow_to_minCostFlow, shortestPath_to_minCostFlow, assignment_to_minCostFlow, bipartiteMatching_to_maxFlow, maximumWeightClosure_to_maxFlow, shortestPath_to_assignment, knapsack_to_shortestPath
+export maxFlow_to_minCostFlow, shortestPath_to_minCostFlow, assignment_to_minCostFlow, bipartiteMatching_to_maxFlow, maximumWeightClosure_to_maxFlow, shortestPath_to_assignment, knapsack_to_shortestPath, convexCostFlow_to_minCostFlow
 
 
 include("maxFlow.jl")
