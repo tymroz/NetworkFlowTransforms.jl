@@ -336,3 +336,33 @@ compute_dynamic_lot_sizing!(problem::DynamicLotSizingProblem{T}) where {T<:Real}
 ```
 
 ---
+
+## Problem Przepływu o Minimalnym Koszcie z Niezerowymi Dolnymi Ograniczeniami Przepływu
+
+```@docs
+NonzeroLowerBoundsMCFProblem
+NonzeroLowerBoundsMCFProblem(::Int) where {T<:Real}
+get_problem_graph(::NonzeroLowerBoundsMCFProblem{T}) where {T<:Real}
+get_node_demand(::NonzeroLowerBoundsMCFProblem{T}, ::Int) where {T<:Real}
+get_nodes_demand_vector(::NonzeroLowerBoundsMCFProblem{T}) where {T<:Real}
+get_edge_lower_bound_matrix(::NonzeroLowerBoundsMCFProblem{T}) where {T<:Real}
+get_edge_capacity_matrix(::NonzeroLowerBoundsMCFProblem{T}) where {T<:Real}
+get_edge_cost_matrix(::NonzeroLowerBoundsMCFProblem{T}) where {T<:Real}
+set_node_demand!(::NonzeroLowerBoundsMCFProblem{T}, ::Int, ::T) where {T<:Real}
+set_nodes_demands!(::NonzeroLowerBoundsMCFProblem{T}, ::AbstractVector{T}) where {T<:Real}
+set_edge_lower_bound!(::NonzeroLowerBoundsMCFProblem{T}, ::Int, ::Int, ::T) where {T<:Real}
+set_edges_lower_bounds!(::NonzeroLowerBoundsMCFProblem{T}, ::AbstractMatrix{T}) where {T<:Real}
+set_edge_capacity!(::NonzeroLowerBoundsMCFProblem{T}, ::Int, ::Int, ::T) where {T<:Real}
+set_edges_capacities!(::NonzeroLowerBoundsMCFProblem{T}, ::AbstractMatrix{T}) where {T<:Real}
+set_edge_cost!(::NonzeroLowerBoundsMCFProblem{T}, ::Int, ::Int, ::T) where {T<:Real}
+set_edges_costs!(::NonzeroLowerBoundsMCFProblem{T}, ::AbstractMatrix{T}) where {T<:Real}
+add_edge_nzlb!(::NonzeroLowerBoundsMCFProblem{T}, ::Int, ::Int, ::T, ::T, ::T) where {T<:Real}
+get_source(::NonzeroLowerBoundsMCFProblem)
+get_sink(::NonzeroLowerBoundsMCFProblem)
+set_source!(::NonzeroLowerBoundsMCFProblem, ::Int)
+set_sink!(::NonzeroLowerBoundsMCFProblem, ::Int)
+compute_nonzero_lower_bounds_mcf!(::NonzeroLowerBoundsMCFProblem{T}, ::Union{Int, Nothing}, ::Union{Int, Nothing}) where {T<:Real}
+
+```
+
+---

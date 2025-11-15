@@ -587,9 +587,8 @@ set_node_demand!(nzlb, 5, 20.0)
 set_source!(nzlb, 1)
 set_sink!(nzlb, 5)
 
-mcf, base_cost = nonzeroLowerBoundsMCF_to_minCostFlow(nzlb)
+mcf = nonzeroLowerBoundsMCF_to_minCostFlow(nzlb)
 flow_cost, flow = compute_min_cost_flow!(mcf)
-total_cost = flow_cost
 ```
 """
 function nonzeroLowerBoundsMCF_to_minCostFlow(nzlb_problem::NonzeroLowerBoundsMCFProblem{T}) where {T<:Real}

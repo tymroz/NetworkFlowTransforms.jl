@@ -74,3 +74,11 @@ dynamicLotSizing_to_minCostFlow(::DynamicLotSizingProblem{T}) where {T<:Real}
 ```
 
 ---
+
+## Problem Przepływu o Minimalnym Koszcie z Niezerowymi Dolnymi Ograniczeniami Przepływu do Problemu Przepływu o Minimalnym Koszcie
+
+```@docs
+nonzeroLowerBoundsMCF_to_minCostFlow(::NonzeroLowerBoundsMCFProblem{T}) where {T<:Real}
+```
+
+---
