@@ -41,6 +41,10 @@ using Test
         include("test_dynamicLotSizing.jl")
     end
 
+    @testset "Nonzero Lower Bounds MCF" begin
+        include("test_nonZeroLowerBoundsMCF.jl")
+    end
+
     @testset "Transformations" begin
         include("test_transformations.jl")
     end

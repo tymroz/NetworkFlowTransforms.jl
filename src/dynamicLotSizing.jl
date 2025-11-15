@@ -399,7 +399,7 @@ set_demands!(problem, [10.0, 15.0, 20.0, 12.0, 8.0])
 set_production_costs!(problem, [5.0, 5.5, 5.2, 5.8, 5.3])
 set_inventory_costs!(problem, [1.0, 1.0, 1.0, 1.0])
 
-cost, prod, inv = solve_dynamic_lot_sizing(problem)
+cost, prod, inv = compute_dynamic_lot_sizing!(problem)
 println("Optymalny koszt całkowity: ", cost)
 println("Produkcja w każdym okresie: ", prod)
 println("Zapasy na koniec okresów: ", inv)

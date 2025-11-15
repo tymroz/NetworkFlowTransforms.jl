@@ -566,6 +566,65 @@ function dynamicLotSizing_to_minCostFlow(dls_problem::DynamicLotSizingProblem{T}
     return mcf_problem
 end
 
-# TODO
-#LOWERBOUND to NOLOWERBOUND MCF
-#JUSTINTIME to MCF/SP
+
+"""
+    nonzeroLowerBoundsMCF_to_minCostFlow(nzlb_problem::NonzeroLowerBoundsMCFProblem{T}) where {T<:Real}
+
+Transformuje problem MCF z niezerowymi dolnymi ograniczeniami na standardowy problem minimum cost flow.
+
+# Argumenty
+- `nzlb_problem::NonzeroLowerBoundsMCFProblem{T}` - problem z niezerowymi dolnymi ograniczeniami
+
+# Zwraca
+- `mcf_problem::MinCostFlowProblem{T}` - przekształcony standardowy problem MCF
+
+# Przykład
+```julia
+nzlb = NonzeroLowerBoundsMCFProblem{Float64}(5)
+add_edge_nzlb!(nzlb, 1, 2, 5.0, 15.0, 3.0)
+set_node_demand!(nzlb, 1, -20.0)
+set_node_demand!(nzlb, 5, 20.0)
+set_source!(nzlb, 1)
+set_sink!(nzlb, 5)
+
+mcf, base_cost = nonzeroLowerBoundsMCF_to_minCostFlow(nzlb)
+flow_cost, flow = compute_min_cost_flow!(mcf)
+total_cost = flow_cost
+```
+"""
+function nonzeroLowerBoundsMCF_to_minCostFlow(nzlb_problem::NonzeroLowerBoundsMCFProblem{T}) where {T<:Real}
+    n = nv(nzlb_problem.graph)
+    
+    new_graph = DiGraph(n)
+    for edge in edges(nzlb_problem.graph)
+        add_edge!(new_graph, src(edge), dst(edge))
+    end
+    
+    new_node_demand = copy(nzlb_problem.node_demand)
+    
+    new_edge_capacity = spzeros(T, n, n)
+    new_edge_cost = spzeros(T, n, n)
+    
+    for edge in edges(nzlb_problem.graph)
+        i = src(edge)
+        j = dst(edge)
+        
+        lower = nzlb_problem.edge_lower_bound[i, j]
+        upper = nzlb_problem.edge_capacity[i, j]
+        cost = nzlb_problem.edge_cost[i, j]
+        
+        new_edge_capacity[i, j] = upper - lower
+        
+        new_edge_cost[i, j] = cost
+        
+        new_node_demand[i] -= lower
+        new_node_demand[j] += lower
+    end
+    
+    mcf_problem = MinCostFlowProblem{T}(new_graph, new_node_demand, new_edge_capacity, new_edge_cost)
+
+    mcf_problem.source = nzlb_problem.source
+    mcf_problem.sink = nzlb_problem.sink
+    
+    return mcf_problem
+end
