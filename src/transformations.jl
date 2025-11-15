@@ -502,7 +502,70 @@ function convexCostFlow_to_minCostFlow(ccf_problem::ConvexCostFlowProblem{T}) wh
 end
 
 
+
+"""
+    dynamicLotSizing_to_minCostFlow(dls_problem::DynamicLotSizingProblem{T}) where {T<:Real}
+
+Transformuje problem dynamic lot-sizing na problem minimum cost flow.
+
+Tworzy sieć przepływową z:
+- Węzeł 0 (indeks 1 w grafie): źródło produkcji
+- Węzły 1..K (indeksy 2..(K+1) w grafie): okresy planowania
+- Łuki produkcyjne (0, j) dla j=1..K z kosztem cⱼ i przepustowością
+- Łuki magazynowe (j, j+1) dla j=1..K-1 z kosztem hⱼ i przepustowością
+
+# Argumenty
+- `dls_problem::DynamicLotSizingProblem{T}` - problem dynamic lot-sizing do transformacji
+
+# Zwraca
+- `MinCostFlowProblem{T}` - odpowiadający problem minimum cost flow
+
+# Przykład
+```julia
+dls = DynamicLotSizingProblem{Float64}(5)
+set_demands!(dls, [10.0, 15.0, 20.0, 12.0, 8.0])
+set_production_costs!(dls, [5.0, 5.5, 5.2, 5.8, 5.3])
+set_inventory_costs!(dls, [1.0, 1.0, 1.0, 1.0])
+
+mcf = dynamicLotSizing_to_minCostFlow(dls)
+cost, flow = compute_min_cost_flow!(mcf, 1, nothing)
+```
+"""
+function dynamicLotSizing_to_minCostFlow(dls_problem::DynamicLotSizingProblem{T}) where {T<:Real}
+    K = dls_problem.K
+    n = K + 1
+    
+    graph = DiGraph(n)
+    
+    node_demand = zeros(T, n)
+    node_demand[1] = -sum(dls_problem.demand)
+    for j in 1:K
+        node_demand[j + 1] = dls_problem.demand[j] 
+    end
+
+    edge_capacity = spzeros(T, n, n)
+    edge_cost = spzeros(T, n, n)
+
+    for j in 1:K
+        add_edge!(graph, 1, j + 1)
+        edge_capacity[1, j + 1] = dls_problem.production_capacity[j]
+        edge_cost[1, j + 1] = dls_problem.production_cost[j]
+    end
+    
+    for j in 1:(K - 1)
+        add_edge!(graph, j + 1, j + 2)
+        edge_capacity[j + 1, j + 2] = dls_problem.inventory_capacity[j]
+        edge_cost[j + 1, j + 2] = dls_problem.inventory_cost[j]
+    end
+    
+    mcf_problem = MinCostFlowProblem{T}(graph, node_demand, edge_capacity, edge_cost)
+    
+    set_source!(mcf_problem, 1)
+    set_sink!(mcf_problem, n)
+    
+    return mcf_problem
+end
+
 # TODO
-#DYNAMIClotSIZING to MCF/SP
 #LOWERBOUND to NOLOWERBOUND MCF
 #JUSTINTIME to MCF/SP

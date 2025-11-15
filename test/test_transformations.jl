@@ -287,3 +287,19 @@ end
     mcf_cost, mcf_flow = compute_min_cost_flow!(mcf)
     @test mcf_cost == cost
 end
+
+
+@testset "Dynamic Lot Sizing to Min Cost Flow" begin
+    p = DynamicLotSizingProblem{Float64}(3)
+	set_demands!(p, [5.0, 0.0, 5.0])
+	set_production_costs!(p, [1.0, 3.0, 2.0])
+	set_inventory_costs!(p, [0.1, 0.1])
+    cost, prod, inv = compute_dynamic_lot_sizing!(p)
+	@test cost == 11.0
+
+    mcf = dynamicLotSizing_to_minCostFlow(p)
+    @test isa(mcf, MinCostFlowProblem{Float64})
+
+    mcf_cost, mcf_flow = compute_min_cost_flow!(mcf)
+    @test mcf_cost == cost
+end

@@ -37,6 +37,10 @@ using Test
         include("test_convexCostFlow.jl")
     end
 
+    @testset "Dynamic Lot Sizing" begin
+        include("test_dynamicLotSizing.jl")
+    end
+
     @testset "Transformations" begin
         include("test_transformations.jl")
     end
