@@ -379,29 +379,9 @@ end
 
 
 """
-    solve_dynamic_lot_sizing(problem::DynamicLotSizingProblem{T}) where {T<:Real}
+    compute_dynamic_lot_sizing!(problem::DynamicLotSizingProblem{T}) where {T<:Real}
 
 Rozwiązuje problem dynamic lot-sizing używając programowania liniowego z JuMP i GLPK.
-
-Model matematyczny:
-```
-minimize: Σⱼ(cⱼ·xⱼ) + Σⱼ(hⱼ·Iⱼ)
-subject to:
-    I₀ = 0                           (początkowy zapas)
-    Iⱼ₋₁ + xⱼ = dⱼ + Iⱼ   ∀j=1..K    (bilans w każdym okresie)
-    Iₖ = 0                           (końcowy zapas)
-    0 ≤ xⱼ ≤ uⱼ           ∀j=1..K    (ograniczenia produkcji)
-    0 ≤ Iⱼ ≤ vⱼ           ∀j=1..K-1  (ograniczenia magazynowe)
-```
-
-gdzie:
-- xⱼ = produkcja w okresie j
-- Iⱼ = zapas na końcu okresu j
-- dⱼ = zapotrzebowanie w okresie j
-- cⱼ = koszt jednostkowy produkcji w okresie j
-- hⱼ = koszt jednostkowy magazynowania z okresu j do j+1
-- uⱼ = przepustowość produkcji w okresie j
-- vⱼ = przepustowość magazynowa między okresami j i j+1
 
 # Argumenty
 - `problem::DynamicLotSizingProblem{T}` - problem do rozwiązania

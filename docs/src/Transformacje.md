@@ -56,3 +56,21 @@ shortestPath_to_assignment(::ShortestPathProblem{T}) where {T<:Real}
 ```@docs
 knapsack_to_shortestPath(::KnapsackProblem{T}) where {T<:Real}
 ```
+
+---
+
+## Problem Przepływu o Koszcie Wypukłym do Problemu Przepływu o Minimalnym Koszcie
+
+```@docs
+convexCostFlow_to_minCostFlow(::ConvexCostFlowProblem{T}) where {T<:Real}
+```
+
+---
+
+## Problem Dynamic Lot-Sizing do Problemu Przepływu o Minimalnym Koszcie
+
+```@docs
+dynamicLotSizing_to_minCostFlow(::DynamicLotSizingProblem{T}) where {T<:Real}
+```
+
+---

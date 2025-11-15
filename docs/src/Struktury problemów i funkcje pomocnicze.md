@@ -308,3 +308,31 @@ cost, flow = compute_convex_cost_flow!(problem)
 ```
 
 ---
+
+## Problem Dynamic Lot-Sizing
+Moduł `dynamicLotSizing.jl` implementuje strukturę i funkcje do modelowania Problemu Dynamic Lot-Sizing
+
+```@docs
+DynamicLotSizingProblem
+get_number_of_periods(::DynamicLotSizingProblem)
+get_demand(::DynamicLotSizingProblem{T}, ::Int) where {T<:Real}
+get_demands(::DynamicLotSizingProblem{T}) where {T<:Real}
+get_production_cost(::DynamicLotSizingProblem{T}, ::Int) where {T<:Real}
+get_production_costs(::DynamicLotSizingProblem{T}) where {T<:Real}
+get_inventory_cost(::DynamicLotSizingProblem{T}, ::Int) where {T<:Real}
+get_inventory_costs(::DynamicLotSizingProblem{T}) where {T<:Real}
+set_demand!(::DynamicLotSizingProblem{T}, ::Int, demand::T) where {T<:Real}
+set_demands!(::DynamicLotSizingProblem{T}, ::Vector{T}) where {T<:Real}
+set_production_cost!(::DynamicLotSizingProblem{T}, ::Int, ::T) where {T<:Real}
+set_production_costs!(::DynamicLotSizingProblem{T}, ::Vector{T}) where {T<:Real}
+set_inventory_cost!(::DynamicLotSizingProblem{T}, ::Int, ::T) where {T<:Real}
+set_inventory_costs!(::DynamicLotSizingProblem{T}, ::Vector{T}) where {T<:Real}
+set_production_capacity!(::DynamicLotSizingProblem{T}, ::Int, ::T) where {T<:Real}
+set_production_capacities!(::DynamicLotSizingProblem{T}, ::Vector{T}) where {T<:Real}
+set_inventory_capacity!(::DynamicLotSizingProblem{T}, ::Int, ::T) where {T<:Real}
+set_inventory_capacities!(::DynamicLotSizingProblem{T}, ::Vector{T}) where {T<:Real}
+compute_dynamic_lot_sizing!(problem::DynamicLotSizingProblem{T}) where {T<:Real}
+
+```
+
+---
