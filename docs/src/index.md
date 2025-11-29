@@ -36,13 +36,13 @@ Biblioteka wykorzystuje następujące pakiety:
 
 ## Instalacja
 
-### Instalacja ze źródła (development)
+### Instalacja ze źródła
 
 Jeśli masz lokalną kopię repozytorium:
 
 ```julia
 using Pkg
-Pkg.develop(path="/ścieżka/do/NetworkFlowTransforms.jl")
+Pkg.add(path="/ścieżka/do/NetworkFlowTransforms.jl")
 ```
 
 Lub w trybie pakietu (z folderu projektu):

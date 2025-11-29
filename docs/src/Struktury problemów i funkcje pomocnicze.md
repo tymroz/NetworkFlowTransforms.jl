@@ -3,7 +3,7 @@ Sekcja zawiera infomacje na temat zaimplementowanych struktur problemów optymal
 
 ---
 
-## Problem Przepływu o Minimalnym Koszcie
+## Problem najtańszego przepływu
 Moduł `minCostFlow.jl` implementuje strukturę i funkcje do rozwiązywania problemu minimum cost flow w sieciach przepływowych. Wykorzystuje bibliotekę `GraphsFlows.jl` oraz solver `GLPK` do optymalizacji.
 
 
@@ -63,7 +63,7 @@ cost, flow = compute_min_cost_flow!(problem)
 
 ---
 
-## Problem Maksymalnego Przepływu
+## Problem maksymalnego przepływu
 Moduł `maxFlow.jl` implementuje strukturę i funkcje do rozwiązywania problemu maksymalnego przepływu w sieciach przepływowych. Wykorzystuje bibliotekę `GraphsFlows.jl` do obliczeń (Edmonds-Karp).
 
 ```@docs
@@ -108,7 +108,7 @@ max_flow, flow = compute_max_flow!(problem)
 
 ---
 
-## Problem Najkrótszej Ścieżki
+## Problem najkrótszej ścieżki
 Moduł `shortestPath.jl` implementuje strukturę i funkcje do modelowania problemu najkrótszej ścieżki w grafie skierowanym.
 
 ```@docs
@@ -150,7 +150,7 @@ dist = compute_shortest_path!(problem, false)
 
 ---
 
-## Problem Przydziału
+## Problem przydziału
 Moduł `assignment.jl` implementuje strukturę i funkcje do modelowania problemu przydziału.
 
 ```@docs
@@ -182,7 +182,7 @@ total_cost, asg = compute_min_cost_assignment!(problem)
 
 ---
 
-## Problem Maksymalnego Skojarzenia w Grafie Dwudzielnym
+## Problem maksymalnego skojarzenia w grafie dwudzielnym
 Moduł `bipartiteMathcing.jl` implementuje strukturę i funkcje do modelowania problemu maksymalnego skojarzenia w grafie dwudzielnym.
 
 ```@docs
@@ -195,7 +195,7 @@ compute_matching!(::BipartiteCardinalityMatchingProblem{T}) where {T<:Real}
 
 ---
 
-## Problem Domknięcia o Maksymalnej Wadze
+## Problem domknięcia o maksymalnej wadze
 Moduł `maximumWeightClosure.jl` implementuje strukturę i funkcje do modelowania problemu dommknięcia o maksymalnej wadze.
 
 ```@docs
@@ -231,7 +231,7 @@ w, n = compute_max_weight_closure!(mwc)
 
 ---
 
-## Problem Plecakowy
+## Problem plecakowy
 Moduł `knapsack.jl` implementuje strukturę i funkcje do modelowania problemu plecakowego
 
 ```@docs
@@ -265,7 +265,7 @@ optimal, selected = compute_knapsack!(knp)
 
 ---
 
-## Problem Przepływu o Wypukłym Koszcie 
+## Problem przepływu o wypukłym koszcie 
 Moduł `convexCostFLow.jl` implementuje strukturę i funkcje do modelowania Problemu Przepływu o Wypukłym Koszcie 
 
 ```@docs
@@ -309,7 +309,7 @@ cost, flow = compute_convex_cost_flow!(problem)
 
 ---
 
-## Problem Dynamic Lot-Sizing
+## Problem dynamic lot-sizing
 Moduł `dynamicLotSizing.jl` implementuje strukturę i funkcje do modelowania Problemu Dynamic Lot-Sizing
 
 ```@docs
@@ -337,7 +337,7 @@ compute_dynamic_lot_sizing!(problem::DynamicLotSizingProblem{T}) where {T<:Real}
 
 ---
 
-## Problem Przepływu o Minimalnym Koszcie z Niezerowymi Dolnymi Ograniczeniami Przepływu
+## Problem przepływu o minimalnym koszcie z niezerowymi dolnymi ograniczeniami przepływu
 
 ```@docs
 NonzeroLowerBoundsMCFProblem
