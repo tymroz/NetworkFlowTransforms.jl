@@ -134,6 +134,15 @@ function get_edge_capacity_matrix(problem::ConvexCostFlowProblem{T}) where {T<:R
     return problem.edge_capacity
 end
 
+"""
+    get_edge_capacity(problem::ConvexCostFlowProblem{T}, from::Int, to::Int) where {T<:Real}
+
+Zwraca przepustowość dla danej krawędzi.
+"""
+function get_edge_capacity(problem::ConvexCostFlowProblem{T}, from::Int, to::Int) where {T<:Real}
+    return problem.edge_capacity[from, to]
+end
+
 
 """
     get_edge_cost_function(problem::ConvexCostFlowProblem{T}, from::Int, to::Int) where {T<:Real}

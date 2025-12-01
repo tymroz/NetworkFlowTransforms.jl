@@ -234,7 +234,6 @@ waga_maks_zamkniecia = get_sum_of_all_positive_weights(mwc) - flow
 """
 function maximumWeightClosure_to_maxFlow(mwc_problem::MaximumWeightClosureProblem{T}) where {T<:Real}
     graph = get_problem_graph(mwc_problem)
-    weights = get_nodes_weights(mwc_problem)
 
     mf = MaxFlowProblem{T}(nv(graph) + 2)
     source = nv(graph) + 1
@@ -426,7 +425,6 @@ function convexCostFlow_to_minCostFlow(ccf_problem::ConvexCostFlowProblem{T}) wh
     graph = get_problem_graph(ccf_problem)
     n = nv(graph)
 
-    cap_mat = get_edge_capacity_matrix(ccf_problem)
     demand = get_nodes_demand_vector(ccf_problem)
 
     total_extra_nodes = 0
@@ -434,7 +432,7 @@ function convexCostFlow_to_minCostFlow(ccf_problem::ConvexCostFlowProblem{T}) wh
 
     for e in edges(graph)
         i = src(e); j = dst(e)
-        cap = cap_mat[i, j]
+        cap = get_edge_capacity(ccf_problem, i, j)
 
         if cap <= zero(T)
             continue
