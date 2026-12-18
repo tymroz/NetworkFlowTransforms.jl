@@ -4,7 +4,7 @@
 [![Docs](https://github.com/tymroz/NetworkFlowTransforms.jl/actions/workflows/Documentation.yml/badge.svg)](https://github.com/tymroz/NetworkFlowTransforms.jl/actions/workflows/Documentation.yml)
 [![Documentation](https://img.shields.io/badge/docs-dev-blue.svg)](https://tymroz.github.io/NetworkFlowTransforms.jl/dev/)
 
-NetworkFlowTransforms.jl is a Julia library for modeling and solving classical discrete optimization problems — maximum flow, minimum cost flow, convex cost flow, shortest path, assignment, bipartite matching, maximum weight closure, knapsack and dynamic lot-sizing — through a single, consistent API. Its main focus is on **transformations between problems**: each supported problem can be reduced to an equivalent network flow problem (e.g. maximum flow → minimum cost flow, knapsack → shortest path), which makes the library useful both as a solver toolkit and as a teaching aid for network flow theory. The project was developed as part of an engineering (B.Sc.) thesis.
+NetworkFlowTransforms.jl is a Julia library for modeling and solving classical discrete optimization problems — maximum flow, minimum cost flow, convex cost flow, shortest path, assignment, bipartite matching, maximum weight closure, knapsack and dynamic lot-sizing — through a single, consistent API. Its main focus is on transformations between problems: each supported problem can be reduced to an equivalent network flow problem (e.g. maximum flow → minimum cost flow, knapsack → shortest path).
 
 ## Installation
 
