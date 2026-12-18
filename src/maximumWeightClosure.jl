@@ -6,14 +6,14 @@ using Graphs
 """
     MaximumWeightClosureProblem{T<:Real}
 
-Struktura reprezentująca problem maksymalnego domknięcia ważonego (maximum weight closure).
+Structure representing the maximum weight closure problem.
 
-# Pola
-- `graph::DiGraph` - graf skierowany
-- `weights::Dict{Int, T}` - słownik wag węzłów
-- `sum_of_all_positive_weights::T` - suma wszystkich dodatnich wag
+# Fields
+- `graph::DiGraph` - directed graph
+- `weights::Dict{Int, T}` - dictionary of node weights
+- `sum_of_all_positive_weights::T` - sum of all positive weights
 
-# Przykład
+# Example
 ```julia
 problem = MaximumWeightClosureProblem{Float64}(4)
 set_weight!(problem, 1, 10.0)
@@ -40,13 +40,13 @@ end
 """
     MaximumWeightClosureProblem{T}(n::Int) where {T<:Real}
 
-Konstruktor tworzący pusty problem maksymalnego domknięcia ważonego z zadaną liczbą wierzchołków.
+Construct an empty maximum weight closure problem with the given number of vertices.
 
-# Argumenty
-- `n::Int` - liczba wierzchołków w grafie
+# Arguments
+- `n::Int` - number of vertices in the graph
 
-# Zwraca
-- `MaximumWeightClosureProblem{T}` - nowy problem z pustym grafem i pustym słownikiem wag
+# Returns
+- `MaximumWeightClosureProblem{T}` - a new problem with an empty graph and an empty weight dictionary
 """
 function MaximumWeightClosureProblem{T}(n::Int) where {T<:Real}
     MaximumWeightClosureProblem{T}(DiGraph(n))
@@ -56,7 +56,7 @@ end
 """
     get_problem_graph(problem::MaximumWeightClosureProblem{T}) where {T<:Real}
 
-Zwraca graf problemu.
+Return the graph of the problem.
 """
 function get_problem_graph(problem::MaximumWeightClosureProblem{T}) where {T<:Real}
     return problem.graph
@@ -66,14 +66,14 @@ end
 """
     get_weight(problem::MaximumWeightClosureProblem{T}, node::Int) where {T<:Real}
 
-Zwraca wagę pojedynczego węzła.
+Return the weight of a single node.
 
-# Argumenty
-- `problem::MaximumWeightClosureProblem{T}` - problem domknięcia ważonego
-- `node::Int` - indeks węzła
+# Arguments
+- `problem::MaximumWeightClosureProblem{T}` - the weighted closure problem
+- `node::Int` - node index
 
-# Zwraca
-- `T` - waga węzła (0 jeśli węzeł nie ma przypisanej wagi)
+# Returns
+- `T` - node weight (0 if the node has no weight assigned)
 """
 function get_weight(problem::MaximumWeightClosureProblem{T}, node::Int) where {T<:Real}
     return get(problem.weights, node, zero(T))
@@ -83,7 +83,7 @@ end
 """
     get_nodes_weights(problem::MaximumWeightClosureProblem{T}) where {T<:Real}
 
-Zwraca słownik wag wszystkich węzłów.
+Return the dictionary of weights of all nodes.
 """
 function get_nodes_weights(problem::MaximumWeightClosureProblem{T}) where {T<:Real}
     return problem.weights
@@ -93,7 +93,7 @@ end
 """
     get_sum_of_all_positive_weights(problem::MaximumWeightClosureProblem{T}) where {T<:Real}
 
-Zwraca sumę wszystkich dodatnich wag węzłów.
+Return the sum of all positive node weights.
 """
 function get_sum_of_all_positive_weights(problem::MaximumWeightClosureProblem{T}) where {T<:Real}
     return problem.sum_of_all_positive_weights
@@ -103,18 +103,18 @@ end
 """
     set_weight!(problem::MaximumWeightClosureProblem{T}, node::Int, weight::T) where {T<:Real}
 
-Ustawia wagę dla pojedynczego węzła.
+Set the weight of a single node.
 
-# Argumenty
-- `problem::MaximumWeightClosureProblem{T}` - problem domknięcia ważonego
-- `node::Int` - indeks węzła
-- `weight::T` - waga węzła
+# Arguments
+- `problem::MaximumWeightClosureProblem{T}` - the weighted closure problem
+- `node::Int` - node index
+- `weight::T` - node weight
 
-# Zwraca
-- `MaximumWeightClosureProblem{T}` - zmodyfikowany problem
+# Returns
+- `MaximumWeightClosureProblem{T}` - the modified problem
 
-# Uwaga
-- Jeśli waga jest dodatnia, zostanie dodana do sumy wszystkich dodatnich wag.
+# Notes
+- If the weight is positive, it is added to the sum of all positive weights.
 """
 function set_weight!(problem::MaximumWeightClosureProblem{T}, node::Int, weight::T) where {T<:Real}
     problem.weights[node] = weight
@@ -129,14 +129,14 @@ end
 """
     set_nodes_weights!(problem::MaximumWeightClosureProblem{T}, weights::Dict{Int, T}) where {T<:Real}
 
-Ustawia wagi dla wielu węzłów za pomocą słownika.
+Set the weights of multiple nodes using a dictionary.
 
-# Argumenty
-- `problem::MaximumWeightClosureProblem{T}` - problem domknięcia ważonego
-- `weights::Dict{Int, T}` - słownik mapujący indeksy węzłów na ich wagi
+# Arguments
+- `problem::MaximumWeightClosureProblem{T}` - the weighted closure problem
+- `weights::Dict{Int, T}` - dictionary mapping node indices to their weights
 
-# Zwraca
-- `MaximumWeightClosureProblem{T}` - zmodyfikowany problem
+# Returns
+- `MaximumWeightClosureProblem{T}` - the modified problem
 """
 function set_nodes_weights!(problem::MaximumWeightClosureProblem{T}, weights::Dict{Int, T}) where {T<:Real}
     for (node, weight) in weights
@@ -149,12 +149,12 @@ end
 """
     add_edge_mwc!(problem::MaximumWeightClosureProblem{T}, u::Int, v::Int) where {T<:Real}
 
-Dodaje krawędź do problemu maksymalnego domknięcia ważonego.
+Add an edge to the maximum weight closure problem.
 
-# Argumenty
-- `problem::MaximumWeightClosureProblem{T}` - problem domknięcia ważonego
-- `u::Int` - indeks węzła źródłowego
-- `v::Int` - indeks węzła docelowego
+# Arguments
+- `problem::MaximumWeightClosureProblem{T}` - the weighted closure problem
+- `u::Int` - index of the tail node
+- `v::Int` - index of the head node
 """
 function add_edge_mwc!(problem::MaximumWeightClosureProblem{T}, u::Int, v::Int) where {T<:Real}
     add_edge!(get_problem_graph(problem), u, v)
@@ -164,18 +164,18 @@ end
 """
     compute_max_weight_closure!(problem::MaximumWeightClosureProblem{T}) where {T<:Real}
 
-Oblicza maksymalne domknięcie ważone dla zadanego problemu.
+Compute a maximum weight closure for the given problem.
 
-# Argumenty
-- `problem::MaximumWeightClosureProblem{T}` - problem domknięcia ważonego do rozwiązania
+# Arguments
+- `problem::MaximumWeightClosureProblem{T}` - the weighted closure problem to solve
 
-# Zwraca
-- `(closure_weight, closure_nodes)` - krotka zawierająca wagę domknięcia oraz wektor węzłów wchodzących w skład domknięcia
+# Returns
+- `(closure_weight, closure_nodes)` - a tuple containing the closure weight and a vector of the nodes forming the closure
 
-# Uwaga
-- Do obliczeń używany jest solver GLPK z formułowaniem programowania całkowitoliczbowego.
-- Domknięcie to zbiór węzłów, który zawiera wszystkie następniki każdego węzła ze zbioru.
-- Dla pustego grafu zwracana jest para `(0, Int[])`.
+# Notes
+- The computation uses the GLPK solver with an integer programming formulation.
+- A closure is a set of nodes that contains all successors of every node in the set.
+- For an empty graph the pair `(0, Int[])` is returned.
 """
 function compute_max_weight_closure!(problem::MaximumWeightClosureProblem{T}) where {T<:Real}
     graph = get_problem_graph(problem)

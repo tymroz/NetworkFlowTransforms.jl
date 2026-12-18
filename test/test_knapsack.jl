@@ -1,7 +1,7 @@
 using NetworkFlowTransforms
 using Test
 
-@testset "prosty problem" begin
+@testset "Simple problem" begin
     n = 3
     cap = 5
     utils = [3, 4, 5]
@@ -15,7 +15,7 @@ using Test
     @test selected == [1,2]
 end
 
-@testset "reczne ustawianie kosztow" begin
+@testset "Manually set costs" begin
     n = 3
     cap = 5
     utils = [3, 4, 5]

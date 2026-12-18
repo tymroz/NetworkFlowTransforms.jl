@@ -1,20 +1,20 @@
 """
     maxFlow_to_minCostFlow(maxFlow_problem::MaxFlowProblem{T}) where {T<:Real}
 
-Transformacja problemu maksymalnego przepływu do równoważnego problemu przepływu o minimalnym koszcie.
+Transform a maximum flow problem into an equivalent minimum cost flow problem.
 
-# Opis
-Tworzy instancję `MinCostFlowProblem{T}` wykorzystując tę samą strukturę grafu i macierz przepustowości
-zadanego `MaxFlowProblem`. Dodatkowo wstawia krawędź z węzła ujściowego do źródła o bardzo dużej przepustowości
-oraz ujemnym koszcie, aby wymusić przesył możliwie maksymalnej ilości przepływu w rozwiązaniu MCF.
+# Description
+Creates a `MinCostFlowProblem{T}` instance using the same graph structure and capacity matrix
+as the given `MaxFlowProblem`. Additionally, it inserts an edge from the sink to the source with a very large capacity
+and negative cost, which forces the MCF solution to send as much flow as possible.
 
-# Argumenty
-- `maxFlow_problem::MaxFlowProblem{T}` - problem maksymalnego przepływu do przekształcenia
+# Arguments
+- `maxFlow_problem::MaxFlowProblem{T}` - the maximum flow problem to transform
 
-# Zwraca
-- `MinCostFlowProblem{T}` - utworzony problem przepływu o minimalnym koszcie odpowiadający oryginalnemu problemowi maksymalnego przepływu
+# Returns
+- `MinCostFlowProblem{T}` - the resulting minimum cost flow problem corresponding to the original maximum flow problem
 
-# Przykład
+# Example
 ```julia
 mf = MaxFlowProblem{Float64}(4)
 add_edge_mf!(mf, 1, 2, 10.0)
@@ -45,19 +45,19 @@ end
 """
     shortestPath_to_minCostFlow(sp_problem::ShortestPathProblem{T}) where {T<:Real}
 
-Transformacja najkrótszej ścieżki do równoważnego problemu przepływu o minimalnym koszcie.
+Transform a shortest path problem into an equivalent minimum cost flow problem.
 
-# Opis
-Tworzy instancję `MinCostFlowProblem{T}` wykorzystując tę samą strukturę grafu i macierz kosztów
-zadanego `ShortestPathProblem`.
+# Description
+Creates a `MinCostFlowProblem{T}` instance using the same graph structure and cost matrix
+of the given `ShortestPathProblem`.
 
-# Argumenty
-- `sp_problem::ShortestPathProblem{T}` - problem najkrótszej ścieżki do przekształcenia
+# Arguments
+- `sp_problem::ShortestPathProblem{T}` - the shortest path problem to transform
 
-# Zwraca
-- `MinCostFlowProblem{T}` - utworzony problem przepływu o minimalnym koszcie odpowiadający oryginalnemu problemowi najkrótszej ścieżki
+# Returns
+- `MinCostFlowProblem{T}` - the resulting minimum cost flow problem corresponding to the original shortest path problem
 
-# Przykład
+# Example
 ```julia
 sp = ShortestPathProblem{Float64}(4)
 add_edge_sp!(sp, 1, 2, 10.0)
@@ -93,18 +93,18 @@ end
 """
     assignment_to_minCostFlow(assignment_problem::AssignmentProblem{T}) where {T<:Real}
 
-Transformacja przydziału do równoważnego problemu przepływu o minimalnym koszcie.
+Transform an assignment problem into an equivalent minimum cost flow problem.
 
-# Opis
-Tworzy instancję `MinCostFlowProblem{T}` wykorzystując macierz kosztów zadanego `AssignmentProblem`.
+# Description
+Creates a `MinCostFlowProblem{T}` instance using the cost matrix of the given `AssignmentProblem`.
 
-# Argumenty
-- `assignment_problem::AssignmentProblem{T}` - problem przydziału do przekształcenia
+# Arguments
+- `assignment_problem::AssignmentProblem{T}` - the assignment problem to transform
 
-# Zwraca
-- `MinCostFlowProblem{T}` - utworzony problem przepływu o minimalnym koszcie odpowiadający oryginalnemu problemowi przydziału
+# Returns
+- `MinCostFlowProblem{T}` - the resulting minimum cost flow problem corresponding to the original assignment problem
 
-# Przykład
+# Example
 ```julia
 cost_matrix = [77  51  42;
                72   4  47;
@@ -147,18 +147,18 @@ end
 """
     bipartiteMatching_to_maxFlow(bp_problem::BipartiteCardinalityMatchingProblem{T}) where {T<:Real}
 
-Transformacja maksymalnego skojarzenia w grafie dwudzielnym do równoważnego problemu maksymalnego przepływu.
+Transform a maximum bipartite matching problem into an equivalent maximum flow problem.
 
-# Opis
-Tworzy instancję `MaxFlowProblem{T}` wykorzystując graf zadanego `BipartiteCardinalityMatchingProblem`.
+# Description
+Creates a `MaxFlowProblem{T}` instance using the graph of the given `BipartiteCardinalityMatchingProblem`.
 
-# Argumenty
-- `bp_problem::BipartiteCardinalityMatchingProblem{T}` - problem maksymalnego skojarzenia w grafie dwudzielnym do przekształcenia
+# Arguments
+- `bp_problem::BipartiteCardinalityMatchingProblem{T}` - the maximum bipartite matching problem to transform
 
-# Zwraca
-- `MaxFlowProblem{T}` - utworzony problem maksymalnego przepływu odpowiadający oryginalnemu problemowi maksymalnego skojarzenia w grafie dwudzielnym
+# Returns
+- `MaxFlowProblem{T}` - the resulting maximum flow problem corresponding to the original maximum bipartite matching problem
 
-# Przykład
+# Example
 ```julia
 bp = BipartiteCardinalityMatchingProblem{Int}(DiGraph(7))
 add_edge_between_partitions!(bp, 1, 4)
@@ -199,21 +199,21 @@ end
 """
     maximumWeightClosure_to_maxFlow(mwc_problem::MaximumWeightClosureProblem{T}) where {T<:Real}
 
-Transformacja domknięcia o maksymalnej wadze do równoważnego problemu maksymalnego przepływu.
+Transform a maximum weight closure problem into an equivalent maximum flow problem.
 
-# Opis
-Tworzy instancję `MaxFlowProblem{T}` wykorzystując graf i wagi zadanego `MaximumWeightClosureProblem`.
+# Description
+Creates a `MaxFlowProblem{T}` instance using the graph and weights of the given `MaximumWeightClosureProblem`.
 
-# Argumenty
-- `mwc_problem::MaximumWeightClosureProblem{T}` - problem domknięcia o maksymalnej wadze do przekształcenia
+# Arguments
+- `mwc_problem::MaximumWeightClosureProblem{T}` - the maximum weight closure problem to transform
 
-# Zwraca
-- `MaxFlowProblem{T}` - utworzony problem maksymalnego przepływu odpowiadający oryginalnemu problemowi domknięcia o maksymalnej wadze
+# Returns
+- `MaxFlowProblem{T}` - the resulting maximum flow problem corresponding to the original maximum weight closure problem
 
-# Uwaga
-Należy pamiętać, że po transformacji i wyznaczeniu maksymalnego przepływu dla nowego problemu `MaxFLowProblem` wartość maksymalnego przepływu nie jest równa wadze maksymalnego domknięcia. Wtedy zachodzi równość `waga_maks_zamkniecia == suma_dodatnich_wag_MCW - maksymalny_przepływ` 
+# Notes
+Note that after the transformation, the maximum flow value of the resulting `MaxFlowProblem` is not equal to the weight of the maximum closure. Instead, the following identity holds: `max_closure_weight == sum_of_positive_weights - max_flow`
 
-# Przykład
+# Example
 ```julia
 mwc = MaximumWeightClosureProblem{Int}( DiGraph(5) )
 add_edge_mwc!(mwc, 1, 2)
@@ -261,19 +261,19 @@ end
 """
     shortestPath_to_assignment(sp_problem::ShortestPathProblem{T}) where {T<:Real}
 
-Transformacja najkrótszej ścieżki do równoważnego problemu dopasowania o minimalnym koszcie.
+Transform a shortest path problem into an equivalent minimum cost assignment problem.
 
-# Opis
-Tworzy instancję `AssignmentProblem{T}` wykorzystując tę samą strukturę grafu i macierz kosztów
-zadanego `ShortestPathProblem`.
+# Description
+Creates an `AssignmentProblem{T}` instance using the same graph structure and cost matrix
+of the given `ShortestPathProblem`.
 
-# Argumenty
-- `sp_problem::ShortestPathProblem{T}` - problem najkrótszej ścieżki do przekształcenia
+# Arguments
+- `sp_problem::ShortestPathProblem{T}` - the shortest path problem to transform
 
-# Zwraca
-- `AssignmentProblem{T}` - utworzony problem dopasowania o najmniejszym koszcie odpowiadający oryginalnemu problemowi najkrótszej ścieżki
+# Returns
+- `AssignmentProblem{T}` - the resulting minimum cost assignment problem corresponding to the original shortest path problem
 
-# Przykład
+# Example
 ```julia
 sp = ShortestPathProblem{Int}(4)
 add_edge_sp!(sp, 1, 2, 1)
@@ -325,19 +325,19 @@ end
 """
     knapsack_to_shortestPath(knp_problem::KnapsackProblem{T}) where {T<:Real}
 
-Transformacja problemu plecakowego do równoważnego problemu najkrótszej ścieżki.
+Transform a knapsack problem into an equivalent shortest path problem.
 
-# Opis
-Tworzy instancję `ShortestPathProblem{T}` wykorzystując pojemność plecaka, wektory wag i użyteczności
-zadanego `KnapsackProblem`.
+# Description
+Creates a `ShortestPathProblem{T}` instance using the knapsack capacity and the weight and utility vectors
+of the given `KnapsackProblem`.
 
-# Argumenty
-- `knp_problem::KnapsackProblem{T}` - problem plecakowy do przekształcenia
+# Arguments
+- `knp_problem::KnapsackProblem{T}` - the knapsack problem to transform
 
-# Zwraca
-- `ShortestPathProblem{T}` - utworzony problem najkrótszej ścieżki odpowiadający oryginalnemu problemowi plecakowemu
+# Returns
+- `ShortestPathProblem{T}` - the resulting shortest path problem corresponding to the original knapsack problem
 
-# Przykład
+# Example
 ```julia
 utils = [40, 15, 20, 10]
 weis = [4, 2, 3, 1]
@@ -391,19 +391,19 @@ end
 """
     convexCostFlow_to_minCostFlow(ccf_problem::ConvexCostFlowProblem{T}) where {T<:Real}
 
-Transformacja problemu przepływu o koszcie wypukłym do równoważnego problemu przepływu o minimalnym koszcie.
+Transform a convex cost flow problem into an equivalent minimum cost flow problem.
 
-# Opis
-Tworzy instancję `MinCostFlowProblem{T}` wykorzystując strukturę grafu, pojemności krawędzi, funkcje kosztu na krawędziach, wektor popytu/podaży 
-zadanego `ConvexCostFlowProblem`.
+# Description
+Creates a `MinCostFlowProblem{T}` instance using the graph structure, edge capacities, edge cost functions and the supply/demand vector
+of the given `ConvexCostFlowProblem`.
 
-# Argumenty
-- `ccf_problem::ConvexCostFlowProblem{T}` - problem przepływu o koszcie wypukłym do przekształcenia
+# Arguments
+- `ccf_problem::ConvexCostFlowProblem{T}` - the convex cost flow problem to transform
 
-# Zwraca
-- `MinCostFlowProblem{T}` - utworzony problem przepływu o minimalnym koszcie odpowiadający oryginalnemu problemowi przepływu o koszcie wypukłym 
+# Returns
+- `MinCostFlowProblem{T}` - the resulting minimum cost flow problem corresponding to the original convex cost flow problem
 
-# Przykład
+# Example
 ```julia
 problem = ConvexCostFlowProblem{Float64}(3)
     
@@ -457,7 +457,7 @@ function convexCostFlow_to_minCostFlow(ccf_problem::ConvexCostFlowProblem{T}) wh
             x = Float64(k)
             delta_f = Float64(f(x)) - Float64(f(prev_x))
             if k > 1 && delta_f + 1e-12 < prev_delta
-                throw(ArgumentError("Funkcja kosztu na krawędzi ($i,$j) nie ma niemalejących kosztów krańcowych (nie-wypukła / nie-monotoniczna)."))
+                throw(ArgumentError("The cost function on edge ($i,$j) does not have nondecreasing marginal costs (non-convex / non-monotonic)."))
             end
             push!(segs, (1, delta_f))
             prev_x = x
@@ -504,21 +504,21 @@ end
 """
     dynamicLotSizing_to_minCostFlow(dls_problem::DynamicLotSizingProblem{T}) where {T<:Real}
 
-Transformuje problem dynamic lot-sizing na problem minimum cost flow.
+Transform a dynamic lot-sizing problem into a minimum cost flow problem.
 
-Tworzy sieć przepływową z:
-- Węzeł 0 (indeks 1 w grafie): źródło produkcji
-- Węzły 1..K (indeksy 2..(K+1) w grafie): okresy planowania
-- Łuki produkcyjne (0, j) dla j=1..K z kosztem cⱼ i przepustowością
-- Łuki magazynowe (j, j+1) dla j=1..K-1 z kosztem hⱼ i przepustowością
+Builds a flow network with:
+- Node 0 (index 1 in the graph): production source
+- Nodes 1..K (indices 2..(K+1) in the graph): planning periods
+- Production arcs (0, j) for j=1..K with cost cⱼ and capacity
+- Inventory arcs (j, j+1) for j=1..K-1 with cost hⱼ and capacity
 
-# Argumenty
-- `dls_problem::DynamicLotSizingProblem{T}` - problem dynamic lot-sizing do transformacji
+# Arguments
+- `dls_problem::DynamicLotSizingProblem{T}` - the dynamic lot-sizing problem to transform
 
-# Zwraca
-- `MinCostFlowProblem{T}` - odpowiadający problem minimum cost flow
+# Returns
+- `MinCostFlowProblem{T}` - the corresponding minimum cost flow problem
 
-# Przykład
+# Example
 ```julia
 dls = DynamicLotSizingProblem{Float64}(5)
 set_demands!(dls, [10.0, 15.0, 20.0, 12.0, 8.0])
@@ -568,15 +568,15 @@ end
 """
     nonzeroLowerBoundsMCF_to_minCostFlow(nzlb_problem::NonzeroLowerBoundsMCFProblem{T}) where {T<:Real}
 
-Transformuje problem MCF z niezerowymi dolnymi ograniczeniami na standardowy problem minimum cost flow.
+Transform an MCF problem with nonzero lower bounds into a standard minimum cost flow problem.
 
-# Argumenty
-- `nzlb_problem::NonzeroLowerBoundsMCFProblem{T}` - problem z niezerowymi dolnymi ograniczeniami
+# Arguments
+- `nzlb_problem::NonzeroLowerBoundsMCFProblem{T}` - the problem with nonzero lower bounds
 
-# Zwraca
-- `mcf_problem::MinCostFlowProblem{T}` - przekształcony standardowy problem MCF
+# Returns
+- `mcf_problem::MinCostFlowProblem{T}` - the resulting standard MCF problem
 
-# Przykład
+# Example
 ```julia
 nzlb = NonzeroLowerBoundsMCFProblem{Float64}(5)
 add_edge_nzlb!(nzlb, 1, 2, 5.0, 15.0, 3.0)

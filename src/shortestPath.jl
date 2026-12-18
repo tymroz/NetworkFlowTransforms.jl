@@ -5,15 +5,15 @@ using SparseArrays
 """
     ShortestPathProblem{T<:Real}
 
-Struktura reprezentująca problem najkrótszej ścieżki w grafie skierowanym.
+Structure representing the shortest path problem in a directed graph.
 
-# Pola
-- `graph::DiGraph` - graf skierowany reprezentujący sieć
-- `weights::SparseMatrixCSC{T,Int}` - macierz wag krawędzi (n×n)
-- `source::Int` - wierzchołek źródłowy
-- `target::Int` - wierzchołek docelowy
+# Fields
+- `graph::DiGraph` - directed graph representing the network
+- `weights::SparseMatrixCSC{T,Int}` - edge weight matrix (n×n)
+- `source::Int` - source vertex
+- `target::Int` - target vertex
 
-Przykład
+# Example
 ```julia
 problem = ShortestPathProblem{Float64}(5)
 add_edge_sp!(problem, 1, 2, 3.5)
@@ -49,15 +49,15 @@ end
 """
     ShortestPathProblem{T}(nr_of_vertices::Int) where {T<:Real}
 
-Konstruktor tworzący pusty problem najkrótszej ścieżki z zadaną liczbą wierzchołków.
+Construct an empty shortest path problem with the given number of vertices.
 
-# Argumenty
-- `nr_of_vertices::Int` - liczba wierzchołków w grafie
+# Arguments
+- `nr_of_vertices::Int` - number of vertices in the graph
 
-# Zwraca
-- `ShortestPathProblem{T}` - nowy problem z pustym grafem i wyzerowanymi parametrami
+# Returns
+- `ShortestPathProblem{T}` - a new problem with an empty graph and zeroed parameters
 
-# Przykład
+# Example
 ```julia
 problem = ShortestPathProblem{Float64}(10)
 ```
@@ -71,13 +71,13 @@ function ShortestPathProblem{T}(nr_of_vertices::Int) where {T<:Real}
 end
 
 
-"""Zwraca graf powiązany z `problem`."""
+"""Return the graph associated with `problem`."""
 function get_problem_graph(problem::ShortestPathProblem{T}) where {T<:Real}
     return problem.graph
 end
 
 
-"""Zwraca macierz wag krawędzi powiązaną z `problem`."""
+"""Return the edge weight matrix associated with `problem`."""
 function get_weights_matrix(problem::ShortestPathProblem{T}) where {T<:Real}
     return problem.weights
 end
@@ -86,7 +86,7 @@ end
 """
     get_edge_weight(problem, from, to)
 
-Zwraca wagę krawędzi (from -> to). Rzuca `ArgumentError` jeśli indeksy są poza zakresem.
+Return the weight of the edge (from -> to). Throws an `ArgumentError` if the indices are out of range.
 """
 function get_edge_weight(problem::ShortestPathProblem{T}, from::Int, to::Int) where {T<:Real}
     n = nv(problem.graph)
@@ -100,7 +100,7 @@ end
 """
     set_edge_weight!(problem, from, to, weight)
 
-Ustawia wagę istniejącej krawędzi. Rzuca `ArgumentError` jeśli krawędź nie istnieje lub indeksy są poza zakresem.
+Set the weight of an existing edge. Throws an `ArgumentError` if the edge does not exist or the indices are out of range.
 """
 function set_edge_weight!(problem::ShortestPathProblem{T}, from::Int, to::Int, weight::T) where {T<:Real}
     n = nv(problem.graph)
@@ -118,7 +118,7 @@ end
 """
     set_edges_weights!(problem, weights_matrix)
 
-Ustawia macierz wag dla wszystkich krawędzi. Macierz musi być n×n.
+Set the weight matrix for all edges. The matrix must be n×n.
 """
 function set_edges_weights!(problem::ShortestPathProblem{T}, weights_matrix::AbstractMatrix{T}) where {T<:Real}
     n = nv(problem.graph)
@@ -133,7 +133,7 @@ end
 """
     add_edge_sp!(problem, from, to, weight)
 
-Dodaje krawędź skierowaną do grafu oraz ustawia jej wagę.
+Add a directed edge to the graph and set its weight.
 """
 function add_edge_sp!(problem::ShortestPathProblem{T}, from::Int, to::Int, weight::T) where {T<:Real}
     n = nv(problem.graph)
@@ -149,7 +149,7 @@ end
 """
     get_source(problem::ShortestPathProblem{T}) where {T<:Real}
 
-Zwraca indeks węzła źródłowego.
+Return the index of the source node.
 """
 get_source(problem::ShortestPathProblem{T}) where {T<:Real} = problem.source
 
@@ -157,7 +157,7 @@ get_source(problem::ShortestPathProblem{T}) where {T<:Real} = problem.source
 """
     get_target(problem::ShortestPathProblem{T}) where {T<:Real}
 
-Zwraca indeks wierzchołka docelowego.
+Return the index of the target vertex.
 """
 get_target(problem::ShortestPathProblem{T}) where {T<:Real} = problem.target
 
@@ -165,7 +165,7 @@ get_target(problem::ShortestPathProblem{T}) where {T<:Real} = problem.target
 """
     set_source!(problem::ShortestPathProblem{T}, source::Int) where {T<:Real}
 
-Ustawia wierzchołek źródłowy problemu.
+Set the source vertex of the problem.
 """
 set_source!(problem::ShortestPathProblem{T}, source::Int) where {T<:Real} = (problem.source = source)
 
@@ -173,7 +173,7 @@ set_source!(problem::ShortestPathProblem{T}, source::Int) where {T<:Real} = (pro
 """
     set_target!(problem::ShortestPathProblem{T}, target::Int) where {T<:Real}
 
-Ustawia wierzchołek docelowy problemu.
+Set the target vertex of the problem.
 """
 set_target!(problem::ShortestPathProblem{T}, target::Int) where {T<:Real} = (problem.target = target)
 
@@ -181,16 +181,16 @@ set_target!(problem::ShortestPathProblem{T}, target::Int) where {T<:Real} = (pro
 """
     compute_shortest_path!(problem::ShortestPathProblem{T}, has_negative_edges::Bool, source::Union{Int, Nothing} = nothing, target::Union{Int, Nothing} = nothing) where {T<:Real}
 
-Oblicza najkrótszą odległość z `source` do `target` używając Dijkstry jeśli graf ma tylko nieujemne wagi krawędzi lub Bellman-Ford jeśli w grafie są ujemne wagi krawędzi.
+Compute the shortest distance from `source` to `target` using Dijkstra's algorithm if all edge weights are nonnegative, or Bellman-Ford if the graph contains negative edge weights.
 
-Argumenty:
-- `problem::ShortestPathProblem{T}` - problem zdefiniowany przez graf i macierz wag
-- `has_negative_edges` - zmienna boolowska określająca czy w grafie są ujemne wagi krawędzi (true -> ma ujemne wagi, false -> ma nieujemne wagi)
-- `source::Union{Int, Nothing}` - (opcjonalne) nadpisanie wierzchołka źródłowego
-- `target::Union{Int, Nothing}` - (opcjonalne) nadpisanie wierzchołka docelowego
+# Arguments
+- `problem::ShortestPathProblem{T}` - problem defined by a graph and a weight matrix
+- `has_negative_edges` - Boolean flag indicating whether the graph contains negative edge weights (`true` -> negative weights present, `false` -> all weights nonnegative)
+- `source::Union{Int, Nothing}` - (optional) overrides the source vertex
+- `target::Union{Int, Nothing}` - (optional) overrides the target vertex
 
-Zwraca:
-- odległość typu `T` z `source` do `target` (może być `Inf` jeśli brak ścieżki)
+# Returns
+- the distance of type `T` from `source` to `target` (may be `Inf` if no path exists)
 """
 function compute_shortest_path!(problem::ShortestPathProblem{T}, has_negative_edges::Bool, source::Union{Int, Nothing} = nothing, target::Union{Int, Nothing} = nothing) where {T<:Real}
     source = isnothing(source) ? get_source(problem) : source

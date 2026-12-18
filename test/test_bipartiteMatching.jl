@@ -1,7 +1,7 @@
 using NetworkFlowTransforms
 using Test
 
-@testset "Pusty problem" begin
+@testset "Empty problem" begin
     bp = BipartiteCardinalityMatchingProblem{Float64}( DiGraph(0) )
     
     mat, pat = compute_matching!(bp)
@@ -9,7 +9,7 @@ using Test
     @test pat == Int[]
 end
 
-@testset "gotowy graf" begin
+@testset "Existing graph" begin
     g = DiGraph(4)
     add_edge!(g, 1, 3)
     add_edge!(g, 2, 4)
@@ -20,7 +20,7 @@ end
     @test pat == [3, 4]
 end
 
-@testset "pusty graf i dodawanie krawedzi" begin
+@testset "Empty graph and adding edges" begin
     g = DiGraph(7)
     
     bp = BipartiteCardinalityMatchingProblem{Float64}(g)

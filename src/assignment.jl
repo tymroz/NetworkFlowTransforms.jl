@@ -5,13 +5,13 @@ using SparseArrays
 """
     AssignmentProblem{T<:Real}
 
-Struktura reprezentująca problem przydziału.
+Structure representing the assignment problem.
 
-# Pola
-- `cost_matrix::SparseMatrixCSC{T,Int}` - kwadratowa macierz kosztów
-- `nr_of_elements_in_each_partition::Int` - liczba elementów w każdej partycji (rozmiar macierzy)
+# Fields
+- `cost_matrix::SparseMatrixCSC{T,Int}` - square cost matrix
+- `nr_of_elements_in_each_partition::Int` - number of elements in each partition (matrix size)
 
-# Przykład
+# Example
 ```julia
 problem = AssignmentProblem{Float64}(3)
 set_cost!(problem, 1, 2, 5.0)
@@ -42,13 +42,13 @@ end
 """
     AssignmentProblem{T}(n::Int) where {T<:Real}
 
-Konstruktor tworzący pusty problem przydziału z zadaną liczbą elementów w każdej partycji.
+Construct an empty assignment problem with the given number of elements in each partition.
 
-# Argumenty
-- `n::Int` - liczba elementów w każdej partycji (rozmiar macierzy kosztów)
+# Arguments
+- `n::Int` - number of elements in each partition (size of the cost matrix)
 
-# Zwraca
-- `AssignmentProblem{T}` - nowy problem z wyzerowaną macierzą kosztów
+# Returns
+- `AssignmentProblem{T}` - a new problem with a zeroed cost matrix
 """
 function AssignmentProblem{T}(n::Int) where {T<:Real}
     cost_matrix = spzeros(T, n, n)
@@ -59,7 +59,7 @@ end
 """
     get_cost_matrix(problem::AssignmentProblem{T}) where {T<:Real}
 
-Zwraca macierz kosztów problemu.
+Return the cost matrix of the problem.
 """
 function get_cost_matrix(problem::AssignmentProblem{T}) where {T<:Real}
     return problem.cost_matrix
@@ -69,15 +69,15 @@ end
 """
     get_cost(problem::AssignmentProblem{T}, n1::Int, n2::Int) where {T<:Real}
 
-Zwraca koszt przypisania elementu n1 do elementu n2.
+Return the cost of assigning element n1 to element n2.
 
-# Argumenty
-- `problem::AssignmentProblem{T}` - problem przypisania
-- `n1::Int` - indeks elementu z pierwszej partycji
-- `n2::Int` - indeks elementu z drugiej partycji
+# Arguments
+- `problem::AssignmentProblem{T}` - the assignment problem
+- `n1::Int` - index of an element from the first partition
+- `n2::Int` - index of an element from the second partition
 
-# Zwraca
-- `T` - koszt przypisania
+# Returns
+- `T` - assignment cost
 """
 function get_cost(problem::AssignmentProblem{T}, n1::Int, n2::Int) where {T<:Real}
     return problem.cost_matrix[n1, n2]
@@ -87,7 +87,7 @@ end
 """
     get_nr_of_elements_in_each_partition(problem::AssignmentProblem)
 
-Zwraca liczbę elementów w każdej partycji (rozmiar macierzy kosztów).
+Return the number of elements in each partition (size of the cost matrix).
 """
 function get_nr_of_elements_in_each_partition(problem::AssignmentProblem)
     return problem.nr_of_elements_in_each_partition
@@ -97,13 +97,13 @@ end
 """
     set_cost!(problem::AssignmentProblem{T}, n1::Int, n2::Int, cost::T) where {T<:Real}
 
-Ustawia koszt przydziału elementu n1 do elementu n2.
+Set the cost of assigning element n1 to element n2.
 
-# Argumenty
-- `problem::AssignmentProblem{T}` - problem przypisania
-- `n1::Int` - indeks elementu z pierwszej partycji
-- `n2::Int` - indeks elementu z drugiej partycji
-- `cost::T` - koszt przypisania
+# Arguments
+- `problem::AssignmentProblem{T}` - the assignment problem
+- `n1::Int` - index of an element from the first partition
+- `n2::Int` - index of an element from the second partition
+- `cost::T` - assignment cost
 """
 function set_cost!(problem::AssignmentProblem{T}, n1::Int, n2::Int, cost::T) where {T<:Real}
     problem.cost_matrix[n1, n2] = cost
@@ -113,17 +113,17 @@ end
 """
     compute_min_cost_assignment!(problem::AssignmentProblem{T}) where {T<:Real}
 
-Oblicza minimalne koszty przydziału dla zadanego problemu.
+Compute the minimum-cost assignment for the given problem.
 
-# Argumenty
-- `problem::AssignmentProblem{T}` - problem przydziału do rozwiązania
+# Arguments
+- `problem::AssignmentProblem{T}` - the assignment problem to solve
 
-# Zwraca
-- `(cost, assignments)` - krotka zawierająca minimalny koszt oraz listę par dopasowań (wiersz, kolumna)
+# Returns
+- `(cost, assignments)` - a tuple containing the minimum cost and a list of matched pairs (row, column)
 
-# Uwaga
-- Do obliczeń używana jest implementacja z `Assignment.jl`.
-- Jeśli koszt wynosi 0 lub mniej, zwracana jest pusta lista przypisań.
+# Notes
+- The computation uses the implementation from `Assignment.jl`.
+- If the cost is 0 or less, an empty list of assignments is returned.
 """
 function compute_min_cost_assignment!(problem::AssignmentProblem{T}) where {T<:Real}
     sol = find_best_assignment(get_cost_matrix(problem))

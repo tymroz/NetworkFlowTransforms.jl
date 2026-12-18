@@ -1,7 +1,7 @@
 using NetworkFlowTransforms
 using Test
 
-@testset "Test 1: Pusty problem - brak przepływu" begin
+@testset "Test 1: Empty problem - no flow" begin
     problem = ConvexCostFlowProblem{Float64}(2)
     
     set_source!(problem, 1)
@@ -16,7 +16,7 @@ using Test
 end
 
 
-@testset "Test 2: Prosty problem z funkcją kwadratową" begin
+@testset "Test 2: Simple problem with a quadratic cost function" begin
     problem = ConvexCostFlowProblem{Float64}(2)
     
     add_edge_ccf!(problem, 1, 2, 10.0, x -> x^2)
@@ -35,7 +35,7 @@ end
 end
 
 
-@testset "Test 3: Problem z dwiema ścieżkami - wybór optymalnej" begin
+@testset "Test 3: Problem with two paths - choosing the optimal one" begin
     problem = ConvexCostFlowProblem{Float64}(3)
     
     add_edge_ccf!(problem, 1, 2, 10.0, x -> x^2)
@@ -58,7 +58,7 @@ end
 end
 
 
-@testset "Test 4: Problem z liniowo-kwadratową funkcją kosztu" begin
+@testset "Test 4: Problem with a linear-quadratic cost function" begin
     problem = ConvexCostFlowProblem{Float64}(2)
     
     add_edge_ccf!(problem, 1, 2, 10.0, x -> 2*x^2 + 3*x)

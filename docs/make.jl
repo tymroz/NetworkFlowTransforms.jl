@@ -2,15 +2,23 @@ using Documenter
 using NetworkFlowTransforms
 
 makedocs(
-    sitename = "NetworkFlowTransforms",
-    format = Documenter.HTML(),
+    sitename = "NetworkFlowTransforms.jl",
+    authors = "Tymoteusz Rozmiarek",
     modules = [NetworkFlowTransforms],
-    remotes = nothing
+    repo = Remotes.GitHub("tymroz", "NetworkFlowTransforms.jl"),
+    format = Documenter.HTML(
+        prettyurls = get(ENV, "CI", "false") == "true",
+        canonical = "https://tymroz.github.io/NetworkFlowTransforms.jl",
+    ),
+    pages = [
+        "Home" => "index.md",
+        "Problems" => "problems.md",
+        "Transformations" => "transformations.md",
+    ],
 )
 
-# Documenter can also automatically deploy documentation to gh-pages.
-# See "Hosting Documentation" and deploydocs() in the Documenter manual
-# for more information.
-# deploydocs(
-#     repo = "github.com/tymroz/NetworkFlowTransforms.jl.git"
-# )
+deploydocs(
+    repo = "github.com/tymroz/NetworkFlowTransforms.jl.git",
+    devbranch = "master",
+    push_preview = false,
+)

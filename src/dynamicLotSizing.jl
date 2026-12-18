@@ -8,21 +8,21 @@ using SparseArrays
 """
     DynamicLotSizingProblem{T<:Real}
 
-Struktura reprezentująca problem dynamic lot-sizing.
+Structure representing the dynamic lot-sizing problem.
 
-W problemie dynamic lot-sizing chcemy zaspokoić określone zapotrzebowanie dⱼ dla każdego
-z K okresów j = 1, 2, ..., K poprzez produkcję w ilości xⱼ w okresie j i/lub czerpanie
-z zapasów Iⱼ₋₁ przeniesionych z poprzedniego okresu.
+In the dynamic lot-sizing problem we want to satisfy a given demand dⱼ in each of
+K periods j = 1, 2, ..., K by producing xⱼ units in period j and/or drawing
+from the inventory Iⱼ₋₁ carried over from the previous period.
 
-# Pola
-- `K::Int` - liczba okresów planowania
-- `demand::Vector{T}` - wektor zapotrzebowań dla każdego okresu [d₁, d₂, ..., dₖ]
-- `production_cost::Vector{T}` - wektor kosztów produkcji dla każdego okresu [c₁, c₂, ..., cₖ]
-- `inventory_cost::Vector{T}` - wektor kosztów magazynowania dla każdego okresu [h₁, h₂, ..., hₖ₋₁]
-- `production_capacity::Vector{T}` - wektor przepustowości produkcji dla każdego okresu
-- `inventory_capacity::Vector{T}` - wektor przepustowości magazynowych między okresami
+# Fields
+- `K::Int` - number of planning periods
+- `demand::Vector{T}` - vector of demands for each period [d₁, d₂, ..., dₖ]
+- `production_cost::Vector{T}` - vector of production costs for each period [c₁, c₂, ..., cₖ]
+- `inventory_cost::Vector{T}` - vector of inventory holding costs for each period [h₁, h₂, ..., hₖ₋₁]
+- `production_capacity::Vector{T}` - vector of production capacities for each period
+- `inventory_capacity::Vector{T}` - vector of inventory capacities between periods
 
-# Przykład
+# Example
 ```julia
 problem = DynamicLotSizingProblem{Float64}(5)
 set_demands!(problem, [10.0, 15.0, 20.0, 12.0, 8.0])
@@ -57,9 +57,9 @@ end
 """
     get_number_of_periods(problem::DynamicLotSizingProblem)
 
-Zwraca liczbę okresów planowania w problemie.
+Return the number of planning periods in the problem.
 
-# Przykład
+# Example
 ```julia
 K = get_number_of_periods(problem)
 ```
@@ -70,14 +70,14 @@ get_number_of_periods(problem::DynamicLotSizingProblem) = problem.K
 """
     get_demand(problem::DynamicLotSizingProblem{T}, period::Int) where {T<:Real}
 
-Zwraca zapotrzebowanie dla danego okresu.
+Return the demand for the given period.
 
-# Argumenty
-- `problem::DynamicLotSizingProblem{T}` - problem lot-sizing
-- `period::Int` - numer okresu (1..K)
+# Arguments
+- `problem::DynamicLotSizingProblem{T}` - the lot-sizing problem
+- `period::Int` - period number (1..K)
 
-# Zwraca
-- `T` - zapotrzebowanie w okresie
+# Returns
+- `T` - demand in the period
 """
 function get_demand(problem::DynamicLotSizingProblem{T}, period::Int) where {T<:Real}
     if !(1 <= period <= problem.K)
@@ -90,7 +90,7 @@ end
 """
     get_demands(problem::DynamicLotSizingProblem{T}) where {T<:Real}
 
-Zwraca wektor zapotrzebowań dla wszystkich okresów.
+Return the vector of demands for all periods.
 """
 get_demands(problem::DynamicLotSizingProblem{T}) where {T<:Real} = problem.demand
 
@@ -98,11 +98,11 @@ get_demands(problem::DynamicLotSizingProblem{T}) where {T<:Real} = problem.deman
 """
     get_production_cost(problem::DynamicLotSizingProblem{T}, period::Int) where {T<:Real}
 
-Zwraca koszt produkcji dla danego okresu.
+Return the production cost for the given period.
 
-# Argumenty
-- `problem::DynamicLotSizingProblem{T}` - problem lot-sizing
-- `period::Int` - numer okresu (1..K)
+# Arguments
+- `problem::DynamicLotSizingProblem{T}` - the lot-sizing problem
+- `period::Int` - period number (1..K)
 """
 function get_production_cost(problem::DynamicLotSizingProblem{T}, period::Int) where {T<:Real}
     if !(1 <= period <= problem.K)
@@ -115,7 +115,7 @@ end
 """
     get_production_costs(problem::DynamicLotSizingProblem{T}) where {T<:Real}
 
-Zwraca wektor kosztów produkcji dla wszystkich okresów.
+Return the vector of production costs for all periods.
 """
 get_production_costs(problem::DynamicLotSizingProblem{T}) where {T<:Real} = problem.production_cost
 
@@ -123,11 +123,11 @@ get_production_costs(problem::DynamicLotSizingProblem{T}) where {T<:Real} = prob
 """
     get_inventory_cost(problem::DynamicLotSizingProblem{T}, period::Int) where {T<:Real}
 
-Zwraca koszt magazynowania z okresu do okresu następnego.
+Return the cost of holding inventory from the given period to the next one.
 
-# Argumenty
-- `problem::DynamicLotSizingProblem{T}` - problem lot-sizing
-- `period::Int` - numer okresu (1..K-1)
+# Arguments
+- `problem::DynamicLotSizingProblem{T}` - the lot-sizing problem
+- `period::Int` - period number (1..K-1)
 """
 function get_inventory_cost(problem::DynamicLotSizingProblem{T}, period::Int) where {T<:Real}
     if !(1 <= period <= problem.K - 1)
@@ -140,7 +140,7 @@ end
 """
     get_inventory_costs(problem::DynamicLotSizingProblem{T}) where {T<:Real}
 
-Zwraca wektor kosztów magazynowania dla wszystkich okresów.
+Return the vector of inventory holding costs for all periods.
 """
 get_inventory_costs(problem::DynamicLotSizingProblem{T}) where {T<:Real} = problem.inventory_cost
 
@@ -148,14 +148,14 @@ get_inventory_costs(problem::DynamicLotSizingProblem{T}) where {T<:Real} = probl
 """
     set_demand!(problem::DynamicLotSizingProblem{T}, period::Int, demand::T) where {T<:Real}
 
-Ustawia zapotrzebowanie dla pojedynczego okresu.
+Set the demand for a single period.
 
-# Argumenty
-- `problem::DynamicLotSizingProblem{T}` - problem lot-sizing
-- `period::Int` - numer okresu (1..K)
-- `demand::T` - zapotrzebowanie w okresie
+# Arguments
+- `problem::DynamicLotSizingProblem{T}` - the lot-sizing problem
+- `period::Int` - period number (1..K)
+- `demand::T` - demand in the period
 
-# Przykład
+# Example
 ```julia
 set_demand!(problem, 1, 10.0)
 ```
@@ -175,13 +175,13 @@ end
 """
     set_demands!(problem::DynamicLotSizingProblem{T}, demands::Vector{T}) where {T<:Real}
 
-Ustawia zapotrzebowania dla wszystkich okresów jednocześnie.
+Set the demands for all periods at once.
 
-# Argumenty
-- `problem::DynamicLotSizingProblem{T}` - problem lot-sizing
-- `demands::Vector{T}` - wektor zapotrzebowań o długości K
+# Arguments
+- `problem::DynamicLotSizingProblem{T}` - the lot-sizing problem
+- `demands::Vector{T}` - vector of demands of length K
 
-# Przykład
+# Example
 ```julia
 set_demands!(problem, [10.0, 15.0, 20.0, 12.0, 8.0])
 ```
@@ -201,14 +201,14 @@ end
 """
     set_production_cost!(problem::DynamicLotSizingProblem{T}, period::Int, cost::T) where {T<:Real}
 
-Ustawia koszt produkcji dla pojedynczego okresu.
+Set the production cost for a single period.
 
-# Argumenty
-- `problem::DynamicLotSizingProblem{T}` - problem lot-sizing
-- `period::Int` - numer okresu (1..K)
-- `cost::T` - koszt jednostkowy produkcji
+# Arguments
+- `problem::DynamicLotSizingProblem{T}` - the lot-sizing problem
+- `period::Int` - period number (1..K)
+- `cost::T` - unit production cost
 
-# Przykład
+# Example
 ```julia
 set_production_cost!(problem, 1, 5.0)
 ```
@@ -225,13 +225,13 @@ end
 """
     set_production_costs!(problem::DynamicLotSizingProblem{T}, costs::Vector{T}) where {T<:Real}
 
-Ustawia koszty produkcji dla wszystkich okresów jednocześnie.
+Set the production costs for all periods at once.
 
-# Argumenty
-- `problem::DynamicLotSizingProblem{T}` - problem lot-sizing
-- `costs::Vector{T}` - wektor kosztów produkcji o długości K
+# Arguments
+- `problem::DynamicLotSizingProblem{T}` - the lot-sizing problem
+- `costs::Vector{T}` - vector of production costs of length K
 
-# Przykład
+# Example
 ```julia
 set_production_costs!(problem, [5.0, 5.5, 5.2, 5.8, 5.3])
 ```
@@ -248,14 +248,14 @@ end
 """
     set_inventory_cost!(problem::DynamicLotSizingProblem{T}, period::Int, cost::T) where {T<:Real}
 
-Ustawia koszt magazynowania z danego okresu do okresu następnego.
+Set the cost of holding inventory from the given period to the next one.
 
-# Argumenty
-- `problem::DynamicLotSizingProblem{T}` - problem lot-sizing
-- `period::Int` - numer okresu (1..K-1)
-- `cost::T` - koszt jednostkowy magazynowania
+# Arguments
+- `problem::DynamicLotSizingProblem{T}` - the lot-sizing problem
+- `period::Int` - period number (1..K-1)
+- `cost::T` - unit inventory holding cost
 
-# Przykład
+# Example
 ```julia
 set_inventory_cost!(problem, 1, 1.0)
 ```
@@ -272,13 +272,13 @@ end
 """
     set_inventory_costs!(problem::DynamicLotSizingProblem{T}, costs::Vector{T}) where {T<:Real}
 
-Ustawia koszty magazynowania dla wszystkich okresów jednocześnie.
+Set the inventory holding costs for all periods at once.
 
-# Argumenty
-- `problem::DynamicLotSizingProblem{T}` - problem lot-sizing
-- `costs::Vector{T}` - wektor kosztów magazynowania o długości K-1
+# Arguments
+- `problem::DynamicLotSizingProblem{T}` - the lot-sizing problem
+- `costs::Vector{T}` - vector of inventory holding costs of length K-1
 
-# Przykład
+# Example
 ```julia
 set_inventory_costs!(problem, [1.0, 1.0, 1.0, 1.0])
 ```
@@ -295,12 +295,12 @@ end
 """
     set_production_capacity!(problem::DynamicLotSizingProblem{T}, period::Int, capacity::T) where {T<:Real}
 
-Ustawia przepustowość produkcji dla pojedynczego okresu.
+Set the production capacity for a single period.
 
-# Argumenty
-- `problem::DynamicLotSizingProblem{T}` - problem lot-sizing
-- `period::Int` - numer okresu (1..K)
-- `capacity::T` - przepustowość produkcji w okresie
+# Arguments
+- `problem::DynamicLotSizingProblem{T}` - the lot-sizing problem
+- `period::Int` - period number (1..K)
+- `capacity::T` - production capacity in the period
 """
 function set_production_capacity!(problem::DynamicLotSizingProblem{T}, period::Int, capacity::T) where {T<:Real}
     if !(1 <= period <= problem.K)
@@ -317,11 +317,11 @@ end
 """
     set_production_capacities!(problem::DynamicLotSizingProblem{T}, capacities::Vector{T}) where {T<:Real}
 
-Ustawia przepustowości produkcji dla wszystkich okresów jednocześnie.
+Set the production capacities for all periods at once.
 
-# Argumenty
-- `problem::DynamicLotSizingProblem{T}` - problem lot-sizing
-- `capacities::Vector{T}` - wektor przepustowości o długości K
+# Arguments
+- `problem::DynamicLotSizingProblem{T}` - the lot-sizing problem
+- `capacities::Vector{T}` - vector of capacities of length K
 """
 function set_production_capacities!(problem::DynamicLotSizingProblem{T}, capacities::Vector{T}) where {T<:Real}
     if length(capacities) != problem.K
@@ -338,12 +338,12 @@ end
 """
     set_inventory_capacity!(problem::DynamicLotSizingProblem{T}, period::Int, capacity::T) where {T<:Real}
 
-Ustawia przepustowość magazynową między okresem a okresem następnym.
+Set the inventory capacity between the given period and the next one.
 
-# Argumenty
-- `problem::DynamicLotSizingProblem{T}` - problem lot-sizing
-- `period::Int` - numer okresu (1..K-1)
-- `capacity::T` - przepustowość magazynowa
+# Arguments
+- `problem::DynamicLotSizingProblem{T}` - the lot-sizing problem
+- `period::Int` - period number (1..K-1)
+- `capacity::T` - inventory capacity
 """
 function set_inventory_capacity!(problem::DynamicLotSizingProblem{T}, period::Int, capacity::T) where {T<:Real}
     if !(1 <= period <= problem.K - 1)
@@ -360,11 +360,11 @@ end
 """
     set_inventory_capacities!(problem::DynamicLotSizingProblem{T}, capacities::Vector{T}) where {T<:Real}
 
-Ustawia przepustowości magazynowe dla wszystkich okresów jednocześnie.
+Set the inventory capacities for all periods at once.
 
-# Argumenty
-- `problem::DynamicLotSizingProblem{T}` - problem lot-sizing
-- `capacities::Vector{T}` - wektor przepustowości o długości K-1
+# Arguments
+- `problem::DynamicLotSizingProblem{T}` - the lot-sizing problem
+- `capacities::Vector{T}` - vector of capacities of length K-1
 """
 function set_inventory_capacities!(problem::DynamicLotSizingProblem{T}, capacities::Vector{T}) where {T<:Real}
     if length(capacities) != problem.K - 1
@@ -381,18 +381,18 @@ end
 """
     compute_dynamic_lot_sizing!(problem::DynamicLotSizingProblem{T}) where {T<:Real}
 
-Rozwiązuje problem dynamic lot-sizing używając programowania liniowego z JuMP i GLPK.
+Solve the dynamic lot-sizing problem using linear programming with JuMP and GLPK.
 
-# Argumenty
-- `problem::DynamicLotSizingProblem{T}` - problem do rozwiązania
+# Arguments
+- `problem::DynamicLotSizingProblem{T}` - the problem to solve
 
-# Zwraca
-- `(total_cost, production, inventory)` - krotka zawierająca:
-  - `total_cost` - całkowity koszt optymalny
-  - `production` - wektor poziomów produkcji xⱼ dla okresów 1..K
-  - `inventory` - wektor poziomów zapasów Iⱼ na końcu okresów 1..K-1
+# Returns
+- `(total_cost, production, inventory)` - a tuple containing:
+  - `total_cost` - optimal total cost
+  - `production` - vector of production levels xⱼ for periods 1..K
+  - `inventory` - vector of inventory levels Iⱼ at the end of periods 1..K-1
 
-# Przykład
+# Example
 ```julia
 problem = DynamicLotSizingProblem{Float64}(5)
 set_demands!(problem, [10.0, 15.0, 20.0, 12.0, 8.0])
@@ -400,9 +400,9 @@ set_production_costs!(problem, [5.0, 5.5, 5.2, 5.8, 5.3])
 set_inventory_costs!(problem, [1.0, 1.0, 1.0, 1.0])
 
 cost, prod, inv = compute_dynamic_lot_sizing!(problem)
-println("Optymalny koszt całkowity: ", cost)
-println("Produkcja w każdym okresie: ", prod)
-println("Zapasy na koniec okresów: ", inv)
+println("Optimal total cost: ", cost)
+println("Production in each period: ", prod)
+println("Inventory at the end of each period: ", inv)
 ```
 """
 function compute_dynamic_lot_sizing!(problem::DynamicLotSizingProblem{T}) where {T<:Real}
@@ -435,7 +435,7 @@ function compute_dynamic_lot_sizing!(problem::DynamicLotSizingProblem{T}) where 
     optimize!(model)
     
     if termination_status(model) != MOI.OPTIMAL
-        error("Model nie znalazł optymalnego rozwiązania. Status: $(termination_status(model))")
+        error("The model did not find an optimal solution. Status: $(termination_status(model))")
     end
     
     total_cost = objective_value(model)

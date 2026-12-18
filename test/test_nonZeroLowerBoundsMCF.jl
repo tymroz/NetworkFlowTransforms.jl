@@ -3,7 +3,7 @@ using Test
 
 
 @testset "Nonzero Lower Bounds MCF" begin
-    @testset "Prosty problem z dolnymi ograniczeniami" begin
+    @testset "Simple problem with lower bounds" begin
         p = NonzeroLowerBoundsMCFProblem{Int}(4)
         add_edge_nzlb!(p, 1, 2, 4, 10, 3)
         add_edge_nzlb!(p, 1, 3, 1, 15, 2)

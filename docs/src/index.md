@@ -1,87 +1,71 @@
 # NetworkFlowTransforms.jl
 
-Kompleksowa biblioteka Julii do rozwiązywania klasycznych problemów optymalizacji dyskretnej z wykorzystaniem przekształceń przepływu w sieciach. Biblioteka oferuje ujednolicony interfejs do modelowania i rozwiązywania różnorodnych problemów optymalizacyjnych poprzez ich transformację do problemów przepływu.
+A Julia library for modeling and solving classical discrete optimization problems and for transforming them into network flow problems. It provides a uniform interface for building problem instances, solving them directly, and reducing one problem to another (e.g. maximum flow → minimum cost flow, knapsack → shortest path).
 
-## Główne funkcjonalności
+## Features
 
-Biblioteka implementuje struktury i algorytmy dla następujących problemów:
+The library implements data structures and solvers for the following problems:
 
-- **Przepływ o minimalnym koszcie** — klasyczny problem MCF z liniowymi kosztami
-- **Przepływ o wypukłym koszcie** — MCF z wypukłymi funkcjami kosztów (capacity-scaling)
-- **Przepływ o minimalnym koszcie z niezerowymi dolnymi ograniczeniami** — MCF z dolnymi ograniczeniami przepływu
-- **Maksymalny przepływ** — algorytm Edmondsa-Karpa
-- **Najkrótsza ścieżka** — algorytmy dla grafów skierowanych
-- **Problem przydziału** — optymalne przydzielanie zasobów
-- **Maksymalne skojarzenie w grafie dwudzielnym** — problem matching
-- **Domknięcie o maksymalnej wadze** — redukcja do problemu maksymalnego przepływu
-- **Problem plecakowy** — programowanie dynamiczne
-- **Problem dynamic lot-sizing** — optymalizacja produkcji i magazynowania
+- **Minimum cost flow** — the classical MCF problem with linear costs
+- **Convex cost flow** — MCF with convex edge cost functions (capacity scaling)
+- **Minimum cost flow with nonzero lower bounds** — MCF with lower bounds on edge flows
+- **Maximum flow** — Edmonds-Karp algorithm
+- **Shortest path** — Dijkstra / Bellman-Ford in directed graphs
+- **Assignment** — optimal one-to-one assignment (Hungarian algorithm)
+- **Maximum bipartite matching** — maximum cardinality matching
+- **Maximum weight closure** — with a reduction to maximum flow
+- **0-1 knapsack** — dynamic programming
+- **Dynamic lot-sizing** — production and inventory planning
 
-Wszystkie problemy można modelować za pomocą intuicyjnych funkcji API i rozwiązywać za jednym poleceniem.
+Every problem can be built with a small set of constructor and setter functions and solved with a single call.
 
-## Zależności
+## Dependencies
 
-Biblioteka wykorzystuje następujące pakiety:
+| Package | Purpose |
+|---------|---------|
+| `Graphs.jl` | Directed graph representation |
+| `GraphsFlows.jl` | Maximum flow and minimum cost flow algorithms |
+| `GraphsMatching.jl` | Bipartite matching |
+| `Assignment.jl` | Assignment problem (Hungarian algorithm) |
+| `Knapsacks.jl` | Knapsack problem (dynamic programming) |
+| `JuMP` | Linear programming modeling |
+| `GLPK` | LP / MIP solver |
+| `DataStructures.jl` | Priority queues and other data structures |
 
-| Pakiet | Zastosowanie |
-|--------|-------------|
-| `Graphs.jl` | Reprezentacja grafów skierowanych i operacje na nich |
-| `GraphsFlows.jl` | Algorytmy dla przepływu maksymalnego i minimalnego kosztu |
-| `GraphsMatching.jl` | Skojarzenia w grafach dwudzielnych |
-| `Assignment.jl` | Problem przydziału (Hungarian algorithm) |
-| `Knapsacks.jl` | Problem plecakowy (programowanie dynamiczne) |
-| `JuMP` | Modelowanie problemów programowania liniowego |
-| `GLPK` | Solver dla LP (problemy z dolnymi ograniczeniami, itp.) |
-| `DataStructures.jl` | Priority queues i inne struktury danych |
+## Installation
 
-## Instalacja
-
-### Instalacja ze źródła
-
-Jeśli masz lokalną kopię repozytorium:
+The package is not registered in the General registry. Install it directly from GitHub:
 
 ```julia
 using Pkg
-Pkg.add(path="/ścieżka/do/NetworkFlowTransforms.jl")
+Pkg.add(url="https://github.com/tymroz/NetworkFlowTransforms.jl")
 ```
 
-Lub w trybie pakietu (z folderu projektu):
-
-```bash
-cd NetworkFlowTransforms.jl
-```
-
-Następnie w REPL Julii:
+or from a local clone:
 
 ```julia
 using Pkg
-Pkg.activate(".")
-Pkg.instantiate()
+Pkg.develop(path="/path/to/NetworkFlowTransforms.jl")
 ```
 
-### Import biblioteki
-
-Po zainstalowaniu możesz importować bibliotekę:
-
-```julia
-using NetworkFlowTransforms
-```
-
-### Weryfikacja instalacji
-
-Aby sprawdzić, czy biblioteka zainstalowała się poprawnie:
+## Quick start
 
 ```julia
 using NetworkFlowTransforms
 
-# Utwórz prosty problem
+# Minimum cost flow: send 10 units from node 1 to node 4
 problem = MinCostFlowProblem{Float64}(4)
-add_edge_mcf!(problem, 1, 2, 10.0, 2.0)
+add_edge_mcf!(problem, 1, 2, 10.0, 2.0)   # tail, head, capacity, unit cost
+add_edge_mcf!(problem, 1, 3, 10.0, 3.0)
+add_edge_mcf!(problem, 2, 4, 10.0, 1.0)
+add_edge_mcf!(problem, 3, 4, 10.0, 1.0)
+set_node_demand!(problem, 1, -10.0)
+set_node_demand!(problem, 4, 10.0)
 
-println("Biblioteka zainstalowana prawidłowo!")
+cost, flow = compute_min_cost_flow!(problem, 1, 4)
 ```
 
-## Struktura dokumentacji
+## Documentation overview
 
-- **[Struktury problemów i funkcje pomocnicze](Struktury problemów i funkcje pomocnicze.md)** — detailowy opis każdego problemu, struktury danych i dostępnych funkcji
-- **[Transformacje](Transformacje.md)** — przekształcenia problemów optymalizacyjnych do problemów przepływu w sieciach
+- **[Problems](problems.md)** — data structures and helper functions for every supported problem
+- **[Transformations](transformations.md)** — reductions between optimization problems and network flow problems

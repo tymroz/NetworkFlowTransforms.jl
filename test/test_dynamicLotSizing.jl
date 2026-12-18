@@ -3,7 +3,7 @@ using Test
 using GLPK
 
 
-@testset "DynamicLotSizingProblem - konstruktor i domyślne wartości" begin
+@testset "DynamicLotSizingProblem - constructor and default values" begin
 	p = DynamicLotSizingProblem{Float64}(3)
 	@test get_number_of_periods(p) == 3
 	@test length(get_demands(p)) == 3
@@ -15,7 +15,7 @@ using GLPK
 end
 
 
-@testset "DynamicLotSizingProblem - settery i gettery" begin
+@testset "DynamicLotSizingProblem - setters and getters" begin
 	p = DynamicLotSizingProblem{Float64}(4)
 	set_demands!(p, [10.0, 15.0, 20.0, 12.0])
 	set_production_costs!(p, [5.0, 5.5, 5.2, 5.8])
@@ -29,7 +29,7 @@ end
 end
 
 
-@testset "DynamicLotSizingProblem - niepoprawne argumenty powinny rzucać" begin
+@testset "DynamicLotSizingProblem - invalid arguments should throw" begin
 	@test_throws ArgumentError DynamicLotSizingProblem{Float64}(0)
 
 	p = DynamicLotSizingProblem{Float64}(3)
@@ -41,7 +41,7 @@ end
 end
 
 
-@testset "compute_dynamic_lot_sizing! - brak przenoszenia (wysoki koszt magazynowania)" begin
+@testset "compute_dynamic_lot_sizing! - no carry-over (high inventory cost)" begin
 	p = DynamicLotSizingProblem{Float64}(2)
 	set_demands!(p, [10.0, 5.0])
 	set_production_costs!(p, [1.0, 2.0])
@@ -55,7 +55,7 @@ end
 end
 
 
-@testset "compute_dynamic_lot_sizing! - przenoszenie gdy koszt magazynowania zerowy" begin
+@testset "compute_dynamic_lot_sizing! - carry-over when inventory cost is zero" begin
 	p = DynamicLotSizingProblem{Float64}(2)
 	set_demands!(p, [10.0, 5.0])
 	set_production_costs!(p, [1.0, 3.0])
@@ -69,7 +69,7 @@ end
 end
 
 
-@testset "compute_dynamic_lot_sizing! - przypadek funkcjonalny (produkcja na zapas)" begin
+@testset "compute_dynamic_lot_sizing! - functional case (producing for inventory)" begin
 	p = DynamicLotSizingProblem{Float64}(3)
 	set_demands!(p, [5.0, 0.0, 5.0])
 	set_production_costs!(p, [1.0, 3.0, 2.0])

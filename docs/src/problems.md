@@ -1,10 +1,10 @@
-# Struktury problemów i funkcje pomocnicze
-Sekcja zawiera infomacje na temat zaimplementowanych struktur problemów optymalizacji dyskretnej oraz funkcji pomocniczych przypisanych do każdej z tych struktur.
+# Problems
+This section documents the implemented discrete optimization problem types and the helper functions associated with each of them.
 
 ---
 
-## Problem najtańszego przepływu
-Moduł `minCostFlow.jl` implementuje strukturę i funkcje do rozwiązywania problemu minimum cost flow w sieciach przepływowych. Wykorzystuje bibliotekę `GraphsFlows.jl` oraz solver `GLPK` do optymalizacji.
+## Minimum cost flow
+The `minCostFlow.jl` module implements the data structure and functions for solving the minimum cost flow problem. It relies on `GraphsFlows.jl` and the `GLPK` solver.
 
 
 ```@docs
@@ -37,34 +37,34 @@ add_edge_mcf!(::MinCostFlowProblem{T}, ::Int, ::Int, ::T, ::T) where T<:Real
 compute_min_cost_flow!(::MinCostFlowProblem{T}) where T<:Real
 ```
 
-Przykład użycia
+Example
 
 ```julia
-# Tworzenie problemu z 4 węzłami
+# Create a problem with 4 nodes
 problem = MinCostFlowProblem{Float64}(4)
 
-# Dodawanie krawędzi: węzeł_źródłowy, węzeł_docelowy, przepustowość, koszt
+# Add edges: tail, head, capacity, cost
 add_edge_mcf!(problem, 1, 2, 10.0, 2.0)
 add_edge_mcf!(problem, 1, 3, 10.0, 3.0)
 add_edge_mcf!(problem, 2, 4, 10.0, 1.0)
 add_edge_mcf!(problem, 3, 4, 10.0, 1.0)
 
-# Ustawianie zapotrzebowań
-set_node_demand!(problem, 1, -10.0)   # źródło: dostarcza 10 jednostek
-set_node_demand!(problem, 4, 10.0)  # ujście: odbiera 10 jednostek
+# Set node demands
+set_node_demand!(problem, 1, -10.0)  # source: supplies 10 units
+set_node_demand!(problem, 4, 10.0)   # sink: absorbs 10 units
 
-# Ustawianie węzłów źródłowego i ujściowego
+# Set source and sink nodes
 set_source!(problem, 1)
 set_sink!(problem, 4)
 
-# Rozwiązanie problemu
+# Solve the problem
 cost, flow = compute_min_cost_flow!(problem)
 ```
 
 ---
 
-## Problem maksymalnego przepływu
-Moduł `maxFlow.jl` implementuje strukturę i funkcje do rozwiązywania problemu maksymalnego przepływu w sieciach przepływowych. Wykorzystuje bibliotekę `GraphsFlows.jl` do obliczeń (Edmonds-Karp).
+## Maximum flow
+The `maxFlow.jl` module implements the data structure and functions for solving the maximum flow problem. Computations use the Edmonds-Karp implementation from `GraphsFlows.jl`.
 
 ```@docs
 MaxFlowProblem
@@ -86,30 +86,30 @@ set_edges_capacities!(::MaxFlowProblem{T}, ::AbstractMatrix{T}) where T<:Real
 compute_max_flow!(::MaxFlowProblem{T}) where T<:Real
 ```
 
-Przykład użycia
+Example
 
 ```julia
-# Tworzenie problemu z 4 węzłami
+# Create a problem with 4 nodes
 problem = MaxFlowProblem{Float64}(4)
 
-# Dodawanie krawędzi: węzeł_źródłowy, węzeł_docelowy, przepustowość
+# Add edges: tail, head, capacity
 add_edge_mf!(problem, 1, 2, 10.0)
 add_edge_mf!(problem, 1, 3, 10.0)
 add_edge_mf!(problem, 2, 4, 10.0)
 add_edge_mf!(problem, 3, 4, 10.0)
 
-# Ustawianie węzłów źródłowego i ujściowego
+# Set source and sink nodes
 set_source!(problem, 1)
 set_sink!(problem, 4)
 
-# Rozwiązanie problemu
+# Solve the problem
 max_flow, flow = compute_max_flow!(problem)
 ```
 
 ---
 
-## Problem najkrótszej ścieżki
-Moduł `shortestPath.jl` implementuje strukturę i funkcje do modelowania problemu najkrótszej ścieżki w grafie skierowanym.
+## Shortest path
+The `shortestPath.jl` module implements the data structure and functions for modeling the shortest path problem in a directed graph.
 
 ```@docs
 ShortestPathProblem
@@ -127,31 +127,31 @@ set_target!(::ShortestPathProblem{T}, ::Int) where T<:Real
 compute_shortest_path!(::ShortestPathProblem{T}, ::Bool) where T<:Real
 ```
 
-Przykład użycia
+Example
 
 ```julia
-# Tworzenie problemu z 5 węzłami
+# Create a problem with 5 nodes
 problem = ShortestPathProblem{Float64}(5)
 
-# Dodawanie krawędzi z wagami
+# Add weighted edges
 add_edge_sp!(problem, 1, 2, 2.0)
 add_edge_sp!(problem, 2, 3, 1.5)
 add_edge_sp!(problem, 3, 5, 2.0)
 add_edge_sp!(problem, 1, 4, 4.0)
 add_edge_sp!(problem, 4, 5, 1.0)
 
-# Ustawianie źródła i celu
+# Set source and target
 set_source!(problem, 1)
 set_target!(problem, 5)
 
-# Obliczenie najkrótszej odległości
+# Compute the shortest distance
 dist = compute_shortest_path!(problem, false)
 ```
 
 ---
 
-## Problem przydziału
-Moduł `assignment.jl` implementuje strukturę i funkcje do modelowania problemu przydziału.
+## Assignment
+The `assignment.jl` module implements the data structure and functions for modeling the assignment problem.
 
 ```@docs
 AssignmentProblem
@@ -163,7 +163,7 @@ set_cost!(::AssignmentProblem{T}, ::Int, ::Int, ::T) where T<:Real
 compute_min_cost_assignment!(::AssignmentProblem{T}) where T<:Real
 ```
 
-Przykład użycia
+Example
 
 ```julia
 problem = AssignmentProblem{Int}(3)
@@ -182,8 +182,8 @@ total_cost, asg = compute_min_cost_assignment!(problem)
 
 ---
 
-## Problem maksymalnego skojarzenia w grafie dwudzielnym
-Moduł `bipartiteMathcing.jl` implementuje strukturę i funkcje do modelowania problemu maksymalnego skojarzenia w grafie dwudzielnym.
+## Maximum bipartite matching
+The `bipartiteMatching.jl` module implements the data structure and functions for modeling the maximum cardinality bipartite matching problem.
 
 ```@docs
 BipartiteCardinalityMatchingProblem
@@ -195,8 +195,8 @@ compute_matching!(::BipartiteCardinalityMatchingProblem{T}) where {T<:Real}
 
 ---
 
-## Problem domknięcia o maksymalnej wadze
-Moduł `maximumWeightClosure.jl` implementuje strukturę i funkcje do modelowania problemu dommknięcia o maksymalnej wadze.
+## Maximum weight closure
+The `maximumWeightClosure.jl` module implements the data structure and functions for modeling the maximum weight closure problem.
 
 ```@docs
 MaximumWeightClosureProblem
@@ -211,7 +211,7 @@ add_edge_mwc!(::MaximumWeightClosureProblem{T}, ::Int, ::Int) where {T<:Real}
 compute_max_weight_closure!(::MaximumWeightClosureProblem{T}) where {T<:Real}
 ```
 
-Przykład użycia
+Example
 
 ```julia
 mwc = MaximumWeightClosureProblem{Int}( DiGraph(5) )
@@ -231,8 +231,8 @@ w, n = compute_max_weight_closure!(mwc)
 
 ---
 
-## Problem plecakowy
-Moduł `knapsack.jl` implementuje strukturę i funkcje do modelowania problemu plecakowego
+## Knapsack
+The `knapsack.jl` module implements the data structure and functions for modeling the 0-1 knapsack problem.
 
 ```@docs
 KnapsackProblem
@@ -251,7 +251,7 @@ set_weight!(::KnapsackProblem{T}, ::Int, ::T) where {T<:Real}
 compute_knapsack!(::KnapsackProblem{T}) where {T<:Real}
 ```
 
-Przykład użycia
+Example
 
 ```julia
 utils = [3, 4, 5]
@@ -265,8 +265,8 @@ optimal, selected = compute_knapsack!(knp)
 
 ---
 
-## Problem przepływu o wypukłym koszcie 
-Moduł `convexCostFLow.jl` implementuje strukturę i funkcje do modelowania Problemu Przepływu o Wypukłym Koszcie 
+## Convex cost flow
+The `convexCostFlow.jl` module implements the data structure and functions for modeling the convex cost flow problem.
 
 ```@docs
 ConvexCostFlowProblem
@@ -275,6 +275,7 @@ get_problem_graph(::ConvexCostFlowProblem{T}) where {T<:Real}
 get_node_demand(::ConvexCostFlowProblem{T}, node::Int) where {T<:Real}
 get_nodes_demand_vector(::ConvexCostFlowProblem{T}) where {T<:Real}
 get_edge_capacity_matrix(::ConvexCostFlowProblem{T}) where {T<:Real}
+get_edge_capacity(::ConvexCostFlowProblem{T}, ::Int, ::Int) where {T<:Real}
 get_edge_cost_function(::ConvexCostFlowProblem{T}, ::Int, ::Int) where {T<:Real}
 get_edge_cost_functions_matrix(::ConvexCostFlowProblem{T}) where {T<:Real}
 set_node_demand!(::ConvexCostFlowProblem{T}, ::Int, ::T) where {T<:Real}
@@ -290,7 +291,7 @@ set_sink!(::ConvexCostFlowProblem, ::Int)
 compute_convex_cost_flow!(::ConvexCostFlowProblem{T}, ::Union{Int, Nothing}, ::Union{Int, Nothing}) where {T<:Real}
 ```
 
-Przykład użycia
+Example
 
 ```julia
 problem = ConvexCostFlowProblem{Float64}(3)
@@ -309,8 +310,8 @@ cost, flow = compute_convex_cost_flow!(problem)
 
 ---
 
-## Problem dynamic lot-sizing
-Moduł `dynamicLotSizing.jl` implementuje strukturę i funkcje do modelowania Problemu Dynamic Lot-Sizing
+## Dynamic lot-sizing
+The `dynamicLotSizing.jl` module implements the data structure and functions for modeling the dynamic lot-sizing problem.
 
 ```@docs
 DynamicLotSizingProblem
@@ -337,7 +338,8 @@ compute_dynamic_lot_sizing!(problem::DynamicLotSizingProblem{T}) where {T<:Real}
 
 ---
 
-## Problem przepływu o minimalnym koszcie z niezerowymi dolnymi ograniczeniami przepływu
+## Minimum cost flow with nonzero lower bounds
+The `nonZeroLowerBoundsMCF.jl` module implements the data structure and functions for modeling the minimum cost flow problem with nonzero lower bounds on edge flows.
 
 ```@docs
 NonzeroLowerBoundsMCFProblem

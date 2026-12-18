@@ -2,7 +2,7 @@ using NetworkFlowTransforms
 using Test
 
 
-@testset "Konstruktor przez gotowy graf i macierz orzepustowosci" begin
+@testset "Constructor from an existing graph and capacity matrix" begin
     flow_graph = DiGraph(8)
     flow_edges = [
     (1,2,10),(1,3,5),(1,4,15),(2,3,4),(2,5,9),
@@ -25,7 +25,7 @@ using Test
 end
 
 
-@testset "Ustawione source i sink" begin
+@testset "Source and sink set" begin
     flow_graph = DiGraph(8)
     flow_edges = [
     (1,2,10),(1,3,5),(1,4,15),(2,3,4),(2,5,9),
@@ -50,7 +50,7 @@ end
 end
 
 
-@testset "Konstruktor pustego grafu i dodawanie reczne krawedzi" begin
+@testset "Constructor with an empty graph and manually added edges" begin
     flow_edges = [
     (1, 2, 4), (1, 3, 5), (2, 4, 7), (3, 4, 8)
     ]
@@ -66,7 +66,7 @@ end
     @test f == 9
 end
 
-@testset "Pusty problem" begin
+@testset "Empty problem" begin
     mf = MaxFlowProblem{Int}(4)
 
     f, _ = compute_max_flow!(mf, 1, 4)

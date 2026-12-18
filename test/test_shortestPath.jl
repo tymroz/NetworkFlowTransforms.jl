@@ -2,14 +2,14 @@ using NetworkFlowTransforms
 using SparseArrays
 using Test
 
-@testset "Pusty problem" begin
+@testset "Empty problem" begin
     sp = ShortestPathProblem{Int}(4)
 
     dist = compute_shortest_path!(sp, false, 1, 4)
     @test dist == typemax(Int)
 end
 
-@testset "Konstruktor przez gotowy graf i macierz wag" begin
+@testset "Constructor from an existing graph and weight matrix" begin
     sp_graph = DiGraph(4)
     sp_edges = [
     (1,2,1),(1,3,4),(2,4,2),(3,4,1)
@@ -29,7 +29,7 @@ end
     @test dist == 3
 end
 
-@testset "Ustawiony source i target" begin
+@testset "Source and target set" begin
     sp_edges = [
     (1,2,1),(1,3,4),(2,4,2),(3,4,1)
     ]
@@ -47,7 +47,7 @@ end
     @test dist == 3
 end
 
-@testset "Konstruktor pustego grafu i dodawanie reczne krawedzi" begin
+@testset "Constructor with an empty graph and manually added edges" begin
     sp_edges = [
     (1,2,1),(1,3,4),(2,4,2),(3,4,1)
     ]

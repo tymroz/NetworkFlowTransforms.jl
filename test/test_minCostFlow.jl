@@ -5,14 +5,14 @@ using NetworkFlowTransforms
 using Test
 
 
-@testset "Pusty problem" begin
+@testset "Empty problem" begin
     mcf = MinCostFlowProblem{Int}(4)
 
     flow_cost, _ = compute_min_cost_flow!(mcf, 1, 4)
     @test flow_cost == 0
 end
 
-@testset "Konstruktor przez gotowy graf, wektor popytu, macierz przepustowosci i macierz kosztow" begin
+@testset "Constructor from an existing graph, demand vector, capacity matrix and cost matrix" begin
     flow_graph = DiGraph(4)
     flow_edges = [
     (1,2,15,4),(1,3,10,2),(2,4,10,1),(3,4,10,3)
@@ -37,7 +37,7 @@ end
 end
 
 
-@testset "Ustawiony source i sink" begin
+@testset "Source and sink set" begin
     flow_graph = DiGraph(4)
     flow_edges = [
     (1,2,15,4),(1,3,10,2),(2,4,10,1),(3,4,10,3)
@@ -64,7 +64,7 @@ end
 end
 
 
-@testset "Konstruktor pustego grafu i dodawanie reczne krawedzi" begin
+@testset "Constructor with an empty graph and manually added edges" begin
     flow_edges = [
     (1, 2, 15, 4), (1, 3, 10, 2), (2, 4, 10, 1), (3, 4, 10, 3)
     ]

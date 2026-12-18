@@ -4,15 +4,15 @@ using Knapsacks
 """
     KnapsackProblem{T<:Real}
 
-Struktura reprezentująca problem plecakowy (knapsack problem).
+Structure representing the 0-1 knapsack problem.
 
-# Pola
-- `nr_of_elements::Int` - liczba elementów do rozważenia
-- `capacity::T` - pojemność plecaka
-- `utilities::AbstractVector{T}` - wektor użyteczności (wartości) elementów
-- `weights::AbstractVector{T}` - wektor wag elementów
+# Fields
+- `nr_of_elements::Int` - number of items to consider
+- `capacity::T` - knapsack capacity
+- `utilities::AbstractVector{T}` - vector of item utilities (values)
+- `weights::AbstractVector{T}` - vector of item weights
 
-# Przykład
+# Example
 ```julia
 problem = KnapsackProblem{Int64}(3, 10)
 set_utility!(problem, 1, 5)
@@ -35,14 +35,14 @@ end
 """
     KnapsackProblem{T}(nr_of_elements::Int, capacity::T) where {T<:Real}
 
-Konstruktor tworzący problem plecakowy z zadaną liczbą elementów i pojemnością.
+Construct a knapsack problem with the given number of items and capacity.
 
-# Argumenty
-- `nr_of_elements::Int` - liczba elementów do rozważenia
-- `capacity::T` - pojemność plecaka
+# Arguments
+- `nr_of_elements::Int` - number of items to consider
+- `capacity::T` - knapsack capacity
 
-# Zwraca
-- `KnapsackProblem{T}` - nowy problem z niezainicjalizowanymi wektorami użyteczności i wag
+# Returns
+- `KnapsackProblem{T}` - a new problem with uninitialized utility and weight vectors
 """
 function KnapsackProblem{T}(nr_of_elements::Int, capacity::T) where {T<:Real}
     utilities = Vector{T}(undef, nr_of_elements)
@@ -54,7 +54,7 @@ end
 """
     get_nr_of_elements(knp_problem::KnapsackProblem{T}) where {T<:Real}
 
-Zwraca liczbę elementów w problemie.
+Return the number of items in the problem.
 """
 function get_nr_of_elements(knp_problem::KnapsackProblem{T}) where {T<:Real}
     return knp_problem.nr_of_elements
@@ -64,7 +64,7 @@ end
 """
     get_capacity(knp_problem::KnapsackProblem{T}) where {T<:Real}
 
-Zwraca pojemność plecaka.
+Return the knapsack capacity.
 """
 function get_capacity(knp_problem::KnapsackProblem{T}) where {T<:Real}
     return knp_problem.capacity
@@ -74,7 +74,7 @@ end
 """
     get_utilities(knp_problem::KnapsackProblem{T}) where {T<:Real}
 
-Zwraca wektor użyteczności wszystkich elementów.
+Return the vector of utilities of all items.
 """
 function get_utilities(knp_problem::KnapsackProblem{T}) where {T<:Real}
     return knp_problem.utilities
@@ -84,14 +84,14 @@ end
 """
     get_utility(knp_problem::KnapsackProblem{T}, node::Int) where {T<:Real}
 
-Zwraca użyteczność pojedynczego elementu.
+Return the utility of a single item.
 
-# Argumenty
-- `knp_problem::KnapsackProblem{T}` - problem plecakowy
-- `node::Int` - indeks elementu
+# Arguments
+- `knp_problem::KnapsackProblem{T}` - the knapsack problem
+- `node::Int` - item index
 
-# Zwraca
-- `T` - użyteczność elementu
+# Returns
+- `T` - item utility
 """
 function get_utility(knp_problem::KnapsackProblem{T}, node::Int) where {T<:Real}
     return knp_problem.utilities[node]
@@ -101,7 +101,7 @@ end
 """
     get_weights(knp_problem::KnapsackProblem{T}) where {T<:Real}
 
-Zwraca wektor wag wszystkich elementów.
+Return the vector of weights of all items.
 """
 function get_weights(knp_problem::KnapsackProblem{T}) where {T<:Real}
     return knp_problem.weights
@@ -111,14 +111,14 @@ end
 """
     get_weight(knp_problem::KnapsackProblem{T}, node::Int) where {T<:Real}
 
-Zwraca wagę pojedynczego elementu.
+Return the weight of a single item.
 
-# Argumenty
-- `knp_problem::KnapsackProblem{T}` - problem plecakowy
-- `node::Int` - indeks elementu
+# Arguments
+- `knp_problem::KnapsackProblem{T}` - the knapsack problem
+- `node::Int` - item index
 
-# Zwraca
-- `T` - waga elementu
+# Returns
+- `T` - item weight
 """
 function get_weight(knp_problem::KnapsackProblem{T}, node::Int) where {T<:Real}
     return knp_problem.weights[node]
@@ -128,11 +128,11 @@ end
 """
     set_capacity!(knp_problem::KnapsackProblem{T}, new_capacity::T) where {T<:Real}
 
-Ustawia nową pojemność plecaka.
+Set a new knapsack capacity.
 
-# Argumenty
-- `knp_problem::KnapsackProblem{T}` - problem plecakowy
-- `new_capacity::T` - nowa pojemność plecaka
+# Arguments
+- `knp_problem::KnapsackProblem{T}` - the knapsack problem
+- `new_capacity::T` - new knapsack capacity
 """
 function set_capacity!(knp_problem::KnapsackProblem{T}, new_capacity::T) where {T<:Real}
     knp_problem.capacity = new_capacity
@@ -142,11 +142,11 @@ end
 """
     set_utilities!(knp_problem::KnapsackProblem{T}, new_utilities::AbstractVector{T}) where {T<:Real}
 
-Ustawia użyteczności wszystkich elementów za pomocą wektora.
+Set the utilities of all items using a vector.
 
-# Argumenty
-- `knp_problem::KnapsackProblem{T}` - problem plecakowy
-- `new_utilities::AbstractVector{T}` - wektor nowych użyteczności
+# Arguments
+- `knp_problem::KnapsackProblem{T}` - the knapsack problem
+- `new_utilities::AbstractVector{T}` - vector of new utilities
 """
 function set_utilities!(knp_problem::KnapsackProblem{T}, new_utilities::AbstractVector{T}) where {T<:Real}
     knp_problem.utilities = new_utilities
@@ -156,12 +156,12 @@ end
 """
     set_utility!(knp_problem::KnapsackProblem{T}, node::Int, new_ut::T) where {T<:Real}
 
-Ustawia użyteczność dla pojedynczego elementu.
+Set the utility of a single item.
 
-# Argumenty
-- `knp_problem::KnapsackProblem{T}` - problem plecakowy
-- `node::Int` - indeks elementu
-- `new_ut::T` - nowa użyteczność elementu
+# Arguments
+- `knp_problem::KnapsackProblem{T}` - the knapsack problem
+- `node::Int` - item index
+- `new_ut::T` - new item utility
 """
 function set_utility!(knp_problem::KnapsackProblem{T}, node::Int, new_ut::T) where {T<:Real}
     knp_problem.utilities[node] = new_ut
@@ -171,11 +171,11 @@ end
 """
     set_weights!(knp_problem::KnapsackProblem{T}, new_weights::AbstractVector{T}) where {T<:Real}
 
-Ustawia wagi wszystkich elementów za pomocą wektora.
+Set the weights of all items using a vector.
 
-# Argumenty
-- `knp_problem::KnapsackProblem{T}` - problem plecakowy
-- `new_weights::AbstractVector{T}` - wektor nowych wag
+# Arguments
+- `knp_problem::KnapsackProblem{T}` - the knapsack problem
+- `new_weights::AbstractVector{T}` - vector of new weights
 """
 function set_weights!(knp_problem::KnapsackProblem{T}, new_weights::AbstractVector{T}) where {T<:Real}
     knp_problem.weights = new_weights
@@ -185,12 +185,12 @@ end
 """
     set_weight!(knp_problem::KnapsackProblem{T}, node::Int, new_wei) where {T<:Real}
 
-Ustawia wagę dla pojedynczego elementu.
+Set the weight of a single item.
 
-# Argumenty
-- `knp_problem::KnapsackProblem{T}` - problem plecakowy
-- `node::Int` - indeks elementu
-- `new_wei` - nowa waga elementu
+# Arguments
+- `knp_problem::KnapsackProblem{T}` - the knapsack problem
+- `node::Int` - item index
+- `new_wei` - new item weight
 """
 function set_weight!(knp_problem::KnapsackProblem{T}, node::Int, new_wei::T) where {T<:Real}
     knp_problem.weights[node] = new_wei
@@ -200,16 +200,16 @@ end
 """
     compute_knapsack!(knp_problem::KnapsackProblem{T}) where {T<:Real}
 
-Oblicza optymalne rozwiązanie problemu plecakowego.
+Compute an optimal solution of the knapsack problem.
 
-# Argumenty
-- `knp_problem::KnapsackProblem{T}` - problem plecakowy do rozwiązania
+# Arguments
+- `knp_problem::KnapsackProblem{T}` - the knapsack problem to solve
 
-# Zwraca
-- `(optimal, selected)` - krotka zawierająca optymalną wartość użyteczności oraz wektor indeksów wybranych elementów
+# Returns
+- `(optimal, selected)` - a tuple containing the optimal total utility and a vector of indices of the selected items
 
-# Uwaga
-- Do obliczeń używana jest implementacja algorytmu programowania dynamicznego z `Knapsacks.jl`.
+# Notes
+- The computation uses the dynamic programming implementation from `Knapsacks.jl`.
 """
 function compute_knapsack!(knp_problem::KnapsackProblem{T}) where {T<:Real}
     data = Knapsack(get_capacity(knp_problem), get_weights(knp_problem), get_utilities(knp_problem))

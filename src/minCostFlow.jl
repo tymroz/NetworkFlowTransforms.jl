@@ -7,17 +7,17 @@ using SparseArrays
 """
     MinCostFlowProblem{T<:Real}
 
-Struktura reprezentująca problem minimum cost flow.
+Structure representing the minimum cost flow problem.
 
-# Pola
-- `graph::DiGraph` - graf skierowany reprezentujący sieć
-- `node_demand::AbstractVector{T}` - wektor zapotrzebowań węzłów (dodatnie = źródła, ujemne = ujścia)
-- `edge_capacity::SparseMatrixCSC{T,Int}` - macierz przepustowości krawędzi
-- `edge_cost::SparseMatrixCSC{T,Int}` - macierz kosztów jednostkowych krawędzi
-- `source::Int` - węzeł źródłowy
-- `sink::Int` - węzeł ujściowy
+# Fields
+- `graph::DiGraph` - directed graph representing the network
+- `node_demand::AbstractVector{T}` - vector of node demands (positive = sources, negative = sinks)
+- `edge_capacity::SparseMatrixCSC{T,Int}` - edge capacity matrix
+- `edge_cost::SparseMatrixCSC{T,Int}` - matrix of unit edge costs
+- `source::Int` - source node
+- `sink::Int` - sink node
 
-# Przykład
+# Example
 ```julia
 problem = MinCostFlowProblem{Float64}(5)
 add_edge_mcf!(problem, 1, 2, 10.0, 2.0)
@@ -65,15 +65,15 @@ end
 """
     MinCostFlowProblem{T}(nr_of_vertices::Int) where {T<:Real}
 
-Konstruktor tworzący pusty problem minimum cost flow z zadaną liczbą wierzchołków.
+Construct an empty minimum cost flow problem with the given number of vertices.
 
-# Argumenty
-- `nr_of_vertices::Int` - liczba wierzchołków w grafie
+# Arguments
+- `nr_of_vertices::Int` - number of vertices in the graph
 
-# Zwraca
-- `MinCostFlowProblem{T}` - nowy problem z pustym grafem i wyzerowanymi parametrami
+# Returns
+- `MinCostFlowProblem{T}` - a new problem with an empty graph and zeroed parameters
 
-# Przykład
+# Example
 ```julia
 problem = MinCostFlowProblem{Float64}(10)
 ```
@@ -91,7 +91,7 @@ end
 """
     get_problem_graph(problem::MinCostFlowProblem{T}) where {T<:Real}
 
-Zwraca graf problemu.
+Return the graph of the problem.
 """
 function get_problem_graph(problem::MinCostFlowProblem{T}) where {T<:Real}
     return problem.graph
@@ -101,14 +101,14 @@ end
 """
     get_node_demand(problem::MinCostFlowProblem{T}, node::Int) where {T<:Real}
 
-Zwraca zapotrzebowanie dla danego węzła.
+Return the demand of the given node.
 
-# Argumenty
-- `problem::MinCostFlowProblem{T}` - problem przepływu
-- `node::Int` - indeks węzła
+# Arguments
+- `problem::MinCostFlowProblem{T}` - the flow problem
+- `node::Int` - node index
 
-# Zwraca
-- `T` - zapotrzebowanie węzła (dodatnie dla źródeł, ujemne dla ujść)
+# Returns
+- `T` - node demand (positive for sources, negative for sinks)
 """
 function get_node_demand(problem::MinCostFlowProblem{T}, node::Int) where {T<:Real}
     return problem.node_demand[node]
@@ -118,7 +118,7 @@ end
 """
     get_nodes_demand_vector(problem::MinCostFlowProblem{T}) where {T<:Real}
 
-Zwraca wektor zapotrzebowań wszystkich węzłów.
+Return the vector of demands of all nodes.
 """
 function get_nodes_demand_vector(problem::MinCostFlowProblem{T}) where {T<:Real}
     return problem.node_demand
@@ -128,7 +128,7 @@ end
 """
     get_edge_capacity_matrix(problem::MinCostFlowProblem{T}) where {T<:Real}
 
-Zwraca macierz przepustowości krawędzi.
+Return the edge capacity matrix.
 """
 function get_edge_capacity_matrix(problem::MinCostFlowProblem{T}) where {T<:Real}
     return problem.edge_capacity
@@ -138,7 +138,7 @@ end
 """
     get_edge_cost_matrix(problem::MinCostFlowProblem{T}) where {T<:Real}
 
-Zwraca macierz kosztów jednostkowych krawędzi.
+Return the matrix of unit edge costs.
 """
 function get_edge_cost_matrix(problem::MinCostFlowProblem{T}) where {T<:Real}
     return problem.edge_cost
@@ -148,17 +148,17 @@ end
 """
     set_node_demand!(problem::MinCostFlowProblem{T}, node::Int, demand::T) where {T<:Real}
 
-Ustawia zapotrzebowanie dla pojedynczego węzła.
+Set the demand of a single node.
 
-# Argumenty
-- `problem::MinCostFlowProblem{T}` - problem przepływu
-- `node::Int` - indeks węzła
-- `demand::T` - zapotrzebowanie (ujemne dla źródeł, dodatnie dla ujść)
+# Arguments
+- `problem::MinCostFlowProblem{T}` - the flow problem
+- `node::Int` - node index
+- `demand::T` - demand (negative for sources, positive for sinks)
 
-# Przykład
+# Example
 ```julia
-set_node_demand!(problem, 1, -10.0)  # węzeł 1 jest źródłem o mocy 10
-set_node_demand!(problem, 5, 10.0) # węzeł 5 jest ujściem o mocy 10
+set_node_demand!(problem, 1, -10.0)  # node 1 is a source with supply 10
+set_node_demand!(problem, 5, 10.0) # node 5 is a sink with demand 10
 ```
 """
 function set_node_demand!(problem::MinCostFlowProblem{T}, node::Int, demand::T) where {T<:Real}
@@ -174,11 +174,11 @@ end
 """
     set_nodes_demands!(problem::MinCostFlowProblem{T}, demands::AbstractVector{T}) where {T<:Real}
 
-Ustawia zapotrzebowania dla wszystkich węzłów jednocześnie.
+Set the demands of all nodes at once.
 
-# Argumenty
-- `problem::MinCostFlowProblem{T}` - problem przepływu
-- `demands::AbstractVector{T}` - wektor zapotrzebowań o długości równej liczbie wierzchołków
+# Arguments
+- `problem::MinCostFlowProblem{T}` - the flow problem
+- `demands::AbstractVector{T}` - vector of demands whose length equals the number of vertices
 """
 function set_nodes_demands!(problem::MinCostFlowProblem{T}, demands::AbstractVector{T}) where {T<:Real}
     n = nv(problem.graph)
@@ -193,13 +193,13 @@ end
 """
     set_edge_capacity!(problem::MinCostFlowProblem{T}, from::Int, to::Int, capacity::T) where {T<:Real}
 
-Ustawia przepustowość dla pojedynczej krawędzi.
+Set the capacity of a single edge.
 
-# Argumenty
-- `problem::MinCostFlowProblem{T}` - problem przepływu
-- `from::Int` - indeks węzła źródłowego krawędzi
-- `to::Int` - indeks węzła docelowego krawędzi
-- `capacity::T` - przepustowość krawędzi
+# Arguments
+- `problem::MinCostFlowProblem{T}` - the flow problem
+- `from::Int` - index of the edge's tail node
+- `to::Int` - index of the edge's head node
+- `capacity::T` - edge capacity
 """
 function set_edge_capacity!(problem::MinCostFlowProblem{T}, from::Int, to::Int, capacity::T) where {T<:Real}
     n = nv(problem.graph)
@@ -214,11 +214,11 @@ end
 """
     set_edges_capacities!(problem::MinCostFlowProblem{T}, capacities::AbstractMatrix{T}) where {T<:Real}
 
-Ustawia przepustowości wszystkich krawędzi za pomocą macierzy.
+Set the capacities of all edges using a matrix.
 
-# Argumenty
-- `problem::MinCostFlowProblem{T}` - problem przepływu
-- `capacities::AbstractMatrix{T}` - macierz n×n przepustowości
+# Arguments
+- `problem::MinCostFlowProblem{T}` - the flow problem
+- `capacities::AbstractMatrix{T}` - n×n capacity matrix
 """
 function set_edges_capacities!(problem::MinCostFlowProblem{T}, capacities::AbstractMatrix{T}) where {T<:Real}
     n = nv(problem.graph)
@@ -233,13 +233,13 @@ end
 """
     set_edge_cost!(problem::MinCostFlowProblem{T}, from::Int, to::Int, cost::T) where {T<:Real}
 
-Ustawia koszt jednostkowy dla pojedynczej krawędzi.
+Set the unit cost of a single edge.
 
-# Argumenty
-- `problem::MinCostFlowProblem{T}` - problem przepływu
-- `from::Int` - indeks węzła źródłowego krawędzi
-- `to::Int` - indeks węzła docelowego krawędzi
-- `cost::T` - koszt jednostkowy przepływu przez krawędź
+# Arguments
+- `problem::MinCostFlowProblem{T}` - the flow problem
+- `from::Int` - index of the edge's tail node
+- `to::Int` - index of the edge's head node
+- `cost::T` - unit cost of flow along the edge
 """
 function set_edge_cost!(problem::MinCostFlowProblem{T}, from::Int, to::Int, cost::T) where {T<:Real}
     n = nv(problem.graph)
@@ -254,11 +254,11 @@ end
 """
     set_edges_costs!(problem::MinCostFlowProblem{T}, costs::AbstractMatrix{T}) where {T<:Real}
 
-Ustawia koszty jednostkowe wszystkich krawędzi za pomocą macierzy.
+Set the unit costs of all edges using a matrix.
 
-# Argumenty
-- `problem::MinCostFlowProblem{T}` - problem przepływu
-- `costs::AbstractMatrix{T}` - macierz n×n kosztów jednostkowych
+# Arguments
+- `problem::MinCostFlowProblem{T}` - the flow problem
+- `costs::AbstractMatrix{T}` - n×n matrix of unit costs
 """
 function set_edges_costs!(problem::MinCostFlowProblem{T}, costs::AbstractMatrix{T}) where {T<:Real}
     n = nv(problem.graph)
@@ -273,16 +273,16 @@ end
 """
     add_edge_mcf!(problem::MinCostFlowProblem{T}, from::Int, to::Int, capacity::T, cost::T) where {T<:Real}
 
-Dodaje krawędź do problemu przepływu wraz z jej przepustowością i kosztem.
+Add an edge to the flow problem together with its capacity and cost.
 
-# Argumenty
-- `problem::MinCostFlowProblem{T}` - problem przepływu
-- `from::Int` - indeks węzła źródłowego
-- `to::Int` - indeks węzła docelowego
-- `capacity::T` - przepustowość krawędzi
-- `cost::T` - koszt jednostkowy przepływu
+# Arguments
+- `problem::MinCostFlowProblem{T}` - the flow problem
+- `from::Int` - index of the tail node
+- `to::Int` - index of the head node
+- `capacity::T` - edge capacity
+- `cost::T` - unit flow cost
 
-# Przykład
+# Example
 ```julia
 add_edge_mcf!(problem, 1, 2, 15.0, 3.0)
 ```
@@ -302,7 +302,7 @@ end
 """
     get_source(problem::MinCostFlowProblem)
 
-Zwraca indeks węzła źródłowego.
+Return the index of the source node.
 """
 get_source(problem::MinCostFlowProblem) = problem.source
 
@@ -310,7 +310,7 @@ get_source(problem::MinCostFlowProblem) = problem.source
 """
     get_sink(problem::MinCostFlowProblem)
 
-Zwraca indeks węzła ujściowego.
+Return the index of the sink node.
 """
 get_sink(problem::MinCostFlowProblem) = problem.sink
 
@@ -318,7 +318,7 @@ get_sink(problem::MinCostFlowProblem) = problem.sink
 """
     set_source!(problem::MinCostFlowProblem, source::Int)
 
-Ustawia węzeł źródłowy problemu.
+Set the source node of the problem.
 """
 set_source!(problem::MinCostFlowProblem, source::Int) = (problem.source = source)
 
@@ -326,7 +326,7 @@ set_source!(problem::MinCostFlowProblem, source::Int) = (problem.source = source
 """
     set_sink!(problem::MinCostFlowProblem, sink::Int)
 
-Ustawia węzeł ujściowy problemu.
+Set the sink node of the problem.
 """
 set_sink!(problem::MinCostFlowProblem, sink::Int) = (problem.sink = sink)
 
@@ -334,22 +334,22 @@ set_sink!(problem::MinCostFlowProblem, sink::Int) = (problem.sink = sink)
 """
     compute_min_cost_flow!(problem::MinCostFlowProblem{T}, source::Union{Int, Nothing} = nothing, sink::Union{Int, Nothing} = nothing) where {T<:Real}
 
-Oblicza minimum cost flow dla zadanego problemu używając solvera GLPK.
+Compute a minimum cost flow for the given problem using the GLPK solver.
 
-# Argumenty
-- `problem::MinCostFlowProblem{T}` - problem przepływu do rozwiązania
-- `source::Union{Int, Nothing}` - opcjonalny węzeł źródłowy (nadpisuje wartość w problemie)
-- `sink::Union{Int, Nothing}` - opcjonalny węzeł ujściowy (nadpisuje wartość w problemie)
+# Arguments
+- `problem::MinCostFlowProblem{T}` - the flow problem to solve
+- `source::Union{Int, Nothing}` - optional source node (overrides the value stored in the problem)
+- `sink::Union{Int, Nothing}` - optional sink node (overrides the value stored in the problem)
 
-# Zwraca
-- `(flow_cost, flow)` - krotka zawierająca:
-  - `flow_cost` - całkowity koszt optymalnego przepływu
-  - `flow` - macierz przepływów na krawędziach
+# Returns
+- `(flow_cost, flow)` - a tuple containing:
+  - `flow_cost` - total cost of the optimal flow
+  - `flow` - matrix of edge flows
 
-# Przykład
+# Example
 ```julia
 cost, flow_matrix = compute_min_cost_flow!(problem, 1, 5)
-println("Optymalny koszt: ", cost)
+println("Optimal cost: ", cost)
 ```
 """
 function compute_min_cost_flow!(problem::MinCostFlowProblem{T}, source::Union{Int, Nothing} = nothing, sink::Union{Int, Nothing} = nothing) where {T<:Real}

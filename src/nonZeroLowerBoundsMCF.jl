@@ -8,26 +8,26 @@ using SparseArrays
 """
     NonzeroLowerBoundsMCFProblem{T<:Real}
 
-Struktura reprezentująca problem minimum cost flow z niezerowymi dolnymi ograniczeniami przepływu.
+Structure representing the minimum cost flow problem with nonzero lower bounds on edge flows.
 
-W standardowym problemie MCF mamy ograniczenia 0 ≤ f(i,j) ≤ u(i,j). W tym problemie
-każda krawędź (i,j) ma dodatkowo dolne ograniczenie l(i,j), tak że l(i,j) ≤ f(i,j) ≤ u(i,j).
+In the standard MCF problem the flow constraints are 0 ≤ f(i,j) ≤ u(i,j). In this problem
+each edge (i,j) additionally has a lower bound l(i,j), so that l(i,j) ≤ f(i,j) ≤ u(i,j).
 
-# Pola
-- `graph::DiGraph` - graf skierowany reprezentujący sieć
-- `node_demand::AbstractVector{T}` - wektor zapotrzebowań węzłów (ujemne = źródła, dodatnie = ujścia)
-- `edge_lower_bound::SparseMatrixCSC{T,Int}` - macierz dolnych ograniczeń przepływu l(i,j)
-- `edge_capacity::SparseMatrixCSC{T,Int}` - macierz górnych ograniczeń przepływu (przepustowości) u(i,j)
-- `edge_cost::SparseMatrixCSC{T,Int}` - macierz kosztów jednostkowych c(i,j)
-- `source::Int` - węzeł źródłowy
-- `sink::Int` - węzeł ujściowy
+# Fields
+- `graph::DiGraph` - directed graph representing the network
+- `node_demand::AbstractVector{T}` - vector of node demands (negative = sources, positive = sinks)
+- `edge_lower_bound::SparseMatrixCSC{T,Int}` - matrix of flow lower bounds l(i,j)
+- `edge_capacity::SparseMatrixCSC{T,Int}` - matrix of flow upper bounds (capacities) u(i,j)
+- `edge_cost::SparseMatrixCSC{T,Int}` - matrix of unit costs c(i,j)
+- `source::Int` - source node
+- `sink::Int` - sink node
 
-# Przykład
+# Example
 ```julia
 problem = NonzeroLowerBoundsMCFProblem{Float64}(5)
-add_edge_nzlb!(problem, 1, 2, 5.0, 15.0, 3.0)  # dolne=5, górne=15, koszt=3
-set_node_demand!(problem, 1, -20.0)  # węzeł 1 jest źródłem
-set_node_demand!(problem, 5, 20.0)   # węzeł 5 jest ujściem
+add_edge_nzlb!(problem, 1, 2, 5.0, 15.0, 3.0)  # lower=5, upper=15, cost=3
+set_node_demand!(problem, 1, -20.0)  # node 1 is a source
+set_node_demand!(problem, 5, 20.0)   # node 5 is a sink
 ```
 """
 mutable struct NonzeroLowerBoundsMCFProblem{T<:Real}
@@ -78,15 +78,15 @@ end
 """
     NonzeroLowerBoundsMCFProblem{T}(nr_of_vertices::Int) where {T<:Real}
 
-Konstruktor tworzący pusty problem MCF z niezerowymi dolnymi ograniczeniami z zadaną liczbą wierzchołków.
+Construct an empty MCF problem with nonzero lower bounds and the given number of vertices.
 
-# Argumenty
-- `nr_of_vertices::Int` - liczba wierzchołków w grafie
+# Arguments
+- `nr_of_vertices::Int` - number of vertices in the graph
 
-# Zwraca
-- `NonzeroLowerBoundsMCFProblem{T}` - nowy problem z pustym grafem i wyzerowanymi parametrami
+# Returns
+- `NonzeroLowerBoundsMCFProblem{T}` - a new problem with an empty graph and zeroed parameters
 
-# Przykład
+# Example
 ```julia
 problem = NonzeroLowerBoundsMCFProblem{Float64}(10)
 ```
@@ -105,7 +105,7 @@ end
 """
     get_problem_graph(problem::NonzeroLowerBoundsMCFProblem{T}) where {T<:Real}
 
-Zwraca graf problemu.
+Return the graph of the problem.
 """
 function get_problem_graph(problem::NonzeroLowerBoundsMCFProblem{T}) where {T<:Real}
     return problem.graph
@@ -115,14 +115,14 @@ end
 """
     get_node_demand(problem::NonzeroLowerBoundsMCFProblem{T}, node::Int) where {T<:Real}
 
-Zwraca zapotrzebowanie dla danego węzła.
+Return the demand of the given node.
 
-# Argumenty
-- `problem::NonzeroLowerBoundsMCFProblem{T}` - problem przepływu
-- `node::Int` - indeks węzła
+# Arguments
+- `problem::NonzeroLowerBoundsMCFProblem{T}` - the flow problem
+- `node::Int` - node index
 
-# Zwraca
-- `T` - zapotrzebowanie węzła (ujemne dla źródeł, dodatnie dla ujść)
+# Returns
+- `T` - node demand (negative for sources, positive for sinks)
 """
 function get_node_demand(problem::NonzeroLowerBoundsMCFProblem{T}, node::Int) where {T<:Real}
     return problem.node_demand[node]
@@ -132,7 +132,7 @@ end
 """
     get_nodes_demand_vector(problem::NonzeroLowerBoundsMCFProblem{T}) where {T<:Real}
 
-Zwraca wektor zapotrzebowań wszystkich węzłów.
+Return the vector of demands of all nodes.
 """
 function get_nodes_demand_vector(problem::NonzeroLowerBoundsMCFProblem{T}) where {T<:Real}
     return problem.node_demand
@@ -142,7 +142,7 @@ end
 """
     get_edge_lower_bound_matrix(problem::NonzeroLowerBoundsMCFProblem{T}) where {T<:Real}
 
-Zwraca macierz dolnych ograniczeń przepływu na krawędziach.
+Return the matrix of flow lower bounds on the edges.
 """
 function get_edge_lower_bound_matrix(problem::NonzeroLowerBoundsMCFProblem{T}) where {T<:Real}
     return problem.edge_lower_bound
@@ -152,7 +152,7 @@ end
 """
     get_edge_capacity_matrix(problem::NonzeroLowerBoundsMCFProblem{T}) where {T<:Real}
 
-Zwraca macierz przepustowości krawędzi (górnych ograniczeń przepływu).
+Return the edge capacity matrix (flow upper bounds).
 """
 function get_edge_capacity_matrix(problem::NonzeroLowerBoundsMCFProblem{T}) where {T<:Real}
     return problem.edge_capacity
@@ -162,7 +162,7 @@ end
 """
     get_edge_cost_matrix(problem::NonzeroLowerBoundsMCFProblem{T}) where {T<:Real}
 
-Zwraca macierz kosztów jednostkowych krawędzi.
+Return the matrix of unit edge costs.
 """
 function get_edge_cost_matrix(problem::NonzeroLowerBoundsMCFProblem{T}) where {T<:Real}
     return problem.edge_cost
@@ -172,17 +172,17 @@ end
 """
     set_node_demand!(problem::NonzeroLowerBoundsMCFProblem{T}, node::Int, demand::T) where {T<:Real}
 
-Ustawia zapotrzebowanie dla pojedynczego węzła.
+Set the demand of a single node.
 
-# Argumenty
-- `problem::NonzeroLowerBoundsMCFProblem{T}` - problem przepływu
-- `node::Int` - indeks węzła
-- `demand::T` - zapotrzebowanie (ujemne dla źródeł, dodatnie dla ujść)
+# Arguments
+- `problem::NonzeroLowerBoundsMCFProblem{T}` - the flow problem
+- `node::Int` - node index
+- `demand::T` - demand (negative for sources, positive for sinks)
 
-# Przykład
+# Example
 ```julia
-set_node_demand!(problem, 1, -10.0)  # węzeł 1 jest źródłem o mocy 10
-set_node_demand!(problem, 5, 10.0)   # węzeł 5 jest ujściem o mocy 10
+set_node_demand!(problem, 1, -10.0)  # node 1 is a source with supply 10
+set_node_demand!(problem, 5, 10.0)   # node 5 is a sink with demand 10
 ```
 """
 function set_node_demand!(problem::NonzeroLowerBoundsMCFProblem{T}, node::Int, demand::T) where {T<:Real}
@@ -198,11 +198,11 @@ end
 """
     set_nodes_demands!(problem::NonzeroLowerBoundsMCFProblem{T}, demands::AbstractVector{T}) where {T<:Real}
 
-Ustawia zapotrzebowania dla wszystkich węzłów jednocześnie.
+Set the demands of all nodes at once.
 
-# Argumenty
-- `problem::NonzeroLowerBoundsMCFProblem{T}` - problem przepływu
-- `demands::AbstractVector{T}` - wektor zapotrzebowań o długości równej liczbie wierzchołków
+# Arguments
+- `problem::NonzeroLowerBoundsMCFProblem{T}` - the flow problem
+- `demands::AbstractVector{T}` - vector of demands whose length equals the number of vertices
 """
 function set_nodes_demands!(problem::NonzeroLowerBoundsMCFProblem{T}, demands::AbstractVector{T}) where {T<:Real}
     n = nv(problem.graph)
@@ -217,13 +217,13 @@ end
 """
     set_edge_lower_bound!(problem::NonzeroLowerBoundsMCFProblem{T}, from::Int, to::Int, lower_bound::T) where {T<:Real}
 
-Ustawia dolne ograniczenie przepływu dla pojedynczej krawędzi.
+Set the flow lower bound of a single edge.
 
-# Argumenty
-- `problem::NonzeroLowerBoundsMCFProblem{T}` - problem przepływu
-- `from::Int` - indeks węzła źródłowego krawędzi
-- `to::Int` - indeks węzła docelowego krawędzi
-- `lower_bound::T` - dolne ograniczenie przepływu
+# Arguments
+- `problem::NonzeroLowerBoundsMCFProblem{T}` - the flow problem
+- `from::Int` - index of the edge's tail node
+- `to::Int` - index of the edge's head node
+- `lower_bound::T` - flow lower bound
 """
 function set_edge_lower_bound!(problem::NonzeroLowerBoundsMCFProblem{T}, from::Int, to::Int, lower_bound::T) where {T<:Real}
     n = nv(problem.graph)
@@ -238,11 +238,11 @@ end
 """
     set_edges_lower_bounds!(problem::NonzeroLowerBoundsMCFProblem{T}, lower_bounds::AbstractMatrix{T}) where {T<:Real}
 
-Ustawia dolne ograniczenia przepływu dla wszystkich krawędzi za pomocą macierzy.
+Set the flow lower bounds of all edges using a matrix.
 
-# Argumenty
-- `problem::NonzeroLowerBoundsMCFProblem{T}` - problem przepływu
-- `lower_bounds::AbstractMatrix{T}` - macierz nxn dolnych ograniczeń
+# Arguments
+- `problem::NonzeroLowerBoundsMCFProblem{T}` - the flow problem
+- `lower_bounds::AbstractMatrix{T}` - n×n matrix of lower bounds
 """
 function set_edges_lower_bounds!(problem::NonzeroLowerBoundsMCFProblem{T}, lower_bounds::AbstractMatrix{T}) where {T<:Real}
     n = nv(problem.graph)
@@ -257,13 +257,13 @@ end
 """
     set_edge_capacity!(problem::NonzeroLowerBoundsMCFProblem{T}, from::Int, to::Int, capacity::T) where {T<:Real}
 
-Ustawia przepustowość (górne ograniczenie przepływu) dla pojedynczej krawędzi.
+Set the capacity (flow upper bound) of a single edge.
 
-# Argumenty
-- `problem::NonzeroLowerBoundsMCFProblem{T}` - problem przepływu
-- `from::Int` - indeks węzła źródłowego krawędzi
-- `to::Int` - indeks węzła docelowego krawędzi
-- `capacity::T` - przepustowość krawędzi
+# Arguments
+- `problem::NonzeroLowerBoundsMCFProblem{T}` - the flow problem
+- `from::Int` - index of the edge's tail node
+- `to::Int` - index of the edge's head node
+- `capacity::T` - edge capacity
 """
 function set_edge_capacity!(problem::NonzeroLowerBoundsMCFProblem{T}, from::Int, to::Int, capacity::T) where {T<:Real}
     n = nv(problem.graph)
@@ -278,11 +278,11 @@ end
 """
     set_edges_capacities!(problem::NonzeroLowerBoundsMCFProblem{T}, capacities::AbstractMatrix{T}) where {T<:Real}
 
-Ustawia przepustowości wszystkich krawędzi za pomocą macierzy.
+Set the capacities of all edges using a matrix.
 
-# Argumenty
-- `problem::NonzeroLowerBoundsMCFProblem{T}` - problem przepływu
-- `capacities::AbstractMatrix{T}` - macierz nxn przepustowości
+# Arguments
+- `problem::NonzeroLowerBoundsMCFProblem{T}` - the flow problem
+- `capacities::AbstractMatrix{T}` - n×n capacity matrix
 """
 function set_edges_capacities!(problem::NonzeroLowerBoundsMCFProblem{T}, capacities::AbstractMatrix{T}) where {T<:Real}
     n = nv(problem.graph)
@@ -297,13 +297,13 @@ end
 """
     set_edge_cost!(problem::NonzeroLowerBoundsMCFProblem{T}, from::Int, to::Int, cost::T) where {T<:Real}
 
-Ustawia koszt jednostkowy dla pojedynczej krawędzi.
+Set the unit cost of a single edge.
 
-# Argumenty
-- `problem::NonzeroLowerBoundsMCFProblem{T}` - problem przepływu
-- `from::Int` - indeks węzła źródłowego krawędzi
-- `to::Int` - indeks węzła docelowego krawędzi
-- `cost::T` - koszt jednostkowy przepływu przez krawędź
+# Arguments
+- `problem::NonzeroLowerBoundsMCFProblem{T}` - the flow problem
+- `from::Int` - index of the edge's tail node
+- `to::Int` - index of the edge's head node
+- `cost::T` - unit cost of flow along the edge
 """
 function set_edge_cost!(problem::NonzeroLowerBoundsMCFProblem{T}, from::Int, to::Int, cost::T) where {T<:Real}
     n = nv(problem.graph)
@@ -318,11 +318,11 @@ end
 """
     set_edges_costs!(problem::NonzeroLowerBoundsMCFProblem{T}, costs::AbstractMatrix{T}) where {T<:Real}
 
-Ustawia koszty jednostkowe wszystkich krawędzi za pomocą macierzy.
+Set the unit costs of all edges using a matrix.
 
-# Argumenty
-- `problem::NonzeroLowerBoundsMCFProblem{T}` - problem przepływu
-- `costs::AbstractMatrix{T}` - macierz n×n kosztów jednostkowych
+# Arguments
+- `problem::NonzeroLowerBoundsMCFProblem{T}` - the flow problem
+- `costs::AbstractMatrix{T}` - n×n matrix of unit costs
 """
 function set_edges_costs!(problem::NonzeroLowerBoundsMCFProblem{T}, costs::AbstractMatrix{T}) where {T<:Real}
     n = nv(problem.graph)
@@ -337,17 +337,17 @@ end
 """
     add_edge_nzlb!(problem::NonzeroLowerBoundsMCFProblem{T}, from::Int, to::Int, lower_bound::T, capacity::T, cost::T) where {T<:Real}
 
-Dodaje krawędź do problemu przepływu wraz z jej dolnym ograniczeniem, przepustowością i kosztem.
+Add an edge to the flow problem together with its lower bound, capacity and cost.
 
-# Argumenty
-- `problem::NonzeroLowerBoundsMCFProblem{T}` - problem przepływu
-- `from::Int` - indeks węzła źródłowego
-- `to::Int` - indeks węzła docelowego
-- `lower_bound::T` - dolne ograniczenie przepływu
-- `capacity::T` - przepustowość krawędzi (górne ograniczenie)
-- `cost::T` - koszt jednostkowy przepływu
+# Arguments
+- `problem::NonzeroLowerBoundsMCFProblem{T}` - the flow problem
+- `from::Int` - index of the tail node
+- `to::Int` - index of the head node
+- `lower_bound::T` - flow lower bound
+- `capacity::T` - edge capacity (upper bound)
+- `cost::T` - unit flow cost
 
-# Przykład
+# Example
 ```julia
 add_edge_nzlb!(problem, 1, 2, 5.0, 15.0, 3.0)
 ```
@@ -368,7 +368,7 @@ end
 """
     get_source(problem::NonzeroLowerBoundsMCFProblem)
 
-Zwraca indeks węzła źródłowego.
+Return the index of the source node.
 """
 get_source(problem::NonzeroLowerBoundsMCFProblem) = problem.source
 
@@ -376,7 +376,7 @@ get_source(problem::NonzeroLowerBoundsMCFProblem) = problem.source
 """
     get_sink(problem::NonzeroLowerBoundsMCFProblem)
 
-Zwraca indeks węzła ujściowego.
+Return the index of the sink node.
 """
 get_sink(problem::NonzeroLowerBoundsMCFProblem) = problem.sink
 
@@ -384,7 +384,7 @@ get_sink(problem::NonzeroLowerBoundsMCFProblem) = problem.sink
 """
     set_source!(problem::NonzeroLowerBoundsMCFProblem, source::Int)
 
-Ustawia węzeł źródłowy problemu.
+Set the source node of the problem.
 """
 set_source!(problem::NonzeroLowerBoundsMCFProblem, source::Int) = (problem.source = source)
 
@@ -392,7 +392,7 @@ set_source!(problem::NonzeroLowerBoundsMCFProblem, source::Int) = (problem.sourc
 """
     set_sink!(problem::NonzeroLowerBoundsMCFProblem, sink::Int)
 
-Ustawia węzeł ujściowy problemu.
+Set the sink node of the problem.
 """
 set_sink!(problem::NonzeroLowerBoundsMCFProblem, sink::Int) = (problem.sink = sink)
 
@@ -400,19 +400,19 @@ set_sink!(problem::NonzeroLowerBoundsMCFProblem, sink::Int) = (problem.sink = si
 """
     compute_nonzero_lower_bounds_mcf!(problem::NonzeroLowerBoundsMCFProblem{T}, source::Union{Int, Nothing} = nothing, sink::Union{Int, Nothing} = nothing) where {T<:Real}
 
-Rozwiązuje problem minimum cost flow z niezerowymi dolnymi ograniczeniami używając programowania liniowego z JuMP i GLPK.
+Solve the minimum cost flow problem with nonzero lower bounds using linear programming with JuMP and GLPK.
 
-# Argumenty
-- `problem::NonzeroLowerBoundsMCFProblem{T}` - problem do rozwiązania
-- `source::Union{Int, Nothing}` - opcjonalny węzeł źródłowy (nadpisuje wartość w problemie)
-- `sink::Union{Int, Nothing}` - opcjonalny węzeł ujściowy (nadpisuje wartość w problemie)
+# Arguments
+- `problem::NonzeroLowerBoundsMCFProblem{T}` - the problem to solve
+- `source::Union{Int, Nothing}` - optional source node (overrides the value stored in the problem)
+- `sink::Union{Int, Nothing}` - optional sink node (overrides the value stored in the problem)
 
-# Zwraca
-- `(total_cost, flow)` - krotka zawierająca:
-  - `total_cost` - całkowity koszt optymalnego przepływu
-  - `flow` - macierz przepływów na krawędziach
+# Returns
+- `(total_cost, flow)` - a tuple containing:
+  - `total_cost` - total cost of the optimal flow
+  - `flow` - matrix of edge flows
 
-# Przykład
+# Example
 ```julia
 problem = NonzeroLowerBoundsMCFProblem{Float64}(5)
 add_edge_nzlb!(problem, 1, 2, 5.0, 15.0, 3.0)
@@ -421,7 +421,7 @@ set_node_demand!(problem, 1, -20.0)
 set_node_demand!(problem, 5, 20.0)
 
 cost, flow = compute_nonzero_lower_bounds_mcf!(problem, 1, 5)
-println("Optymalny koszt: ", cost)
+println("Optimal cost: ", cost)
 ```
 """
 function compute_nonzero_lower_bounds_mcf!(problem::NonzeroLowerBoundsMCFProblem{T}, source::Union{Int, Nothing} = nothing, sink::Union{Int, Nothing} = nothing) where {T<:Real}

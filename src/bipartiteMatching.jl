@@ -5,12 +5,12 @@ using GraphsMatching
 """
     BipartiteCardinalityMatchingProblem{T<:Real}
 
-Struktura reprezentująca problem maksymalnego skojarzenia w grafie dwudzielnym (bipartite matching).
+Structure representing the maximum cardinality bipartite matching problem.
 
-# Pola
-- `graph::DiGraph` - graf skierowany dwudzielny
+# Fields
+- `graph::DiGraph` - directed bipartite graph
 
-# Przykład
+# Example
 ```julia
 problem = BipartiteCardinalityMatchingProblem{Float64}(6)
 add_edge_between_partitions!(problem, 1, 4)
@@ -30,13 +30,13 @@ end
 """
     BipartiteCardinalityMatchingProblem{T}(n::Int) where {T<:Real}
 
-Konstruktor tworzący pusty problem skojarzenia w grafie dwudzielnym z zadaną liczbą wierzchołków.
+Construct an empty bipartite matching problem with the given number of vertices.
 
-# Argumenty
-- `n::Int` - liczba wierzchołków w grafie
+# Arguments
+- `n::Int` - number of vertices in the graph
 
-# Zwraca
-- `BipartiteCardinalityMatchingProblem{T}` - nowy problem z pustym grafem dwudzielnym
+# Returns
+- `BipartiteCardinalityMatchingProblem{T}` - a new problem with an empty bipartite graph
 """
 function BipartiteCardinalityMatchingProblem{T}(n::Int) where {T<:Real}
     BipartiteCardinalityMatchingProblem{T}( DiGraph(n) )
@@ -46,19 +46,19 @@ end
 """
     add_edge_between_partitions!(problem::BipartiteCardinalityMatchingProblem{T}, from::Int, to::Int) where {T<:Real}
 
-Dodaje krawędź między partycjami grafu dwudzielnego.
+Add an edge between the partitions of the bipartite graph.
 
-# Argumenty
-- `problem::BipartiteCardinalityMatchingProblem{T}` - problem skojarzenia
-- `from::Int` - indeks wierzchołka z pierwszej partycji
-- `to::Int` - indeks wierzchołka z drugiej partycji
+# Arguments
+- `problem::BipartiteCardinalityMatchingProblem{T}` - the matching problem
+- `from::Int` - index of a vertex from the first partition
+- `to::Int` - index of a vertex from the second partition
 
-# Zwraca
-- `BipartiteCardinalityMatchingProblem{T}` - zmodyfikowany problem
+# Returns
+- `BipartiteCardinalityMatchingProblem{T}` - the modified problem
 
-# Uwaga
-- Funkcja sprawdza, czy dodanie krawędzi nie narusza dwudzielności grafu.
-- Jeśli krawędź naruszy dwudzielność, zostanie usunięta i zgłoszony zostanie błąd `ArgumentError`.
+# Notes
+- The function checks whether adding the edge preserves the bipartiteness of the graph.
+- If the edge would break bipartiteness, it is removed and an `ArgumentError` is thrown.
 """
 function add_edge_between_partitions!(problem::BipartiteCardinalityMatchingProblem{T}, from::Int, to::Int) where {T<:Real}
     add_edge!(problem.graph, from, to)
@@ -74,7 +74,7 @@ end
 """
     get_problem_graph(problem::BipartiteCardinalityMatchingProblem{T}) where {T<:Real}
 
-Zwraca graf problemu.
+Return the graph of the problem.
 """
 function get_problem_graph(problem::BipartiteCardinalityMatchingProblem{T}) where {T<:Real}
     return problem.graph
@@ -84,18 +84,18 @@ end
 """
     compute_matching!(problem::BipartiteCardinalityMatchingProblem{T}) where {T<:Real}
 
-Oblicza maksymalne skojarzenie dla zadanego grafu dwudzielnego.
+Compute a maximum matching for the given bipartite graph.
 
-# Argumenty
-- `problem::BipartiteCardinalityMatchingProblem{T}` - problem skojarzenia do rozwiązania
+# Arguments
+- `problem::BipartiteCardinalityMatchingProblem{T}` - the matching problem to solve
 
-# Zwraca
-- `(weight, matching)` - krotka zawierająca wagę skojarzenia oraz wektor skojarzeń dla lewej partycji
+# Returns
+- `(weight, matching)` - a tuple containing the matching weight and the matching vector for the left partition
 
-# Uwaga
-- Do obliczeń używany jest algorytm węgierski z `GraphsMatching.jl`.
-- Graf musi być dwudzielny, w przeciwnym razie zgłoszony zostanie błąd `ArgumentError`.
-- Dla pustego grafu zwracana jest para `(0, Int[])`.
+# Notes
+- The computation uses the Hungarian algorithm from `GraphsMatching.jl`.
+- The graph must be bipartite, otherwise an `ArgumentError` is thrown.
+- For an empty graph the pair `(0, Int[])` is returned.
 """
 function compute_matching!(problem::BipartiteCardinalityMatchingProblem{T}) where {T<:Real}
     graph = get_problem_graph(problem)

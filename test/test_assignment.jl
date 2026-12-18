@@ -8,7 +8,7 @@ using Test
     @test cost == zero(Int)
 end
 
-@testset "Kompletna macierz " begin
+@testset "Complete matrix" begin
     cost_matrix = [10.0 12.0 19.0 11.0;
                    5.0 10.0 7.0 8.0;
                    12.0 14.0 13.0 11.0;
@@ -18,7 +18,7 @@ end
     @test total_cost == 38.0
 end
 
-@testset "Reczne wpisywanie kosztow" begin
+@testset "Manually entered costs" begin
     problem = AssignmentProblem{Int}(3)
     set_cost!(problem, 1, 1, 77)
     set_cost!(problem, 1, 2, 51)

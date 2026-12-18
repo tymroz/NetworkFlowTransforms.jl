@@ -2,7 +2,7 @@ using NetworkFlowTransforms
 using Test
 
 
-@testset "pusty problem" begin
+@testset "Empty problem" begin
     mwc = MaximumWeightClosureProblem{Float64}( DiGraph(0) )
     
     w, n = compute_max_weight_closure!(mwc)
